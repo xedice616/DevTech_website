@@ -1,0 +1,32 @@
+# Weekly dependency update PRs (ARCHITECTURE §13). Minor/patch updates are grouped; majors come one by one so each can
+# be checked against the pinned-version notes in docs/ARCHITECTURE.md §3. CI runs on every PR.
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # TypeScript 7 drops the compiler API that `next build` uses (ARCHITECTURE §3); revisit when Next.js supports it.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # ESLint 10 is not yet supported by the Next.js plugin set (ARCHITECTURE §3).
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      # Types follow the Node.js runtime major (24 LTS), not the newest Node release.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
