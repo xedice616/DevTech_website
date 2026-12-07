@@ -15,7 +15,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { StoriesSection } from "@/components/sections/StoriesSection";
 import { SECTION_IDS, type SectionId } from "@/config/sections";
 import { routing } from "@/i18n/routing";
-import { getFaqs, getPartners, getPeople, getProjects, getStories, getTracks } from "@/lib/content";
+import { getFaqs, getPartners, getPeople, getProjects, getStories } from "@/lib/content";
 import { jsonLd, localeMetadata, pageAlternates, structuredData } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -44,8 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   await connection();
 
-  const [tracks, team, mentors, projects, stories, partners, faqs] = await Promise.all([
-    getTracks(locale),
+  const [team, mentors, projects, stories, partners, faqs] = await Promise.all([
     getPeople(locale, ["TEAM"]),
     getPeople(locale, ["MENTOR", "SPEAKER"]),
     getProjects(locale),
@@ -63,7 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />}
       <Hero />
       <AboutSection index={at("about")} />
-      <PathsSection result={tracks} index={at("paths")} />
+      <PathsSection index={at("paths")} />
       <PeopleSection variant="team" result={team} index={at("team")} surface="light" sticker="rays" />
       <PeopleSection variant="mentors" result={mentors} index={at("mentors")} surface="subtle" sticker="loop" />
       <ProjectsSection result={projects} index={at("projects")} />

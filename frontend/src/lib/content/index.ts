@@ -86,18 +86,185 @@ export function getTracks(lang: string): ApiResult<Track[]> {
 interface PersonText {
   roleTitle: string;
   organization: string | null;
+  /** Short one-line summary shown on the card (falls back to bio when absent). */
+  summary?: string | null;
+  /** Full text shown in the details dialog. */
   bio: string | null;
 }
 
 const PLACEHOLDER_BIO_AZ = "Bu, nümunə mətnidir.";
 const PLACEHOLDER_BIO_EN = "This is placeholder text.";
 
-const PEOPLE: { slug: string; category: PersonCategory; fullName: string; az: PersonText; en: PersonText }[] = [
-  { slug: "team-member-1", category: "TEAM", fullName: "[Placeholder] Team Member 1", az: { roleTitle: "Nümunə vəzifə", organization: null, bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample role", organization: null, bio: PLACEHOLDER_BIO_EN } },
-  { slug: "team-member-2", category: "TEAM", fullName: "[Placeholder] Team Member 2", az: { roleTitle: "Nümunə vəzifə", organization: null, bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample role", organization: null, bio: PLACEHOLDER_BIO_EN } },
+interface PersonEntry {
+  slug: string;
+  category: PersonCategory;
+  fullName: string;
+  /** Chair of the community — highlighted at the top of the team section. */
+  featured?: boolean;
+  /** Served from /public, e.g. "/images/people/khadija-ahmadova.jpg". null → initials. */
+  photoUrl?: string | null;
+  linkedinUrl?: string | null;
+  githubUrl?: string | null;
+  instagramUrl?: string | null;
+  websiteUrl?: string | null;
+  az: PersonText;
+  en: PersonText;
+}
+
+// Founding team ("Təsisçi heyət"). The chair is listed first and featured. `bio` holds the detail-dialog text
+// (currently the short role summary — to be replaced with the longer bios the team provides). Photos go in
+// frontend/public/images/people/ and are wired via `photoUrl` once the image files are added.
+const PEOPLE: PersonEntry[] = [
+  {
+    slug: "khadija-ahmadova",
+    category: "TEAM",
+    fullName: "Khadija Ahmadova",
+    featured: true,
+    photoUrl: "/images/people/khadija-ahmadova.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/khadija-ahmadova-505293399/",
+    instagramUrl: "https://www.instagram.com/xadicadigital/",
+    az: {
+      roleTitle: "İcma rəhbəri",
+      organization: null,
+      summary: "Strateji istiqamət, universitetlə əlaqə və komandanın koordinasiyası.",
+      bio: "Xədicə Əhmədova informasiya texnologiyaları sahəsində təhsil alan, proqram təminatının hazırlanması, texnoloji innovasiyalar və layihələrin idarə olunması istiqamətlərində inkişaf edən gənc IT mütəxəssisidir.\n\nOnun peşəkar maraqları əsasən Java Backend Development, proqram mühəndisliyi və texnologiya əsaslı həllərin yaradılması ətrafında formalaşır. Java, Spring Boot və PostgreSQL texnologiyaları üzrə praktiki biliklərini inkişaf etdirərək müxtəlif proqramlaşdırma layihələri və texniki təşəbbüslər üzərində çalışır.\n\nTexniki fəaliyyətləri ilə yanaşı, Xədicə liderlik, komanda idarəçiliyi və icma quruculuğu istiqamətlərində də aktivdir. DevTech-in təsisçisi və Community Lead-i olaraq tələbələrin texnologiya sahəsində inkişafını dəstəkləyən, praktiki təcrübə və əməkdaşlıq imkanları yaradan təşəbbüslərə rəhbərlik edir.\n\nSABAH.academy-nin Entrepreneurship proqramını tamamlaması onun maraq dairəsinin yalnız texnologiya ilə məhdudlaşmadığını, həmçinin sahibkarlıq, biznes düşüncəsi, innovasiya və layihələrin inkişafını da əhatə etdiyini göstərir.\n\nXədicə texniki bilikləri, təşəbbüskarlığı və liderlik bacarıqlarını birləşdirərək texnologiya ekosistemində dəyər yaradan layihələrin formalaşdırılmasına töhfə verməyi hədəfləyir.",
+    },
+    en: {
+      roleTitle: "Community Lead",
+      organization: null,
+      summary: "Strategic direction, university relations and coordinating the team.",
+      bio: "Khadija Ahmadova is a young IT professional studying information technology and growing in software development, technological innovation and project management.\n\nHer professional interests center mainly on Java backend development, software engineering and building technology-based solutions. She develops her hands-on knowledge of Java, Spring Boot and PostgreSQL while working on various programming projects and technical initiatives.\n\nAlongside her technical work, Khadija is also active in leadership, team management and community building. As the founder and Community Lead of DevTech, she leads initiatives that support students' growth in technology and create opportunities for hands-on experience and collaboration.\n\nCompleting SABAH.academy's Entrepreneurship programme shows that her interests reach beyond technology into entrepreneurship, business thinking, innovation and project development.\n\nBy combining technical knowledge, entrepreneurial drive and leadership skills, Khadija aims to contribute to building projects that create value in the technology ecosystem.",
+    },
+  },
+  {
+    slug: "adam-hasanov",
+    category: "TEAM",
+    fullName: "Adam Hasanov",
+    photoUrl: "/images/people/adam-hasanov.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/adam-hasanov-425537391/",
+    az: {
+      roleTitle: "İcma rəhbərinin müavini",
+      organization: null,
+      summary: "İdarəetmə və fəaliyyət proseslərinin koordinasiyası.",
+      bio: "Adəm Həsənov Data Analytics, süni intellekt və innovasiya sahələrinə maraq göstərən, texnologiyanın biznes və real həyat problemlərinin həllində tətbiqinə fokuslanan gənc mütəxəssisdir.\n\nBakı Mühəndislik Universitetində Data Analytics üzrə təhsil alan Adəm, analitik düşüncə, məlumatların təhlili və texnoloji həllərin hazırlanması istiqamətində biliklərini inkişaf etdirir. Akademik fəaliyyətini müxtəlif təlim proqramları, hackathonlar və innovasiya təşəbbüslərində iştirakı ilə tamamlayır.\n\nVISTAR Center of Excellence proqramında iştirakı zamanı innovasiya, sahibkarlıq, kosmik texnologiyalar və süni intellekt əsaslı tətbiqlər üzrə təcrübə qazanıb. Eyni zamanda startup ekosistemi, layihələrin inkişafı, ideyaların prototipləşdirilməsi və təqdimatı istiqamətlərində maraq və təcrübəsini genişləndirir.\n\nAdəm texnologiyanın yalnız texniki tərəfi ilə deyil, həm də onun yaratdığı biznes imkanları və innovativ perspektivlərlə maraqlanır. Davamlı öyrənmə, əməkdaşlıq və yeni ideyaların reallaşdırılması onun peşəkar inkişafının əsas istiqamətlərindəndir.",
+    },
+    en: {
+      roleTitle: "Deputy Community Lead",
+      organization: null,
+      summary: "Coordinating management and operational processes.",
+      bio: "Adam Hasanov is a young professional interested in data analytics, artificial intelligence and innovation, focused on applying technology to business and real-life problems.\n\nStudying data analytics at Baku Engineering University, Adam develops his skills in analytical thinking, data analysis and building technological solutions. He complements his academic work by taking part in various training programmes, hackathons and innovation initiatives.\n\nDuring the VISTAR Center of Excellence programme he gained experience in innovation, entrepreneurship, space technologies and AI-based applications. He is also expanding his interest and experience in the startup ecosystem, project development, and prototyping and presenting ideas.\n\nAdam is interested not only in the technical side of technology but also in the business opportunities and innovative perspectives it creates. Continuous learning, collaboration and bringing new ideas to life are central to his professional growth.",
+    },
+  },
+  {
+    slug: "turqan-ciragzade",
+    category: "TEAM",
+    fullName: "Turqan Çırağzadə",
+    photoUrl: "/images/people/turqan-ciragzade.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/turganchiragzade/",
+    az: {
+      roleTitle: "AI/ML Mentor",
+      organization: null,
+      summary: "Süni intellekt və Machine Learning üzrə mentorluq.",
+      bio: "Turqan Çıraqzadə süni intellekt, Data Science və Machine Learning sahələrində ixtisaslaşmağa yönəlmiş, texnologiyanın real problemlərin həllində tətbiqinə xüsusi maraq göstərən gənc mütəxəssisdir.\n\nBakı Mühəndislik Universitetinin SABAH proqramında İnformasiya Texnologiyaları üzrə təhsil alır və Div Academy-də Data Science istiqamətində biliklərini dərinləşdirir. Peşəkar inkişafını praktiki layihələr, texnoloji yarışlar və innovasiya proqramlarında iştirakı ilə davam etdirir.\n\nHackathon və innovasiya layihələrində komanda rəhbəri kimi təcrübə qazanmış, süni intellekt əsaslı həllərin hazırlanması və layihələrin idarə olunması istiqamətində fəaliyyət göstərmişdir. Digital Challenge Azerbaijan 2026 müsabiqəsinin finalçısı, TechConnect AI Hackathon 2026-nın isə 4-cü yer mükafatçısıdır.\n\nTechBrains Baku 2026 tədbirində süni intellekt və maşın öyrənməsi mövzusunda spiker kimi çıxış edərək texniki biliklərini daha geniş auditoriya ilə bölüşmək imkanı əldə etmişdir.\n\nTurqanın əsas maraq dairəsinə süni intellekt, məlumat analitikası, innovasiya, texnoloji tədqiqatlar və bilik mübadiləsi daxildir. O, texnologiya sahəsində həm fərdi inkişafı, həm də komanda şəklində yeni ideyaların reallaşdırılmasını prioritet hesab edir.",
+    },
+    en: {
+      roleTitle: "AI/ML Mentor",
+      organization: null,
+      summary: "Mentoring in artificial intelligence and machine learning.",
+      bio: "Turqan Çırağzadə is a young professional specialising in artificial intelligence, data science and machine learning, with a particular interest in applying technology to solve real-world problems.\n\nHe studies information technology in the SABAH programme at Baku Engineering University and deepens his knowledge in data science at Div Academy. He advances his career through hands-on projects, technology competitions and innovation programmes.\n\nHe has gained experience as a team lead in hackathons and innovation projects, working on AI-based solutions and project management. He is a finalist of Digital Challenge Azerbaijan 2026 and a 4th-place winner of TechConnect AI Hackathon 2026.\n\nAt TechBrains Baku 2026 he spoke on artificial intelligence and machine learning, sharing his technical knowledge with a wider audience.\n\nTurqan's main interests include artificial intelligence, data analytics, innovation, technology research and knowledge sharing. He values both personal growth and bringing new ideas to life as a team.",
+    },
+  },
+  {
+    slug: "mehin-mesediyeva",
+    category: "TEAM",
+    fullName: "Mehin Məşədiyeva",
+    photoUrl: "/images/people/mehin-mesediyeva.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/mehin-məşədiyeva-b05a88400",
+    az: {
+      roleTitle: "Koordinator",
+      organization: null,
+      bio: "Mehin Məşədiyeva Elektrik və Elektronika Mühəndisliyi sahəsində təhsil alan, texnologiya, innovasiya və yeni həllərin yaradılmasına maraq göstərən gənc mütəxəssisdir.\n\nAkademik biliklərini praktiki layihələr və texnoloji təşəbbüslərlə inkişaf etdirməyə önəm verir. Müxtəlif hackathonlarda iştirakı ona komanda işi, ideyaların reallaşdırılması və texnologiyanın real problemlərin həllində tətbiqi istiqamətində təcrübə qazandırır.\n\nTechConnect Week 2026 çərçivəsində keçirilən Süni İntellekt Hakatonunda OfferGuard layihəsinin komanda üzvlərindən biri kimi III yerə layiq görülüb. Həmçinin Replit AI & Dev Hackathon Baku-da Cupid layihəsi üzərində çalışaraq proqram təminatının hazırlanması və innovativ ideyaların məhsula çevrilməsi prosesində iştirak edib.\n\nMehinin əsas maraq dairəsinə mühəndislik, texnoloji innovasiyalar, süni intellekt və layihə əsaslı komanda fəaliyyəti daxildir. O, davamlı öyrənməyi, yeni təcrübələr qazanmağı və texnologiya sahəsində yaradıcı həllərin hazırlanmasına töhfə verməyi hədəfləyir.",
+    },
+    en: {
+      roleTitle: "Coordinator",
+      organization: null,
+      bio: "Mehin Məşədiyeva is a young professional studying electrical and electronics engineering, interested in technology, innovation and creating new solutions.\n\nShe values developing her academic knowledge through hands-on projects and technology initiatives. Taking part in various hackathons gives her experience in teamwork, turning ideas into reality and applying technology to solve real problems.\n\nAt the Artificial Intelligence Hackathon held during TechConnect Week 2026, she took third place as a team member of the OfferGuard project. She also worked on the Cupid project at Replit AI & Dev Hackathon Baku, taking part in software development and turning innovative ideas into a product.\n\nMehin's main interests include engineering, technological innovation, artificial intelligence and project-based teamwork. She aims to keep learning, gain new experience and contribute to building creative solutions in technology.",
+    },
+  },
+  {
+    slug: "emil-alishov",
+    category: "TEAM",
+    fullName: "Emil Alishov",
+    photoUrl: "/images/people/emil-alishov.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/emil-alışov-32911931b",
+    az: {
+      roleTitle: "Backend Python Mentor",
+      organization: null,
+      bio: "Emil Alışov proqram təminatının hazırlanması və backend development sahəsinə maraq göstərən, texniki biliklərini praktiki layihələr və davamlı öyrənmə vasitəsilə inkişaf etdirən gənc mütəxəssisdir.\n\nBackend proqramlaşdırma istiqamətində ixtisaslaşaraq server tərəfli tətbiqlərin hazırlanması, verilənlər bazaları və proqram təminatının arxitekturası sahələrində biliklərini genişləndirir.\n\nTexniki biliklərini paylaşmağa və digər tələbələrin inkişafına dəstək olmağa xüsusi önəm verən Emil, DevTech-də Backend Python Mentor kimi fəaliyyət göstərir. Bu rol çərçivəsində proqramlaşdırma biliklərinin paylaşılması, praktiki öyrənmə mühitinin formalaşdırılması və tələbələrin texniki inkişafının dəstəklənməsinə töhfə verir.\n\nOnun əsas maraq dairəsinə backend engineering, proqram təminatının hazırlanması, verilənlər bazaları və texnoloji layihələrin inkişafı daxildir.",
+    },
+    en: {
+      roleTitle: "Backend Python Mentor",
+      organization: null,
+      bio: "Emil Alışov is a young professional interested in software development and backend development, developing his technical knowledge through hands-on projects and continuous learning.\n\nSpecialising in backend programming, he expands his knowledge in building server-side applications, databases and software architecture.\n\nPlacing special value on sharing his technical knowledge and supporting other students' growth, Emil works as a Backend Python Mentor at DevTech. In this role he contributes to sharing programming knowledge, shaping a hands-on learning environment and supporting students' technical growth.\n\nHis main interests include backend engineering, software development, databases and the development of technology projects.",
+    },
+  },
+  {
+    slug: "mehemmed-rza-cahangirov",
+    category: "TEAM",
+    fullName: "Məhəmməd Rza Cahangirov",
+    photoUrl: "/images/people/mehemmed-rza-cahangirov.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/mahammad-rza-jahangirov",
+    az: {
+      roleTitle: "Java Backend Mentor",
+      organization: null,
+      bio: "Məhəmməd Rza Cahangirov proqram təminatının hazırlanması və backend mühəndisliyi sahəsində ixtisaslaşan, Java ekosistemi və korporativ proqram həllərinin yaradılması istiqamətində praktiki təcrübə qazanan gənc proqram təminatı mühəndisidir.\n\nBakı Mühəndislik Universitetində Kompüter Elmləri üzrə təhsil alır. Peşəkar inkişafını əsasən Java, Spring Boot, PostgreSQL və müasir backend arxitekturaları üzərində qurur. Müxtəlif miqyaslı proqram layihələrinin hazırlanmasında iştirak edərək API dizaynı, verilənlər bazasının idarə olunması, sistem təhlükəsizliyi və proqram təminatının arxitekturası üzrə təcrübəsini genişləndirir.\n\nOnun diqqətçəkən layihələrindən biri çoxşirkətli idarəetmə sistemlərini əhatə edən SpecialService ERP/SaaS platformasıdır. Layihə çərçivəsində backend arxitekturası, çoxşirkətli məlumat izolyasiyası, autentifikasiya, rol əsaslı giriş idarəetməsi və müxtəlif biznes modullarının hazırlanması üzərində çalışıb.\n\nTexniki biliklərini paylaşmağa da xüsusi önəm verən Məhəmməd BoostCamp 9.0 proqramında Java Backend mentoru kimi fəaliyyət göstərib. Bu təcrübə ona həm tədris, həm də digər tələbələrin texniki inkişafına dəstək olmaq imkanı qazandırıb.\n\nMəhəmmədin əsas peşəkar maraqları backend engineering, sistem arxitekturası, enterprise software development və miqyaslana bilən proqram həllərinin hazırlanmasıdır.",
+    },
+    en: {
+      roleTitle: "Java Backend Mentor",
+      organization: null,
+      bio: "Məhəmməd Rza Cahangirov is a young software engineer specialising in software development and backend engineering, gaining hands-on experience in the Java ecosystem and building enterprise software solutions.\n\nHe studies computer science at Baku Engineering University. He builds his career mainly on Java, Spring Boot, PostgreSQL and modern backend architectures. By taking part in software projects of various scales, he expands his experience in API design, database management, system security and software architecture.\n\nOne of his notable projects is SpecialService, an ERP/SaaS platform covering multi-company management systems. On this project he worked on the backend architecture, multi-tenant data isolation, authentication, role-based access control and building various business modules.\n\nPlacing special value on sharing his technical knowledge, he worked as a Java backend mentor in the BoostCamp 9.0 programme. This experience gave him the opportunity both to teach and to support other students' technical growth.\n\nMəhəmməd's main professional interests are backend engineering, system architecture, enterprise software development and building scalable software solutions.",
+    },
+  },
+  {
+    slug: "cahid-mahmudzade",
+    category: "TEAM",
+    fullName: "Cahid Mahmudzadə",
+    photoUrl: "/images/people/cahid-mahmudzade.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/cahid-mahmudzadə-6bb55a3aa",
+    az: {
+      roleTitle: "Frontend Mentor",
+      organization: null,
+      bio: "Cahid Mahmudov frontend development, UI/UX dizayn və rəqəmsal məhsulların hazırlanması istiqamətlərinə maraq göstərən, texniki və yaradıcı yanaşmanı birləşdirməyə çalışan gənc mütəxəssisdir.\n\nBakı Mühəndislik Universitetində təhsil alan Cahid veb texnologiyaları, istifadəçi təcrübəsi və müasir interfeyslərin hazırlanması sahəsində biliklərini inkişaf etdirir. Onun əsas maraq dairəsinə istifadəçi ehtiyaclarına uyğun, funksional və estetik baxımdan düşünülmüş rəqəmsal məhsulların yaradılması daxildir.\n\nTechConnect Week 2026 çərçivəsində keçirilən AI Hackathon-da OfferGuard komandasının üzvü kimi iştirak edərək süni intellekt əsaslı HR həllinin hazırlanmasına töhfə verib. Bu təcrübə ona məhdud zaman çərçivəsində komanda ilə işləmək, ideyaları məhsula çevirmək və texniki problemlərə yaradıcı yanaşmaq imkanı qazandırıb.\n\nCahid həmçinin müxtəlif texnoloji tədbirlərdə və təlimlərdə iştirak edərək biliklərini genişləndirir. Onun peşəkar inkişafında frontend mühəndisliyi, UI/UX dizayn, məhsul düşüncəsi və texnologiya vasitəsilə istifadəçi problemlərinin həlli əsas yer tutur.",
+    },
+    en: {
+      roleTitle: "Frontend Mentor",
+      organization: null,
+      bio: "Cahid Mahmudov is a young professional interested in frontend development, UI/UX design and building digital products, striving to combine technical and creative approaches.\n\nStudying at Baku Engineering University, Cahid develops his knowledge of web technologies, user experience and building modern interfaces. His main interests include creating digital products that meet user needs and are thoughtful both functionally and aesthetically.\n\nAt the AI Hackathon held during TechConnect Week 2026, he took part as a member of the OfferGuard team and contributed to building an AI-based HR solution. This experience gave him the opportunity to work with a team under tight time constraints, turn ideas into a product and approach technical problems creatively.\n\nCahid also expands his knowledge by taking part in various technology events and trainings. Frontend engineering, UI/UX design, product thinking and solving user problems through technology play a central role in his professional growth.",
+    },
+  },
+  {
+    slug: "elgun-zalzade",
+    category: "TEAM",
+    fullName: "Elgün Zalzadə",
+    photoUrl: "/images/people/elgun-zalzade.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/elgunzalzade/",
+    az: {
+      roleTitle: "AI/ML Mentor",
+      organization: null,
+      bio: "Elgün Zalzadə informasiya texnologiyaları, kibertəhlükəsizlik və proqram təminatının hazırlanması sahələrinə maraq göstərən, texniki biliklərini müxtəlif təlim proqramları və praktiki fəaliyyətlər vasitəsilə inkişaf etdirən gənc IT mütəxəssisidir.\n\nBakı Mühəndislik Universitetində təhsil alan Elgün, informasiya təhlükəsizliyi və sistemlərin qorunması istiqamətində biliklərini genişləndirir. BoostCamp 9.0 proqramı çərçivəsində Cyber Security – Blue Team & Red Team istiqamətində intensiv təlim keçərək fərqlənmə sertifikatı əldə edib. Bu təcrübə ona informasiya təhlükəsizliyi, sistem zəifliklərinin təhlili və müdafiə mexanizmləri haqqında praktiki biliklər qazandırıb.\n\nBununla yanaşı, frontend development, proqramlaşdırma və şəbəkə texnologiyaları üzrə biliklərini də inkişaf etdirir. Müxtəlif texniki və ictimai təşəbbüslərdə iştirakı onun komanda işi, ünsiyyət və təşkilatçılıq bacarıqlarının formalaşmasına töhfə verir.\n\nElgünün əsas peşəkar maraqları kibertəhlükəsizlik, informasiya təhlükəsizliyi, proqramlaşdırma və müasir texnoloji sistemlərin öyrənilməsidir. O, davamlı öyrənmə və praktiki təcrübə vasitəsilə IT sahəsində peşəkar inkişafını davam etdirməyi hədəfləyir.",
+    },
+    en: {
+      roleTitle: "AI/ML Mentor",
+      organization: null,
+      bio: "Elgün Zalzadə is a young IT professional interested in information technology, cybersecurity and software development, developing his technical knowledge through various training programmes and hands-on work.\n\nStudying at Baku Engineering University, Elgün expands his knowledge in information security and systems protection. In the BoostCamp 9.0 programme he completed intensive training in Cyber Security – Blue Team & Red Team and earned a certificate of distinction. This experience gave him practical knowledge of information security, analysing system vulnerabilities and defence mechanisms.\n\nAlongside this, he also develops his knowledge of frontend development, programming and network technologies. Taking part in various technical and community initiatives contributes to his teamwork, communication and organisational skills.\n\nElgün's main professional interests are cybersecurity, information security, programming and learning modern technology systems. He aims to continue his professional growth in IT through continuous learning and practical experience.",
+    },
+  },
   { slug: "mentor-1", category: "MENTOR", fullName: "[Placeholder] Mentor 1", az: { roleTitle: "Nümunə mentor", organization: "Nümunə təşkilat", bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample mentor", organization: "Sample organization", bio: PLACEHOLDER_BIO_EN } },
   { slug: "speaker-1", category: "SPEAKER", fullName: "[Placeholder] Speaker 1", az: { roleTitle: "Nümunə spiker", organization: "Nümunə təşkilat", bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample speaker", organization: "Sample organization", bio: PLACEHOLDER_BIO_EN } },
 ];
+
+/** How many "coming soon" placeholder cards the team section shows after the real members. */
+export const TEAM_RESERVED_SLOTS = 2;
 
 export function getPeople(lang: string, categories: PersonCategory[]): ApiResult<Person[]> {
   const locale = toLocale(lang);
@@ -110,11 +277,14 @@ export function getPeople(lang: string, categories: PersonCategory[]): ApiResult
       fullName: p.fullName,
       roleTitle: p[locale].roleTitle,
       organization: p[locale].organization,
+      summary: p[locale].summary ?? null,
       bio: p[locale].bio,
-      photoUrl: null,
-      linkedinUrl: null,
-      githubUrl: null,
-      websiteUrl: null,
+      photoUrl: p.photoUrl ?? null,
+      linkedinUrl: p.linkedinUrl ?? null,
+      githubUrl: p.githubUrl ?? null,
+      instagramUrl: p.instagramUrl ?? null,
+      websiteUrl: p.websiteUrl ?? null,
+      featured: p.featured ?? false,
     })),
   };
 }

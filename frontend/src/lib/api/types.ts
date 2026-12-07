@@ -32,11 +32,17 @@ export interface Person {
   fullName: string;
   roleTitle: string;
   organization: string | null;
+  /** Short one-line summary shown on the card. */
+  summary: string | null;
+  /** Full text shown in the details dialog. */
   bio: string | null;
   photoUrl: string | null;
   linkedinUrl: string | null;
   githubUrl: string | null;
+  instagramUrl: string | null;
   websiteUrl: string | null;
+  /** Highlighted at the top of the team section (the chair). */
+  featured: boolean;
 }
 
 export interface Project {

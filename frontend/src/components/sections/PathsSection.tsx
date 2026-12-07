@@ -1,13 +1,11 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Section } from "@/components/ui/Section";
-import type { ApiResult, Track } from "@/lib/api/types";
-import { accentRich, SectionEmpty, SectionUnavailable } from "./shared";
-import { TrackList } from "./TrackList";
+import { accentRich } from "./shared";
+import { DirectionGrid } from "./DirectionGrid";
 
-/** #paths — Find Your Path: learning tracks from `GET /tracks`. */
-export function PathsSection({ result, index }: { result: ApiResult<Track[]>; index: number }) {
+/** #paths — Find Your Path: selectable direction cards that open each direction's WhatsApp group. */
+export function PathsSection({ index }: { index: number }) {
   const t = useTranslations("paths");
-  const locale = useLocale();
   return (
     <Section
       id="paths"
@@ -18,13 +16,7 @@ export function PathsSection({ result, index }: { result: ApiResult<Track[]>; in
       index={index}
       sticker="arrow"
     >
-      {!result.ok ? (
-        <SectionUnavailable />
-      ) : result.data.length === 0 ? (
-        <SectionEmpty message={t("empty")} />
-      ) : (
-        <TrackList tracks={result.data} pageLocale={locale} />
-      )}
+      <DirectionGrid />
     </Section>
   );
 }

@@ -212,36 +212,75 @@
   },
   "about": {
     "eyebrow": "DevTech haqqında",
-    "title": "Marağın <accent>bacarığa</accent> çevrildiyi yer.",
-    "lead": "DevTech texnologiyaya maraq göstərən tələbələri bir araya gətirir: aydın istiqamətlər üzrə öyrənmək, birlikdə layihələr qurmaq, mentorlar və spikerlərlə birgə inkişaf etmək üçün.",
-    "doTitle": "Nə edirik",
+    "title": "Biz sadəcə öyrənmirik. Birlikdə <accent>yaradırıq</accent>.",
+    "intro": "DevTech texnologiyaya maraq göstərən tələbələri bir araya gətirən, ideyaların layihələrə, öyrənməyin isə real təcrübəyə çevrildiyi tələbə icmasıdır.",
+    "who": {
+      "kicker": "Kimik biz",
+      "title": "Bir icmadan daha artığı.",
+      "body": "DevTech müxtəlif bilik və təcrübə səviyyəsinə malik tələbələrin bir-birindən öyrəndiyi, öz ideyalarını sınadığı və birlikdə inkişaf etdiyi bir mühit yaradır.",
+      "body2": "Burada əsas məqsəd yalnız proqramlaşdırma öyrənmək deyil. Biz komanda ilə işləməyi, problemlərə yaradıcı yanaşmağı, ideyaları həyata keçirməyi və bilikləri paylaşmağı təşviq edirik.",
+      "body3": "İnanırıq ki, hər kəsin paylaşacağı bir təcrübəsi, öyrənəcəyi yeni bir bacarığı və inkişaf etdirə biləcəyi bir ideyası var.",
+      "principle": "Uğur vəd etmirik — inkişaf üçün mühit təqdim edirik."
+    },
     "do": {
-      "learn": {
-        "title": "Aydın istiqamətlərlə öyrən",
-        "body": "Bir istiqamət seç, onun tələb etdiyi bacarıqları və istifadə edəcəyin alətləri gör."
-      },
-      "build": {
-        "title": "Birlikdə qur",
-        "body": "Öyrəndiklərini digər üzvlərlə birgə layihələrə çevir."
-      },
-      "grow": {
-        "title": "Mentorlarla inkişaf et",
-        "body": "Vaxtını və təcrübəsini bölüşən sahə mütəxəssisləri ilə tanış ol."
+      "kicker": "Nə edirik",
+      "title": "Öyrənirik. Sınayırıq. Yaradırıq.",
+      "items": {
+        "learn": {
+          "title": "Texniki öyrənmə",
+          "body": "Üzvlər müxtəlif texnologiya istiqamətlərini kəşf edir, bilik mübadiləsi aparır və praktiki təcrübə ilə öyrənir."
+        },
+        "hack": {
+          "title": "Hackathon və Ideathon-lar",
+          "body": "Komandalar ideyalar üzərində işləyir, problemləri həll edir və konsepsiyaları prototip və layihələrə çevirir."
+        },
+        "workshops": {
+          "title": "Seminarlar",
+          "body": "Texnologiyaların, alətlərin və real tətbiqlərin birlikdə araşdırıldığı praktiki sessiyalar."
+        },
+        "mentorship": {
+          "title": "Mentorluq və spiker görüşləri",
+          "body": "Sahə mütəxəssisləri ilə tanış olmaq, sual vermək, istiqamət almaq və real təcrübədən öyrənmək imkanı."
+        },
+        "projects": {
+          "title": "Birgə layihələr",
+          "body": "Fərqli texniki sahələrdən tələbələr birlikdə işləyir, məsuliyyəti bölüşür və ideyalarını inkişaf etdirir."
+        },
+        "community": {
+          "title": "İcma və networking",
+          "body": "Üzvlərin resurs və imkanları bölüşdüyü, bir-birinə dəstək olduğu, daim əlaqədə olan bir mühit."
+        }
       }
     },
-    "forTitle": "Kimlər üçündür",
-    "for": {
-      "students": "Başlamaq istəyən tələbələr",
-      "mentors": "Bölüşmək istəyən mütəxəssislər",
-      "partners": "Dəstək olmaq istəyən təşkilatlar"
-    },
-    "teamCta": "Komanda ilə tanış ol",
-    "note": "buradan başla"
+    "values": {
+      "kicker": "Dəyərlər",
+      "title": "Bizi birləşdirən dəyərlər.",
+      "items": {
+        "together": "Birlikdə inkişaf",
+        "openKnowledge": "Açıq bilik paylaşımı",
+        "practical": "Praktiki öyrənmə",
+        "team": "Komanda ruhu",
+        "initiative": "Yaradıcılıq və təşəbbüs",
+        "learnFromMistakes": "Səhvlərdən öyrənmək"
+      }
+    }
   },
   "paths": {
     "eyebrow": "Yolunu tap",
     "title": "Hansı istiqamət <accent>sənindir</accent>?",
-    "intro": "Hər istiqamət səviyyəsini, qazandırdığı bacarıqları və istifadə edəcəyin alətləri göstərir. Ətraflı görmək üçün birini aç.",
+    "intro": "Maraqlandığın istiqaməti seç və onun WhatsApp qrupuna qoşularaq icmaya qatıl.",
+    "join": "Qoşul",
+    "comingSoon": "Tezliklə",
+    "openGroup": "{title} — WhatsApp qrupuna qoşul",
+    "directions": {
+      "backendPython": { "title": "Backend Python", "description": "Python ilə server tərəfi, API və verilənlər bazası." },
+      "backendJava": { "title": "Backend Java", "description": "Java və Spring Boot ilə etibarlı backend sistemləri." },
+      "frontend": { "title": "Frontend", "description": "Müasir, responsiv veb interfeyslər qur." },
+      "embedded": { "title": "Embedded Systems", "description": "Mikrokontrollerlər və aparat-proqram həlləri." },
+      "aiml": { "title": "AI / ML", "description": "Süni intellekt və maşın öyrənməsi modelləri." },
+      "mobile": { "title": "Mobile Development", "description": "iOS və Android üçün mobil tətbiqlər." },
+      "uxui": { "title": "UX / UI Designer", "description": "İstifadəçi təcrübəsi və interfeys dizaynı." }
+    },
     "levelLabel": "Səviyyə",
     "show": "Ətraflı göstər",
     "hide": "Gizlət",
@@ -255,7 +294,13 @@
     "bio": "{name} haqqında",
     "linkedin": "{name} LinkedIn-də",
     "github": "{name} GitHub-da",
-    "website": "{name} — veb sayt"
+    "instagram": "{name} Instagram-da",
+    "website": "{name} — veb sayt",
+    "details": "Ətraflı",
+    "detailsFor": "Ətraflı: {name}",
+    "chair": "Sədr",
+    "comingSoon": "Tezliklə",
+    "comingSoonName": "Yeni üzv"
   },
   "team": {
     "eyebrow": "İnsanlar",

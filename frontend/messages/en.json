@@ -212,36 +212,75 @@
   },
   "about": {
     "eyebrow": "About DevTech",
-    "title": "Where curiosity turns into <accent>skill</accent>.",
-    "lead": "DevTech brings together students who are curious about technology — to learn in clear tracks, build projects together and grow alongside mentors and speakers.",
-    "doTitle": "What we do",
+    "title": "We don't just learn. We <accent>create</accent> together.",
+    "intro": "DevTech is a student community that brings together people curious about technology — a place where ideas turn into projects and learning turns into real experience.",
+    "who": {
+      "kicker": "Who we are",
+      "title": "More than a community.",
+      "body": "DevTech creates an environment where students of different knowledge and experience levels learn from one another, test their own ideas and grow together.",
+      "body2": "The goal here isn't only to learn programming. We encourage teamwork, a creative approach to problems, turning ideas into reality and sharing knowledge.",
+      "body3": "We believe everyone has an experience worth sharing, a new skill worth learning and an idea worth developing.",
+      "principle": "We don't promise success — we provide an environment for growth."
+    },
     "do": {
-      "learn": {
-        "title": "Learn in clear tracks",
-        "body": "Pick a direction and see the skills it takes and the tools you'll use."
-      },
-      "build": {
-        "title": "Build together",
-        "body": "Turn what you learn into projects with other members."
-      },
-      "grow": {
-        "title": "Grow with mentors",
-        "body": "Meet people from the field who share their time and experience."
+      "kicker": "What we do",
+      "title": "We learn. We experiment. We build.",
+      "items": {
+        "learn": {
+          "title": "Technical learning",
+          "body": "Members explore different technology directions, exchange knowledge and learn through hands-on experience."
+        },
+        "hack": {
+          "title": "Hackathons & Ideathons",
+          "body": "Teams work on ideas, solve problems and turn concepts into prototypes and projects."
+        },
+        "workshops": {
+          "title": "Workshops",
+          "body": "Practical sessions exploring technologies, tools, development processes and real-world applications."
+        },
+        "mentorship": {
+          "title": "Mentorship & speaker sessions",
+          "body": "A chance to meet industry professionals, ask questions, get guidance and learn from real experience."
+        },
+        "projects": {
+          "title": "Collaborative projects",
+          "body": "Students from different technical backgrounds work together, share responsibility and develop their ideas."
+        },
+        "community": {
+          "title": "Community & networking",
+          "body": "A continuously connected environment where members share resources and opportunities and support one another."
+        }
       }
     },
-    "forTitle": "Who it's for",
-    "for": {
-      "students": "Students who want to start",
-      "mentors": "Professionals who want to share",
-      "partners": "Organisations that want to support"
-    },
-    "teamCta": "Meet the team",
-    "note": "start here"
+    "values": {
+      "kicker": "Our values",
+      "title": "The values that connect us.",
+      "items": {
+        "together": "Growing together",
+        "openKnowledge": "Open knowledge sharing",
+        "practical": "Practical learning",
+        "team": "Team spirit",
+        "initiative": "Creativity & initiative",
+        "learnFromMistakes": "Learning from mistakes"
+      }
+    }
   },
   "paths": {
     "eyebrow": "Find your path",
     "title": "Which direction is <accent>yours</accent>?",
-    "intro": "Each track shows its level, the skills it builds and the tools you'll use. Open one to see more.",
+    "intro": "Pick the direction you're interested in and join its WhatsApp group to connect with the community.",
+    "join": "Join",
+    "comingSoon": "Coming soon",
+    "openGroup": "{title} — join the WhatsApp group",
+    "directions": {
+      "backendPython": { "title": "Backend Python", "description": "Server-side, APIs and databases with Python." },
+      "backendJava": { "title": "Backend Java", "description": "Reliable backend systems with Java and Spring Boot." },
+      "frontend": { "title": "Frontend", "description": "Build modern, responsive web interfaces." },
+      "embedded": { "title": "Embedded Systems", "description": "Microcontrollers and hardware-software solutions." },
+      "aiml": { "title": "AI / ML", "description": "Artificial intelligence and machine learning models." },
+      "mobile": { "title": "Mobile Development", "description": "Mobile apps for iOS and Android." },
+      "uxui": { "title": "UX / UI Designer", "description": "User experience and interface design." }
+    },
     "levelLabel": "Level",
     "show": "Show details",
     "hide": "Hide details",
@@ -255,7 +294,13 @@
     "bio": "About {name}",
     "linkedin": "{name} on LinkedIn",
     "github": "{name} on GitHub",
-    "website": "{name}'s website"
+    "instagram": "{name} on Instagram",
+    "website": "{name}'s website",
+    "details": "Details",
+    "detailsFor": "Details: {name}",
+    "chair": "Chair",
+    "comingSoon": "Coming soon",
+    "comingSoonName": "New member"
   },
   "team": {
     "eyebrow": "The people",
