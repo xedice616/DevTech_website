@@ -1383,6 +1383,21 @@ a.direction:hover .direction__cta {
   color: var(--color-forest-600);
 }
 
+/* An opened answer fades and slides down softly. The `hidden` attribute still governs visibility, so this only
+   plays when a panel is shown (and on first paint for a default-open panel); closing stays instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion__panel {
+    animation: accordion-reveal var(--duration-base) var(--ease-out-soft);
+  }
+}
+
+@keyframes accordion-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
 /* ------------------------------------------------------------------ contact (finale) */
 
 .contact {

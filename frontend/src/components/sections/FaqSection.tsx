@@ -15,13 +15,15 @@ export function FaqSection({ result, index }: { result: ApiResult<Faq[]>; index:
   return (
     <Section id="faq" eyebrow={t("eyebrow")} title={t("title")} surface="light" index={index} sticker="question">
       <div className="faq">
-        <div className="faq__list">
+        {/* The firefly grows curious while the visitor browses the questions. */}
+        <div className="faq__list" data-mascot-react="curious">
           {!result.ok ? (
             <SectionUnavailable />
           ) : result.data.length === 0 ? (
             <SectionEmpty message={t("empty")} />
           ) : (
             <Accordion
+              defaultOpenIds={result.data[0] ? [result.data[0].slug] : undefined}
               items={result.data.map((item) => ({
                 id: item.slug,
                 title: <span lang={item.locale !== pageLocale ? item.locale : undefined}>{item.question}</span>,

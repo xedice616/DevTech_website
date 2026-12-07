@@ -13,14 +13,18 @@ export interface AccordionItem {
 /**
  * Disclosure list (FAQ). Each header is a real <button> inside a heading, with aria-expanded/aria-controls;
  * several items may be open at once. Collapsed panels stay in the DOM but `hidden`, so find-in-page still
- * works after expanding and nothing is read out while closed.
+ * works after expanding and nothing is read out while closed. `defaultOpenIds` opens some panels on first
+ * render (e.g. the first FAQ). Opening a panel plays a soft entrance animation (sections.css), skipped under
+ * `prefers-reduced-motion`; the `hidden` attribute still governs visibility, so closing is immediate and a11y
+ * stays correct.
  */
-export function Accordion({ items, headingLevel = 3, className }: {
+export function Accordion({ items, headingLevel = 3, className, defaultOpenIds }: {
   items: AccordionItem[];
   headingLevel?: 2 | 3 | 4;
   className?: string;
+  defaultOpenIds?: readonly string[];
 }) {
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(defaultOpenIds));
   const baseId = useId();
   const Heading = `h${headingLevel}` as const;
 
@@ -61,7 +65,7 @@ export function Accordion({ items, headingLevel = 3, className }: {
                 </span>
               </button>
             </Heading>
-            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!expanded} className="pb-6 pr-12 text-fg-muted">
+            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!expanded} className="accordion__panel pb-6 pr-12 text-fg-muted">
               {item.content}
             </div>
           </div>

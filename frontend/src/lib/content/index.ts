@@ -433,9 +433,116 @@ export function getPartners(lang: string): ApiResult<Partner[]> {
 // ---------------------------------------------------------------------------- FAQ
 
 const FAQS: { slug: string; az: { question: string; answer: string }; en: { question: string; answer: string } }[] = [
-  { slug: "who-can-join", az: { question: "Nümunə sual: Kim qoşula bilər?", answer: "Nümunə cavab. Rəsmi cavab DevTech komandası tərəfindən əlavə olunacaq." }, en: { question: "Sample question: Who can join?", answer: "Placeholder answer. The official answer will be added by the DevTech team." } },
-  { slug: "is-it-free", az: { question: "Nümunə sual: İştirak ödənişlidirmi?", answer: "Nümunə cavab. Rəsmi cavab DevTech komandası tərəfindən əlavə olunacaq." }, en: { question: "Sample question: Is participation paid?", answer: "Placeholder answer. The official answer will be added by the DevTech team." } },
-  { slug: "how-to-start", az: { question: "Nümunə sual: Necə başlaya bilərəm?", answer: "Nümunə cavab. Rəsmi cavab DevTech komandası tərəfindən əlavə olunacaq." }, en: { question: "Sample question: How can I get started?", answer: "Placeholder answer. The official answer will be added by the DevTech team." } },
+  {
+    slug: "what-is-devtech",
+    az: {
+      question: "DevTech nədir?",
+      answer: "DevTech texnologiyaya, proqramlaşdırmaya və innovasiyaya maraq göstərən tələbələri bir araya gətirən tələbə icmasıdır. Məqsədimiz üzvlərin praktiki bilik qazanmasına, layihələr hazırlamasına, komanda şəklində işləməsinə və birlikdə inkişaf etməsinə şərait yaratmaqdır.",
+    },
+    en: {
+      question: "What is DevTech?",
+      answer: "DevTech is a student community that brings together students interested in technology, programming and innovation. Our goal is to help members gain practical knowledge, build projects, work as a team and grow together.",
+    },
+  },
+  {
+    slug: "who-can-join",
+    az: {
+      question: "DevTech-ə kimlər qoşula bilər?",
+      answer: "Texnologiyaya marağı olan, öyrənməyə və özünü inkişaf etdirməyə həvəsli bütün tələbələr icmamıza qoşula bilər. Əvvəlcədən yüksək texniki biliklərə sahib olmaq vacib deyil. Əsas olan maraq, təşəbbüs və aktiv iştirak istəyidir.",
+    },
+    en: {
+      question: "Who can join DevTech?",
+      answer: "Any student who is curious about technology and eager to learn and grow can join. You don't need advanced technical skills beforehand — what matters is curiosity, initiative and a willingness to take part.",
+    },
+  },
+  {
+    slug: "coding-required",
+    az: {
+      question: "İcmaya qoşulmaq üçün proqramlaşdırma bilmək vacibdirmi?",
+      answer: "Xeyr. DevTech yalnız təcrübəli proqramçılar üçün nəzərdə tutulmayıb. Yeni başlayanlar da müxtəlif fəaliyyətlərdə iştirak edə, digər üzvlərdən öyrənə və öz inkişaf yollarını müəyyən edə bilərlər.",
+    },
+    en: {
+      question: "Do I need to know how to code to join?",
+      answer: "No. DevTech isn't only for experienced programmers. Beginners can take part in different activities, learn from other members and find their own path to grow.",
+    },
+  },
+  {
+    slug: "events",
+    az: {
+      question: "DevTech çərçivəsində hansı tədbirlər keçirilir?",
+      answer: "İcmada hackathonlar, ideathonlar, praktiki workshoplar, mentor görüşləri, spiker sessiyaları və komanda layihələri təşkil olunur. Bu fəaliyyətlər üzvlərin nəzəri biliklərini praktiki təcrübəyə çevirməsinə kömək edir.",
+    },
+    en: {
+      question: "What events does DevTech run?",
+      answer: "The community organizes hackathons, ideathons, hands-on workshops, mentor meetups, speaker sessions and team projects. These activities help members turn theory into practical experience.",
+    },
+  },
+  {
+    slug: "real-projects",
+    az: {
+      question: "DevTech üzvləri real layihələrdə iştirak edə bilirlərmi?",
+      answer: "Bəli. Üzvlər müxtəlif ideyalar ətrafında komandalar formalaşdıraraq layihələr üzərində işləyə bilərlər. Bu prosesdə komanda işi, problem həlli, texniki bacarıqlar və layihə idarəetməsi kimi təcrübələr qazanılır.",
+    },
+    en: {
+      question: "Can members take part in real projects?",
+      answer: "Yes. Members can form teams around different ideas and work on projects together. Along the way they gain experience in teamwork, problem-solving, technical skills and project management.",
+    },
+  },
+  {
+    slug: "mentor-support",
+    az: {
+      question: "İcmada mentor dəstəyi mövcuddurmu?",
+      answer: "Bəli. DevTech mentorlar və sahə mütəxəssisləri ilə görüşlər təşkil etməyi, təcrübə mübadiləsini və üzvlərin inkişafına dəstək göstərilməsini hədəfləyir. AICTSA tərəfindən də icmaya mentorluq dəstəyi nəzərdə tutulub.",
+    },
+    en: {
+      question: "Is mentor support available?",
+      answer: "Yes. DevTech aims to arrange meetings with mentors and industry professionals, exchange experience and support members' growth. AICTSA also provides mentorship support to the community.",
+    },
+  },
+  {
+    slug: "directions",
+    az: {
+      question: "DevTech-də hansı texnologiya istiqamətləri üzrə inkişaf etmək mümkündür?",
+      answer: "İcma proqramlaşdırma, backend, frontend, mobil proqramlaşdırma, süni intellekt, data və digər texnologiya istiqamətlərinə maraq göstərən tələbələri birləşdirir. İstiqamətlər üzrə fəaliyyətlər üzvlərin maraq və təşəbbüsləri əsasında formalaşdırılır.",
+    },
+    en: {
+      question: "Which technology directions can I grow in?",
+      answer: "The community brings together students interested in programming, backend, frontend, mobile development, artificial intelligence, data and other technology directions. Activities in each direction are shaped around members' interests and initiative.",
+    },
+  },
+  {
+    slug: "pricing",
+    az: {
+      question: "DevTech-ə qoşulmaq ödənişlidirmi?",
+      answer: "DevTech-in əsas məqsədi tələbələr üçün əlçatan inkişaf və əməkdaşlıq mühiti yaratmaqdır. İştirak şərtləri konkret tədbir və fəaliyyətin formatından asılı olaraq elan edilir.",
+    },
+    en: {
+      question: "Is joining DevTech paid?",
+      answer: "DevTech's main goal is to create an accessible environment for students to grow and collaborate. Participation terms are announced depending on the format of each specific event or activity.",
+    },
+  },
+  {
+    slug: "partners",
+    az: {
+      question: "DevTech hansı təşkilatlarla əməkdaşlıq edir?",
+      answer: "DevTech universitet mühitində BEU-nun dəstəyi ilə fəaliyyət göstərir. Eyni zamanda icma Azərbaycan İnformasiya və Kommunikasiya Texnologiyaları Sənayesi Assosiasiyası (AICTSA) tərəfindən seçilib və maliyyə və mentorluq dəstəyi əldə edir.",
+    },
+    en: {
+      question: "Which organizations does DevTech work with?",
+      answer: "DevTech operates within the university with the support of BEU. The community has also been selected by the Azerbaijan Information and Communication Technologies Industry Association (AICTSA) and receives financial and mentorship support.",
+    },
+  },
+  {
+    slug: "how-to-join",
+    az: {
+      question: "DevTech-ə necə qoşula bilərəm?",
+      answer: "Vebsaytımızdakı əlaqə və ya icmaya qoşulma bölməsindən müraciət edə, elanlarımızı və sosial media hesablarımızı izləyə bilərsən. Yeni üzvlər üçün qeydiyyat və iştirak imkanları müvafiq elanlar vasitəsilə paylaşılır.",
+    },
+    en: {
+      question: "How can I join DevTech?",
+      answer: "You can reach out through the contact or join section on our website and follow our announcements and social media accounts. Registration and participation opportunities for new members are shared through the relevant announcements.",
+    },
+  },
 ];
 
 export function getFaqs(lang: string): ApiResult<Faq[]> {
