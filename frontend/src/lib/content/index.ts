@@ -417,25 +417,94 @@ export function getPeople(lang: string, categories: PersonCategory[]): ApiResult
 interface ProjectText {
   title: string;
   summary: string | null;
+  problem: string | null;
+  solution: string | null;
   description: string | null;
 }
 
-const PROJECTS: { slug: string; status: Project["status"]; techStack: string[]; year: number | null; az: ProjectText; en: ProjectText }[] = [
+const PROJECTS: {
+  slug: string;
+  status: Project["status"];
+  techStack: string[];
+  year: number | null;
+  visualKey: string;
+  az: ProjectText;
+  en: ProjectText;
+}[] = [
   {
-    slug: "sample-project-1",
-    status: "ACTIVE",
-    techStack: ["Java", "Spring Boot", "PostgreSQL"],
+    slug: "smart-bus-tracking",
+    status: "IN_DEVELOPMENT",
+    techStack: ["GPS", "IoT", "Artificial Intelligence", "Real-time Data", "Mobile Application"],
     year: 2026,
-    az: { title: "Nümunə layihə 1", summary: "Qısa nümunə xülasə.", description: "Bu, nümunə mətnidir. Real layihə təsviri DevTech komandası tərəfindən əlavə olunacaq." },
-    en: { title: "Sample project 1", summary: "A short placeholder summary.", description: "This is placeholder text. The real project description will be added by the DevTech team." },
+    visualKey: "bus",
+    az: {
+      title: "Ağıllı Avtobus İzləmə Sistemi",
+      summary: "Avtobusların doluluğunu və gəlmə vaxtını real vaxtda göstərən, sərnişinlərə alternativ marşrutlar təklif edən ağıllı izləmə sistemi.",
+      problem:
+        "İctimai nəqliyyatda avtobusların sıxlığı, uzun gözləmə müddəti və sərnişinlərin avtobusun doluluğu barədə əvvəlcədən məlumat ala bilməməsi.",
+      solution:
+        "GPS, IoT sensorları və süni intellekt vasitəsilə avtobusların doluluğunu və gəlmə vaxtını real vaxtda göstərən, sərnişinlərə alternativ marşrutlar təklif edən sistem.",
+      description: null,
+    },
+    en: {
+      title: "Smart Bus Tracking System",
+      summary: "A smart tracking system that shows bus occupancy and arrival time in real time and suggests alternative routes to passengers.",
+      problem:
+        "Crowding on public transport, long waiting times, and passengers having no way to know in advance how full a bus is.",
+      solution:
+        "A system that uses GPS, IoT sensors and artificial intelligence to show bus occupancy and arrival time in real time and offers passengers alternative routes.",
+      description: null,
+    },
   },
   {
-    slug: "sample-project-2",
+    slug: "smartpark-uni",
     status: "IN_DEVELOPMENT",
-    techStack: ["TypeScript", "Next.js"],
+    techStack: ["Computer Vision", "Artificial Intelligence", "IoT", "Image Processing", "Mobile Application"],
     year: 2026,
-    az: { title: "Nümunə layihə 2", summary: "Qısa nümunə xülasə.", description: "Bu, nümunə mətnidir. Real layihə təsviri DevTech komandası tərəfindən əlavə olunacaq." },
-    en: { title: "Sample project 2", summary: "A short placeholder summary.", description: "This is placeholder text. The real project description will be added by the DevTech team." },
+    visualKey: "parking",
+    az: {
+      title: "SmartPark Uni",
+      summary: "Computer Vision və IoT ilə boş park yerlərini real vaxtda müəyyənləşdirən ağıllı parklanma sistemi.",
+      problem:
+        "Universitet ətrafında boş park yeri tapmaq çətinliyi, vaxt itkisi və yaranan tıxaclar.",
+      solution:
+        "Computer Vision və IoT texnologiyaları ilə boş park yerlərini real vaxtda müəyyənləşdirən və istifadəçilərə göstərən ağıllı parklanma sistemi.",
+      description: null,
+    },
+    en: {
+      title: "SmartPark Uni",
+      summary: "A smart parking system that uses computer vision and IoT to detect free parking spots in real time.",
+      problem:
+        "The difficulty of finding a free parking spot around the university, wasted time and the traffic it creates.",
+      solution:
+        "A smart parking system that uses computer vision and IoT to detect free parking spots in real time and show them to users.",
+      description: null,
+    },
+  },
+  {
+    slug: "routecast",
+    status: "IN_DEVELOPMENT",
+    techStack: ["Artificial Intelligence", "NLP", "Text-to-Speech", "Offline Processing", "Mobile Application"],
+    year: 2026,
+    visualKey: "route",
+    az: {
+      title: "RouteCast",
+      summary: "PDF və Word materiallarını AI ilə xülasələşdirən, yolun müddətinə uyğun audio dərslərə çevirən ağıllı öyrənmə tətbiqi.",
+      problem:
+        "Tələbələrin ictimai nəqliyyatda vaxt itirməsi və yolda dərs materiallarından səmərəli istifadə edə bilməməsi.",
+      solution:
+        "PDF və Word materiallarını AI vasitəsilə xülasələşdirən, yolun müddətinə uyğun audio dərslərə çevirən və offline rejimdə işləyən ağıllı öyrənmə tətbiqi.",
+      description: null,
+    },
+    en: {
+      title: "RouteCast",
+      summary: "A smart learning app that summarizes PDF and Word materials with AI and turns them into audio lessons that fit the length of the trip.",
+      problem:
+        "Students losing time on public transport and being unable to make effective use of study materials while travelling.",
+      solution:
+        "A smart learning app that uses AI to summarize PDF and Word materials, turns them into audio lessons matched to the trip length, and works offline.",
+      description: null,
+    },
   },
 ];
 
@@ -448,10 +517,13 @@ export function getProjects(lang: string): ApiResult<Project[]> {
       locale,
       title: p[locale].title,
       summary: p[locale].summary,
+      problem: p[locale].problem,
+      solution: p[locale].solution,
       description: p[locale].description,
       status: p.status,
       techStack: p.techStack,
       coverImageUrl: null,
+      visualKey: p.visualKey,
       repoUrl: null,
       liveUrl: null,
       year: p.year,
