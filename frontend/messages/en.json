@@ -57,6 +57,13 @@
     "sectionsTitle": "Sections",
     "contactTitle": "Contact",
     "contactCta": "Write to us",
+    "followTitle": "Follow us",
+    "social": {
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "whatsappChannel": "WhatsApp channel",
+      "whatsappGroup": "WhatsApp group (for members)"
+    },
     "copyright": "© {year} DevTech"
   },
   "common": {

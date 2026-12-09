@@ -57,6 +57,13 @@
     "sectionsTitle": "Bölmələr",
     "contactTitle": "Əlaqə",
     "contactCta": "Bizə yazın",
+    "followTitle": "Bizi izləyin",
+    "social": {
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "whatsappChannel": "WhatsApp kanalı",
+      "whatsappGroup": "WhatsApp qrupu (üzvlər üçün)"
+    },
     "copyright": "© {year} DevTech"
   },
   "common": {
