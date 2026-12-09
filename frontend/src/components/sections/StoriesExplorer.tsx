@@ -244,6 +244,16 @@ function StoryDetails({ story, pageLocale, onLeave }: { story: StoryView; pageLo
 
       {story.body && <p className="whitespace-pre-line leading-relaxed">{story.body}</p>}
 
+      {story.galleryImageUrls.length > 0 && (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {story.galleryImageUrls.map((url) => (
+            <li key={url} className="relative aspect-square overflow-hidden rounded-lg bg-surface-muted">
+              <Image src={url} alt="" fill unoptimized={isExternalImage(url)} sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
+            </li>
+          ))}
+        </ul>
+      )}
+
       {story.externalUrl ? (
         <div className="flex flex-col items-start gap-2">
           <ExternalLink href={story.externalUrl} className={buttonClasses()}>

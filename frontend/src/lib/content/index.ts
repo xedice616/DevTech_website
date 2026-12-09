@@ -475,26 +475,110 @@ const STORIES: {
   occurredOn: string | null;
   activityType: Story["activityType"];
   subjectName: string | null;
+  coverImageUrl?: string | null;
+  galleryImageUrls?: string[];
   az: StoryText;
   en: StoryText;
 }[] = [
   {
-    slug: "sample-workshop",
+    slug: "tech-meetup-2026",
     category: "ACTIVITY",
-    occurredOn: "2026-10-15",
-    activityType: "WORKSHOP",
+    occurredOn: "2026-12-08",
+    activityType: "EVENT",
     subjectName: null,
-    az: { title: "Nümunə: Seminar", summary: "Qısa nümunə xülasə.", body: "Bu, nümunə mətnidir.", location: "Nümunə məkan", subjectRole: null },
-    en: { title: "Sample: Workshop", summary: "A short placeholder summary.", body: "This is placeholder text.", location: "Sample venue", subjectRole: null },
+    coverImageUrl: "/images/stories/tech-meetup-2026.jpg",
+    galleryImageUrls: [
+      "/images/stories/tech-meetup-2026-g1.jpg",
+      "/images/stories/tech-meetup-2026-g2.jpg",
+      "/images/stories/tech-meetup-2026-g3.jpg",
+    ],
+    az: {
+      title: "Tech MeetUp — Special Guest: Elvin Abbasov",
+      summary:
+        "DevTech, CyberTech və InnoTech icmalarının birgə təşkil etdiyi ilk böyük tədbir; xüsusi qonaq Elvin Abbasov.",
+      body:
+        "İcmalarımızın inkişaf yolunda növbəti mühüm addım DevTech, CyberTech və InnoTech icmalarının bir araya gələrək birgə tədbir təşkil etməsi oldu. Bu görüş fərqli texnologiya istiqamətlərini təmsil edən tələbələri, icma rəhbərlərini və sənaye nümayəndələrini vahid platformada birləşdirmək məqsədi daşıyırdı.\n\nTədbir çərçivəsində iştirakçılar texnologiya sahəsindəki təcrübələrini bölüşmək, yeni insanlarla tanış olmaq, ideyalar mübadiləsi aparmaq və gələcək əməkdaşlıqlar üçün əlaqələr qurmaq imkanı əldə etdilər. Proqramımız həm maarifləndirici çıxışları, həm interaktiv fəaliyyətləri, həm də tələbələrin fəal iştirakını təşviq edən hissələri əhatə edirdi.\n\nBu təşəbbüsün əsas dəyəri fərqli istiqamətlərdə fəaliyyət göstərən icmaların rəqabət əvəzinə əməkdaşlıq edərək daha böyük nəticələr əldə edə biləcəyini nümayiş etdirmək idi.\n\nBizim üçün bu tədbir sadəcə növbəti görüş deyil, TechTribe ruhunun — birlikdə öyrənmək, yaratmaq, paylaşmaq və inkişaf etmək prinsipinin real müstəvidə təzahürü oldu. Üç icmanın ortaq səyləri gələcək birgə layihələr və daha geniş texnoloji təşəbbüslər üçün yeni imkanlar yaratdı.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
+    en: {
+      title: "Tech MeetUp — Special Guest: Elvin Abbasov",
+      summary:
+        "The first big joint event organised by the DevTech, CyberTech and InnoTech communities, with special guest Elvin Abbasov.",
+      body:
+        "The next important step in our communities' growth was DevTech, CyberTech and InnoTech coming together to organise a joint event. This gathering aimed to bring students representing different areas of technology, community leaders and industry representatives onto a single platform.\n\nDuring the event, participants had the chance to share their experience in technology, meet new people, exchange ideas and build connections for future collaborations. Our programme included educational talks, interactive activities and segments encouraging students' active participation.\n\nThe core value of this initiative was to show that communities working in different directions can achieve greater results by collaborating instead of competing.\n\nFor us, this event was not just another meeting, but a real-world expression of the TechTribe spirit — the principle of learning, creating, sharing and growing together. The joint efforts of the three communities created new opportunities for future joint projects and broader technology initiatives.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
   },
   {
-    slug: "sample-hackathon",
+    slug: "techtribe-2026",
     category: "ACTIVITY",
-    occurredOn: "2026-06-20",
-    activityType: "HACKATHON",
+    occurredOn: "2026-11-27",
+    activityType: "EVENT",
     subjectName: null,
-    az: { title: "Nümunə: Hakaton", summary: "Qısa nümunə xülasə.", body: "Bu, nümunə mətnidir.", location: "Nümunə məkan", subjectRole: null },
-    en: { title: "Sample: Hackathon", summary: "A short placeholder summary.", body: "This is placeholder text.", location: "Sample venue", subjectRole: null },
+    coverImageUrl: "/images/stories/techtribe-2026.jpg",
+    galleryImageUrls: [
+      "/images/stories/techtribe-2026-g1.jpg",
+      "/images/stories/techtribe-2026-g2.jpg",
+      "/images/stories/techtribe-2026-g3.jpg",
+      "/images/stories/techtribe-2026-g4.jpg",
+      "/images/stories/techtribe-2026-g5.jpg",
+      "/images/stories/techtribe-2026-g6.jpg",
+      "/images/stories/techtribe-2026-g7.jpg",
+      "/images/stories/techtribe-2026-g8.jpg",
+      "/images/stories/techtribe-2026-g9.jpg",
+    ],
+    az: {
+      title: "TechTribe — İcmaların Seçim Günü",
+      summary:
+        "InfoDay-dən sonra TechTribe çərçivəsində keçirilən icmaların seçim və təqdimat günü.",
+      body:
+        "İlk InfoDay tədbirimizdən sonra fəaliyyətimizin növbəti mühüm mərhələsi TechTribe çərçivəsində keçirilən icmaların seçim və təqdimat günü oldu. Bu mərhələdə DevTech və digər texnologiya icmalarının rəhbərləri olaraq fəaliyyət istiqamətlərimizi, gələcək hədəflərimizi, inkişaf strategiyamızı və universitetin texnoloji ekosisteminə verə biləcəyimiz töhfələri münsiflər heyətinin qarşısında təqdim etdik.\n\nTəqdimat zamanı icmamızın missiyasını, tələbələr üçün planlaşdırdığımız praktiki təlimləri, texniki görüşləri, proqramlaşdırma yarışlarını, hackathonları və layihəyönümlü fəaliyyətləri ətraflı şəkildə izah etdik. Eyni zamanda, davamlı və aktiv tələbə icması formalaşdırmaq üçün hazırladığımız fəaliyyət planını və uzunmüddətli inkişaf vizyonumuzu bölüşdük.\n\nBu görüş bizim üçün sadəcə təqdimat mərhələsi deyil, ideyalarımızı əsaslandırmaq, gördüyümüz işləri nümayiş etdirmək və daha böyük hədəflər uğrunda məsuliyyət götürmək imkanı idi.\n\nNəticədə, icmalarımızın birgə inkişaf istiqaməti TechTribe adı altında formalaşan daha geniş əməkdaşlıq mühitinin əsasını qoydu. Bu mərhələ ideyadan real fəaliyyətə, kiçik bir təşəbbüsdən daha böyük texnoloji topluluğa doğru atdığımız növbəti addım oldu.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
+    en: {
+      title: "TechTribe — Communities' Selection Day",
+      summary:
+        "After InfoDay, the communities' selection and pitch day held as part of TechTribe.",
+      body:
+        "After our first InfoDay event, the next important stage of our work was the communities' selection and pitch day held as part of TechTribe. At this stage, as leaders of DevTech and other technology communities, we presented our areas of activity, future goals, development strategy and the contributions we can make to the university's technological ecosystem before a jury.\n\nDuring the presentation, we explained in detail our community's mission, the hands-on trainings, technical meetups, programming contests, hackathons and project-oriented activities we plan for students. We also shared the action plan and long-term development vision we prepared for building a sustainable and active student community.\n\nFor us, this meeting was not just a presentation stage, but an opportunity to justify our ideas, showcase the work we have done and take responsibility for bigger goals.\n\nAs a result, the joint development direction of our communities laid the foundation for a broader collaboration environment formed under the name TechTribe. This stage was our next step from idea to real action, from a small initiative toward a larger technology community.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
+  },
+  {
+    slug: "infoday-2026",
+    category: "ACTIVITY",
+    occurredOn: "2026-11-17",
+    activityType: "EVENT",
+    subjectName: null,
+    coverImageUrl: "/images/stories/infoday-2026.jpg",
+    galleryImageUrls: [
+      "/images/stories/infoday-2026-g1.jpg",
+      "/images/stories/infoday-2026-g2.jpg",
+      "/images/stories/infoday-2026-g3.jpg",
+      "/images/stories/infoday-2026-g4.jpg",
+    ],
+    az: {
+      title: "İlk görüş sessiyası",
+      summary:
+        "DevTech və Cyber icmalarının birgə təşkilatçılığı ilə universitetdə keçirdiyimiz ilk tanıtım (InfoDay) tədbiri.",
+      body:
+        "DevTech və Cyber icmalarının birgə təşkilatçılığı ilə universitetdə ilk tanıtım InfoDay tədbirimizi keçirdik. Tədbirin əsas məqsədi tələbələri icmalarımızın fəaliyyəti, texnologiya sahəsindəki imkanlar və gələcək layihələrimizlə tanış etmək, eyni zamanda universitet daxilində daha güclü texnoloji əməkdaşlıq mühiti formalaşdırmaq idi.\n\nGörüş zamanı iştirakçılara icmalarımızın missiyası, fəaliyyət istiqamətləri, planlaşdırılan təlimlər, praktiki workshop-lar, hackathonlar və komanda əsaslı layihələr haqqında məlumat verildi. Tələbələr öz maraq dairələrini bölüşmək, suallar ünvanlamaq və gələcək fəaliyyətlərimizə qoşulmaq imkanı əldə etdilər.\n\nİlk tədbirimiz 130-dan çox iştirakçını bir araya gətirdi və icmalarımızın ümumi üzvlük sayı 200-ü keçdi. Bu nəticə universitet tələbələrinin texnologiyaya, innovasiyaya və birgə öyrənməyə olan marağının göstəricisi oldu.\n\nBizim üçün bu InfoDay sadəcə tanıtım tədbiri deyildi. Bu, tələbələrin ideyalarını reallaşdıra biləcəyi, biliklərini paylaşa biləcəyi və birlikdə inkişaf edə biləcəyi daha böyük bir ekosistemin ilk addımı idi.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
+    en: {
+      title: "First meet-up — InfoDay",
+      summary:
+        "Our first InfoDay introduction event at the university, co-organised by the DevTech and Cyber communities.",
+      body:
+        "Together with the Cyber community, we held our first InfoDay introduction event at the university. The main goal was to introduce students to our communities' activities, the opportunities in technology and our upcoming projects, while also building a stronger environment for technological collaboration within the university.\n\nDuring the meeting, participants learned about our communities' mission, areas of activity, planned trainings, hands-on workshops, hackathons and team-based projects. Students had the chance to share their interests, ask questions and join our future activities.\n\nOur first event brought together more than 130 participants, and the total membership of our communities passed 200. This result reflected students' interest in technology, innovation and learning together.\n\nFor us, this InfoDay was not just an introduction event. It was the first step toward a larger ecosystem where students can realise their ideas, share their knowledge and grow together.",
+      location: "Baku Engineering University",
+      subjectRole: null,
+    },
   },
   {
     slug: "sample-member-story",
@@ -519,7 +603,8 @@ export function getStories(lang: string): ApiResult<Story[]> {
       summary: s[locale].summary,
       body: s[locale].body,
       occurredOn: s.occurredOn,
-      coverImageUrl: null,
+      coverImageUrl: s.coverImageUrl ?? null,
+      galleryImageUrls: s.galleryImageUrls ?? [],
       externalUrl: null,
       activityType: s.activityType,
       location: s[locale].location,
@@ -543,6 +628,8 @@ const PARTNERS: { slug: string; name: string; tier: Partner["tier"]; logoUrl: st
   { slug: "luhive", name: "Luhive", tier: "PARTNER", logoUrl: "/images/partners/luhive.png", websiteUrl: null, az: null, en: null },
   { slug: "summeet", name: "SumMeet", tier: "PARTNER", logoUrl: "/images/partners/summeet.png", websiteUrl: null, az: null, en: null },
   { slug: "holberton", name: "Holberton Azerbaijan", tier: "PARTNER", logoUrl: "/images/partners/holberton.png", websiteUrl: null, az: null, en: null },
+  { slug: "innotech", name: "InnoTech", tier: "PARTNER", logoUrl: "/images/partners/innotech.png", websiteUrl: null, az: null, en: null },
+  { slug: "datatech", name: "Datatech", tier: "PARTNER", logoUrl: "/images/partners/datatech.png", websiteUrl: null, az: null, en: null },
 ];
 
 export function getPartners(lang: string): ApiResult<Partner[]> {

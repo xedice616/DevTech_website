@@ -69,6 +69,8 @@ export interface Story {
   /** ISO date (yyyy-mm-dd); activities only. */
   occurredOn: string | null;
   coverImageUrl: string | null;
+  /** Extra photos shown as a gallery grid in the detail dialog; empty when there are none. */
+  galleryImageUrls: string[];
   externalUrl: string | null;
   activityType: ActivityType | null;
   location: string | null;
