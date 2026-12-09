@@ -38,8 +38,8 @@ export function Header({ homeHref, sectionLinks = true }: { homeHref: string; se
       )}
     >
       <div className="mx-auto flex h-(--header-h) w-full max-w-(--container-content) items-center gap-4 px-(--spacing-gutter) xl:gap-6">
-        <a href={sectionLinks ? "#home" : homeHref} className="shrink-0 rounded-full">
-          <Logo size={48} alt={t("a11y.homeLink")} priority className="size-11 lg:size-12" />
+        <a href={sectionLinks ? "#home" : homeHref} className="shrink-0 rounded-lg">
+          <Logo size={40} alt={t("a11y.homeLink")} priority className="h-8 lg:h-9" />
         </a>
 
         <nav aria-label={t("a11y.mainNavigation")} className="hidden flex-1 justify-center lg:flex">

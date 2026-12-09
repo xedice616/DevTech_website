@@ -62,8 +62,8 @@ export function MobileMenu({ homeHref }: { homeHref: string }) {
       >
         <div className="flex h-full flex-col">
           <div className="flex h-(--header-h) items-center justify-between px-(--spacing-gutter)">
-            <a href={homeHref} onClick={close} className="rounded-full">
-              <Logo size={44} alt={t("a11y.homeLink")} />
+            <a href={homeHref} onClick={close} className="rounded-lg">
+              <Logo size={36} alt={t("a11y.homeLink")} className="h-8" />
             </a>
             <button
               type="button"
