@@ -116,8 +116,8 @@
       "COLLABORATION": "Əməkdaşlıq"
     },
     "partnerTier": {
-      "STRATEGIC": "Strateji tərəfdaş",
-      "PARTNER": "Tərəfdaş",
+      "STRATEGIC": "Sponsor",
+      "PARTNER": "Əməkdaş",
       "SUPPORTER": "Dəstəkçi"
     }
   },
@@ -354,8 +354,8 @@
     "title": "Tərəfdaşlar",
     "intro": "DevTech-ə və onun üzvlərinə dəstək olan təşkilatlar.",
     "tiers": {
-      "STRATEGIC": "Strateji tərəfdaşlar",
-      "PARTNER": "Tərəfdaşlar",
+      "STRATEGIC": "Sponsorlar",
+      "PARTNER": "Əməkdaşlar",
       "SUPPORTER": "Dəstəkçilər"
     },
     "visit": "{name} — veb sayt",

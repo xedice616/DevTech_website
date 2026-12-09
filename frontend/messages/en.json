@@ -116,8 +116,8 @@
       "COLLABORATION": "Collaboration"
     },
     "partnerTier": {
-      "STRATEGIC": "Strategic partner",
-      "PARTNER": "Partner",
+      "STRATEGIC": "Sponsor",
+      "PARTNER": "Collaborator",
       "SUPPORTER": "Supporter"
     }
   },
@@ -354,8 +354,8 @@
     "title": "Partners",
     "intro": "Organisations that support DevTech and its members.",
     "tiers": {
-      "STRATEGIC": "Strategic partners",
-      "PARTNER": "Partners",
+      "STRATEGIC": "Sponsors",
+      "PARTNER": "Collaborators",
       "SUPPORTER": "Supporters"
     },
     "visit": "{name} website",

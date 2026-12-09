@@ -158,7 +158,7 @@ const PEOPLE: PersonEntry[] = [
   {
     slug: "turqan-ciragzade",
     category: "TEAM",
-    fullName: "Turqan Çırağzadə",
+    fullName: "Turqan Çıraqzadə",
     photoUrl: "/images/people/turqan-ciragzade.jpg",
     linkedinUrl: "https://www.linkedin.com/in/turganchiragzade/",
     az: {
@@ -171,7 +171,7 @@ const PEOPLE: PersonEntry[] = [
       roleTitle: "AI/ML Mentor",
       organization: null,
       summary: "Mentoring in artificial intelligence and machine learning.",
-      bio: "Turqan Çırağzadə is a young professional specialising in artificial intelligence, data science and machine learning, with a particular interest in applying technology to solve real-world problems.\n\nHe studies information technology in the SABAH programme at Baku Engineering University and deepens his knowledge in data science at Div Academy. He advances his career through hands-on projects, technology competitions and innovation programmes.\n\nHe has gained experience as a team lead in hackathons and innovation projects, working on AI-based solutions and project management. He is a finalist of Digital Challenge Azerbaijan 2026 and a 4th-place winner of TechConnect AI Hackathon 2026.\n\nAt TechBrains Baku 2026 he spoke on artificial intelligence and machine learning, sharing his technical knowledge with a wider audience.\n\nTurqan's main interests include artificial intelligence, data analytics, innovation, technology research and knowledge sharing. He values both personal growth and bringing new ideas to life as a team.",
+      bio: "Turqan Çıraqzadə is a young professional specialising in artificial intelligence, data science and machine learning, with a particular interest in applying technology to solve real-world problems.\n\nHe studies information technology in the SABAH programme at Baku Engineering University and deepens his knowledge in data science at Div Academy. He advances his career through hands-on projects, technology competitions and innovation programmes.\n\nHe has gained experience as a team lead in hackathons and innovation projects, working on AI-based solutions and project management. He is a finalist of Digital Challenge Azerbaijan 2026 and a 4th-place winner of TechConnect AI Hackathon 2026.\n\nAt TechBrains Baku 2026 he spoke on artificial intelligence and machine learning, sharing his technical knowledge with a wider audience.\n\nTurqan's main interests include artificial intelligence, data analytics, innovation, technology research and knowledge sharing. He values both personal growth and bringing new ideas to life as a team.",
     },
   },
   {
@@ -259,8 +259,131 @@ const PEOPLE: PersonEntry[] = [
       bio: "Elgün Zalzadə is a young IT professional interested in information technology, cybersecurity and software development, developing his technical knowledge through various training programmes and hands-on work.\n\nStudying at Baku Engineering University, Elgün expands his knowledge in information security and systems protection. In the BoostCamp 9.0 programme he completed intensive training in Cyber Security – Blue Team & Red Team and earned a certificate of distinction. This experience gave him practical knowledge of information security, analysing system vulnerabilities and defence mechanisms.\n\nAlongside this, he also develops his knowledge of frontend development, programming and network technologies. Taking part in various technical and community initiatives contributes to his teamwork, communication and organisational skills.\n\nElgün's main professional interests are cybersecurity, information security, programming and learning modern technology systems. He aims to continue his professional growth in IT through continuous learning and practical experience.",
     },
   },
-  { slug: "mentor-1", category: "MENTOR", fullName: "[Placeholder] Mentor 1", az: { roleTitle: "Nümunə mentor", organization: "Nümunə təşkilat", bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample mentor", organization: "Sample organization", bio: PLACEHOLDER_BIO_EN } },
-  { slug: "speaker-1", category: "SPEAKER", fullName: "[Placeholder] Speaker 1", az: { roleTitle: "Nümunə spiker", organization: "Nümunə təşkilat", bio: PLACEHOLDER_BIO_AZ }, en: { roleTitle: "Sample speaker", organization: "Sample organization", bio: PLACEHOLDER_BIO_EN } },
+  // Speakers who share their experience with the community. Roles/bios drafted from public information
+  // (LinkedIn is not directly readable) and awaiting the team's confirmation — not fabricated beyond what was found.
+  {
+    slug: "elvin-abbasov",
+    category: "SPEAKER",
+    fullName: "Elvin Abbasov",
+    photoUrl: "/images/people/elvin-abbasov-v2.png",
+    linkedinUrl: "https://www.linkedin.com/in/elvin-abbasov/",
+    az: { roleTitle: "Virtual Azerbaijan Group", organization: null, bio: null },
+    en: { roleTitle: "Virtual Azerbaijan Group", organization: null, bio: null },
+  },
+  {
+    slug: "malik-mammadli",
+    category: "SPEAKER",
+    fullName: "Malik Mammadli",
+    photoUrl: "/images/people/malik-mammadli-v2.png",
+    linkedinUrl: "https://www.linkedin.com/in/malikmammadli/",
+    az: {
+      roleTitle: "GDG Baku İcma Lideri",
+      organization: "Google Developer Groups Baku",
+      summary: "Google Developer Groups Baku icmasına rəhbərlik edir.",
+      bio: "Malik Mammadli Google Developer Groups (GDG) Baku icmasının rəhbəridir və texnologiya həvəskarlarını bir araya gətirən tədbirlər, görüşlər və bilik paylaşımı təşəbbüsləri təşkil edir.",
+    },
+    en: {
+      roleTitle: "GDG Baku Community Lead",
+      organization: "Google Developer Groups Baku",
+      summary: "Leads the Google Developer Groups Baku community.",
+      bio: "Malik Mammadli is the lead of the Google Developer Groups (GDG) Baku community, organising events, meetups and knowledge-sharing initiatives that bring technology enthusiasts together.",
+    },
+  },
+  {
+    slug: "tural-asgarov",
+    category: "SPEAKER",
+    fullName: "Tural Asgarov",
+    photoUrl: "/images/people/tural-asgarov.png",
+    linkedinUrl: "https://www.linkedin.com/in/turalasgar/",
+    az: {
+      roleTitle: "Proqram Mühəndisi",
+      organization: null,
+      summary: "Go/Golang üzrə ixtisaslaşan, 10 ildən çox təcrübəli proqram mühəndisi.",
+      bio: "Tural Asgarov 10 ildən çox proqram mühəndisliyi təcrübəsinə malik mütəxəssisdir və əsasən Go/Golang ilə backend proqram təminatının hazırlanması üzrə çalışır.",
+    },
+    en: {
+      roleTitle: "Software Engineer",
+      organization: null,
+      summary: "Software engineer with 10+ years of experience, specialising in Go/Golang.",
+      bio: "Tural Asgarov is a software engineer with more than 10 years of experience, working mainly on backend software development with Go/Golang.",
+    },
+  },
+  {
+    slug: "orkhan-shirinov",
+    category: "SPEAKER",
+    fullName: "Orkhan Shirinov",
+    photoUrl: "/images/people/orkhan-shirinov.png",
+    linkedinUrl: "https://www.linkedin.com/in/orkhanshirin/",
+    az: {
+      roleTitle: "Senior Proqram Mühəndisi",
+      organization: null,
+      summary: "AI-native backend və agentic workflow-lar üzrə Senior proqram mühəndisi.",
+      bio: "Orkhan Shirinov AI-native backend sistemləri və agentic workflow-lar üzrə ixtisaslaşan Senior Proqram Mühəndisidir. Əsas texnologiyaları AWS, Python, Rust və TypeScript-dir.",
+    },
+    en: {
+      roleTitle: "Senior Software Engineer",
+      organization: null,
+      summary: "Senior software engineer focused on AI-native backend and agentic workflows.",
+      bio: "Orkhan Shirinov is a Senior Software Engineer specialising in AI-native backend systems and agentic workflows. His main technologies include AWS, Python, Rust and TypeScript.",
+    },
+  },
+  {
+    slug: "mahammad-hasanov",
+    category: "SPEAKER",
+    fullName: "Mahammad Hasanov",
+    photoUrl: "/images/people/mahammad-hasanov.png",
+    linkedinUrl: "https://www.linkedin.com/in/mhasanov1996/",
+    az: {
+      roleTitle: "Business Analyst Chapter Lead",
+      organization: "ABB",
+      summary: "ABB-də Business Analyst Chapter Lead.",
+      bio: "Mahammad Hasanov ABB-də Business Analyst Chapter Lead vəzifəsində çalışır və 5 ildən çox bu sahədə təcrübəyə malikdir.",
+    },
+    en: {
+      roleTitle: "Business Analyst Chapter Lead",
+      organization: "ABB",
+      summary: "Business Analyst Chapter Lead at ABB.",
+      bio: "Mahammad Hasanov is a Business Analyst Chapter Lead at ABB, with more than 5 years of experience there.",
+    },
+  },
+  {
+    slug: "asim-azizov",
+    category: "SPEAKER",
+    fullName: "Asim Azizov",
+    photoUrl: "/images/people/asim-azizov.png",
+    linkedinUrl: "https://www.linkedin.com/in/asim-azizov/",
+    az: {
+      roleTitle: "Biznes Analitik",
+      organization: "Kapital Bank",
+      summary: "Kapital Bank-da Biznes Analitik.",
+      bio: "Asim Azizov Kapital Bank-da Biznes Analitik kimi çalışır və Azərbaycan Dövlət Neft və Sənaye Universitetində magistr təhsili alır.",
+    },
+    en: {
+      roleTitle: "Business Analyst",
+      organization: "Kapital Bank",
+      summary: "Business Analyst at Kapital Bank.",
+      bio: "Asim Azizov works as a Business Analyst at Kapital Bank and is a master's student at Azerbaijan State Oil and Industry University.",
+    },
+  },
+  {
+    slug: "huseyn-mammadov",
+    category: "SPEAKER",
+    fullName: "Huseyn Mammadov",
+    photoUrl: "/images/people/huseyn-mammadov.png",
+    linkedinUrl: null,
+    az: {
+      roleTitle: "Computer Vision Mühəndisi",
+      organization: "HAL-X",
+      summary: "HAL-X-də kompüter görmə (computer vision) üzrə çalışır.",
+      bio: "Huseyn Mammadov HAL-X-də kompüter görmə (computer vision) sahəsində çalışır — öz sözləri ilə, kompüterlərə görməyi öyrədir.",
+    },
+    en: {
+      roleTitle: "Computer Vision Engineer",
+      organization: "HAL-X",
+      summary: "Working on computer vision at HAL-X.",
+      bio: "Huseyn Mammadov works on computer vision at HAL-X — in his own words, he lets computers see.",
+    },
+  },
 ];
 
 /** How many "coming soon" placeholder cards the team section shows after the real members. */
@@ -409,9 +532,17 @@ export function getStories(lang: string): ApiResult<Story[]> {
 
 // ---------------------------------------------------------------------------- Partners
 
-const PARTNERS: { slug: string; name: string; tier: Partner["tier"]; az: string | null; en: string | null }[] = [
-  { slug: "partner-a", name: "[Placeholder] Partner A", tier: "STRATEGIC", az: "Bu, nümunə mətnidir.", en: "This is placeholder text." },
-  { slug: "partner-b", name: "[Placeholder] Partner B", tier: "SUPPORTER", az: "Bu, nümunə mətnidir.", en: "This is placeholder text." },
+// STRATEGIC tier is shown as "Sponsorlar / Sponsors" on the larger tiles; PARTNER as "Əməkdaşlar / Collaborators".
+// Descriptions are left null (no invented copy); the logo itself is the content. Add websiteUrl to make a logo link out.
+const PARTNERS: { slug: string; name: string; tier: Partner["tier"]; logoUrl: string | null; websiteUrl: string | null; az: string | null; en: string | null }[] = [
+  // Sponsors — institutional and financial support.
+  { slug: "aictia", name: "AICTIA", tier: "STRATEGIC", logoUrl: "/images/partners/aictia.jpg", websiteUrl: null, az: null, en: null },
+  { slug: "bmu", name: "Bakı Mühəndislik Universiteti", tier: "STRATEGIC", logoUrl: "/images/partners/bmu.png", websiteUrl: null, az: null, en: null },
+  { slug: "idda", name: "İnnovasiya və Rəqəmsal İnkişaf Agentliyi", tier: "STRATEGIC", logoUrl: "/images/partners/idda.png", websiteUrl: null, az: null, en: null },
+  // Collaborating communities.
+  { slug: "luhive", name: "Luhive", tier: "PARTNER", logoUrl: "/images/partners/luhive.png", websiteUrl: null, az: null, en: null },
+  { slug: "summeet", name: "SumMeet", tier: "PARTNER", logoUrl: "/images/partners/summeet.png", websiteUrl: null, az: null, en: null },
+  { slug: "holberton", name: "Holberton Azerbaijan", tier: "PARTNER", logoUrl: "/images/partners/holberton.png", websiteUrl: null, az: null, en: null },
 ];
 
 export function getPartners(lang: string): ApiResult<Partner[]> {
@@ -423,8 +554,8 @@ export function getPartners(lang: string): ApiResult<Partner[]> {
       locale,
       name: p.name,
       description: p[locale],
-      logoUrl: null,
-      websiteUrl: null,
+      logoUrl: p.logoUrl,
+      websiteUrl: p.websiteUrl,
       tier: p.tier,
     })),
   };

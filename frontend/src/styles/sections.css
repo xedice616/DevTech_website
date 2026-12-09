@@ -1324,6 +1324,12 @@ a.direction:hover .direction__cta {
   height: 4rem;
 }
 
+/* Sponsors sit on the larger tiles, so give their logos more room (a wide banner like AICTIA would
+   otherwise render much smaller than the wordmark logos next to it). */
+.tier--strategic .partner__logo {
+  height: 7.5rem;
+}
+
 .partner__name {
   font-family: var(--font-display);
   font-size: 1.15rem;
