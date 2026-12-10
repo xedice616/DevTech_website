@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SectionId } from "@/config/sections";
+import { HeroIntro } from "@/components/hero/HeroIntro";
 import { MascotGuide } from "@/components/mascot/MascotGuide";
 import type { MascotScene } from "@/components/mascot/mascot-logic";
 import { ActiveSectionProvider } from "./ActiveSection";
@@ -21,6 +22,8 @@ export function PageShell({ homeHref, sectionIds, mascot = "home", children }: {
   const onLanding = Boolean(sectionIds?.length);
   return (
     <ActiveSectionProvider sectionIds={sectionIds ?? []}>
+      {/* Cinematic dark entrance — only on the landing page, rendered above the header so it fills the screen. */}
+      {onLanding && <HeroIntro />}
       <SkipLink />
       <Header homeHref={homeHref} sectionLinks={onLanding} />
       <main id="main" tabIndex={-1} className="outline-none">

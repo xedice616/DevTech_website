@@ -266,9 +266,12 @@
 }
 
 .firefly[data-expression="happy"] .firefly__mouth--happy,
+.firefly[data-expression="greeting"] .firefly__mouth--happy,
 .firefly[data-expression="excited"] .firefly__mouth--excited,
+.firefly[data-expression="celebrating"] .firefly__mouth--excited,
 .firefly[data-expression="curious"] .firefly__mouth--curious,
-.firefly[data-expression="sleepy"] .firefly__mouth--sleepy {
+.firefly[data-expression="sleepy"] .firefly__mouth--sleepy,
+.firefly[data-expression="thinking"] .firefly__mouth--thinking {
   display: inline;
 }
 
@@ -324,6 +327,88 @@
   transform: scaleY(0.58);
 }
 
+/* Greeting — a warm hello: brows up, a lifted tilt and the right arm waving. */
+.firefly[data-expression="greeting"] {
+  --wing-speed: 120ms;
+}
+
+.firefly[data-expression="greeting"] .firefly__tilt {
+  transform: translateY(-2px) scale(1.02);
+  transition: transform 220ms var(--ease-out-soft);
+}
+
+.firefly[data-expression="greeting"] .firefly__brow {
+  transform: translateY(-2px);
+}
+
+.firefly[data-expression="greeting"] .firefly__arm--r {
+  animation: arm-hi 340ms ease-in-out infinite alternate;
+}
+
+@keyframes arm-hi {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(-58deg);
+  }
+}
+
+/* Thinking — a pondering pause: slow wings, head tilted up, one brow raised. */
+.firefly[data-expression="thinking"] {
+  --wing-speed: 280ms;
+}
+
+.firefly[data-expression="thinking"] .firefly__tilt {
+  animation: think-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes think-bob {
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-5px);
+  }
+}
+
+.firefly[data-expression="thinking"] .firefly__brow--r {
+  transform: translateY(-6px) rotate(10deg);
+}
+
+.firefly[data-expression="thinking"] .firefly__brow--l {
+  transform: translateY(1px);
+}
+
+/* Celebrating — the excited pose cranked up: fastest wings, cheering arms, a bigger eye sparkle. */
+.firefly[data-expression="celebrating"] {
+  --wing-speed: 85ms;
+}
+
+.firefly[data-expression="celebrating"] .firefly__arm--l {
+  animation: arm-cheer 360ms ease-in-out infinite alternate;
+}
+
+.firefly[data-expression="celebrating"] .firefly__arm--r {
+  animation: arm-cheer-r 360ms ease-in-out infinite alternate;
+}
+
+.firefly[data-expression="celebrating"] .firefly__brow {
+  transform: translateY(-5px);
+}
+
+.firefly[data-expression="celebrating"] .firefly__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.45);
+}
+
+.firefly[data-expression="celebrating"] .firefly__tilt {
+  transform: translateY(-3px) scale(1.04);
+  transition: transform 200ms var(--ease-out-soft);
+}
+
 /* ======================================================================== Global guide */
 
 .mascot {
@@ -351,10 +436,37 @@
   will-change: transform;
 }
 
+/* The firefly's own glow trail (Canvas) — a soft mint wake it leaves while travelling on scroll. Behind the
+   character, above the page; purely decorative. Disabled under reduced motion (JS never starts it). */
+.mascot__trail {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind the mover within the aside's stacking context, above page content */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .mascot__bob {
   width: 100%;
   height: 100%;
   animation: mascot-bob 3.6s ease-in-out infinite;
+}
+
+/* Entrance "wake": the firefly glows into existence as it flies in (once, on load). */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot__mover {
+    animation: mascot-wake 1200ms var(--ease-out-soft) both;
+  }
+}
+
+@keyframes mascot-wake {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
 }
 
 @keyframes mascot-bob {
@@ -384,6 +496,26 @@
   }
   100% {
     transform: translateY(0) rotate(0);
+  }
+}
+
+/* A full-turn celebration leap, played once when the primary CTA is activated. */
+.mascot[data-celebrate="true"] .mascot__bob {
+  animation: mascot-celebrate 900ms var(--ease-out-soft);
+}
+
+@keyframes mascot-celebrate {
+  0% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  30% {
+    transform: translateY(-34%) rotate(-12deg) scale(1.08);
+  }
+  65% {
+    transform: translateY(-10%) rotate(372deg) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1);
   }
 }
 

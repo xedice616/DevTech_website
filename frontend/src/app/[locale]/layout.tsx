@@ -27,8 +27,18 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${onest.variable} ${fraunces.variable}`}>
+    // suppressHydrationWarning: the gate script below sets data-intro-seen before React hydrates (it reads
+    // sessionStorage / reduced-motion, which the server cannot know), so the html attributes differ by design.
+    <html lang={locale} className={`${onest.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <body>
+        {/* Runs before paint: if the cinematic entrance was already seen this session, or motion is reduced, mark
+            the document so CSS hides the overlay with no flash. See components/hero/HeroIntro.tsx. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('devtech-intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro-seen','')}}catch(e){}",
+          }}
+        />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

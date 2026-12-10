@@ -13,7 +13,14 @@ import { cn } from "@/lib/cn";
  * touching the mascot system. Purely decorative (aria-hidden) — the guide's messages are text elsewhere.
  */
 
-export type FireflyExpression = "happy" | "curious" | "excited" | "sleepy";
+export type FireflyExpression =
+  | "happy"
+  | "curious"
+  | "excited"
+  | "sleepy"
+  | "greeting"
+  | "thinking"
+  | "celebrating";
 
 const EYES = [
   { cx: 95, cy: 106 },
@@ -193,6 +200,9 @@ export function Firefly({
           </g>
           <ellipse className="firefly__mouth firefly__mouth--curious" cx="120" cy="141" rx="4.5" ry="5" fill="#0a1207" />
           <path className="firefly__mouth firefly__mouth--sleepy" d="M112 141 Q120 143 128 141" fill="none" stroke="#0a1207" strokeWidth="3" strokeLinecap="round" />
+          {/* Thinking: a small pursed mouth pulled to one side (pondering). greeting reuses the happy mouth and
+              celebrating the excited one — wired in styles/mascot.css. */}
+          <ellipse className="firefly__mouth firefly__mouth--thinking" cx="128" cy="140" rx="4" ry="4.5" fill="#0a1207" />
         </g>
       </g>
     </svg>

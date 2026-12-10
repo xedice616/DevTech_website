@@ -1,158 +1,68 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import type { LightField } from "./scene/createLightField";
-import { chooseQuality, diveProgress, type SceneQuality } from "./scene/quality";
-
-function detectWebgl(): boolean {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-
-function detectQuality(): SceneQuality {
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
-  return chooseQuality({
-    webgl: detectWebgl(),
-    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    finePointer: window.matchMedia("(pointer: fine)").matches,
-    viewportWidth: window.innerWidth,
-    saveData: nav.connection?.saveData,
-    cores: nav.hardwareConcurrency || undefined,
-    memory: nav.deviceMemory,
-  });
-}
 
 /**
- * The hero's pinned stage and its 3D scene. Server-rendered content (headline, CTAs, static fallback) is passed
- * in; this component only adds behaviour:
- * - picks a quality level, and lazy-loads three.js + the light field only when the device gets WebGL (`quality.ts`);
- * - publishes the scroll "dive" progress as `--p` on the section (drives the CSS exit of the text and the veil)
- *   and to the scene;
- * - CTA hover/focus (`[data-hero-energy]`) energises the structure;
- * - pauses rendering off-screen / in hidden tabs, disposes everything on unmount, falls back on any failure.
- * State is exposed as data attributes (`data-scene`, `data-motion`) so styling stays in CSS.
+ * The hero's stage on the light editorial surface — a cinematic, mascot-led first screen. The composition, its
+ * one-time entrance "bloom", the oversized ghost wordmark and the scroll parallax all live in CSS (styles/motion.css),
+ * and the global DevTech firefly guide flies to this stage's anchor (`data-mascot-anchor="home"`). No WebGL — the
+ * cinematic feel is CSS (+ the firefly's own Canvas glow trail).
+ *
+ * This client wrapper adds one lightweight touch of life: it publishes the pointer's position over the hero as
+ * `--px`/`--py` (-1..1) CSS variables, which the orb reads to bank in 3D toward the cursor. One rAF-throttled
+ * listener, only on fine pointers with motion allowed; otherwise the variables stay at rest (identity transform).
+ * All motion is reduced-motion-gated in CSS.
+ *
+ * - `ghost`: a giant, low-contrast outline wordmark that drifts behind the headline on scroll (decorative).
  */
-export function HeroStage({ labelledBy, fallback, children }: { labelledBy: string; fallback: ReactNode; children: ReactNode }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
+export function HeroStage({ labelledBy, ghost, children }: { labelledBy: string; ghost?: string; children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const container = sceneRef.current;
-    if (!section || !container || typeof window.matchMedia !== "function") return;
+    const el = ref.current;
+    if (!el) return;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
 
-    const quality = detectQuality();
-    const motion = quality === "full" || quality === "lite";
-    section.dataset.quality = quality;
-    section.dataset.motion = motion ? "on" : "off";
-
-    let field: LightField | null = null;
-    let cancelled = false;
-    let visible = true;
-    const fail = () => {
-      section.dataset.scene = "fallback";
-      field?.dispose();
-      field = null;
-    };
-
-    // Scroll dive (only with motion; under reduced motion the section is not pinned at all).
     let frame = 0;
-    const stage = section.firstElementChild as HTMLElement | null;
-    const updateProgress = () => {
+    let px = 0;
+    let py = 0;
+    const apply = () => {
       frame = 0;
-      const rect = section.getBoundingClientRect();
-      const pinnedAt = stage ? parseFloat(getComputedStyle(stage).top) || 0 : 0; // the sticky offset (header height)
-      const p = diveProgress(rect.top - pinnedAt, rect.height, stage?.offsetHeight ?? window.innerHeight);
-      section.style.setProperty("--p", p.toFixed(4));
-      field?.setProgress(p);
+      el.style.setProperty("--px", px.toFixed(3));
+      el.style.setProperty("--py", py.toFixed(3));
     };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      if (!frame) frame = requestAnimationFrame(apply);
     };
-    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
-      updateProgress();
-    }
-
-    // CTA energy.
-    const energisers = Array.from(section.querySelectorAll<HTMLElement>("[data-hero-energy]"));
-    const energyOn = () => field?.setEnergy(true);
-    const energyOff = () => field?.setEnergy(false);
-    for (const el of energisers) {
-      el.addEventListener("pointerenter", energyOn);
-      el.addEventListener("pointerleave", energyOff);
-      el.addEventListener("focus", energyOn);
-      el.addEventListener("blur", energyOff);
-    }
-
-    // Visibility → run / pause.
-    const sync = () => field?.setRunning(visible && document.visibilityState === "visible");
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = Boolean(entry?.isIntersecting);
-      sync();
-    });
-    observer.observe(section);
-    document.addEventListener("visibilitychange", sync);
-
-    if (quality === "none") {
-      section.dataset.scene = "fallback";
-    } else {
-      section.dataset.scene = "loading";
-      import("./scene/createLightField")
-        .then(({ createLightField }) =>
-          createLightField({
-            container,
-            interactionTarget: section,
-            anchor: section.querySelector<HTMLElement>('[data-mascot-anchor="home"]'),
-            quality,
-            onReady: () => {
-              if (!cancelled) section.dataset.scene = "ready";
-            },
-            onFail: fail,
-          }),
-        )
-        .then((created) => {
-          if (cancelled) return created.dispose();
-          field = created;
-          updateProgress();
-          sync();
-        })
-        .catch(fail);
-    }
-
+    const onLeave = () => {
+      px = 0;
+      py = 0;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelled = true;
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-      for (const el of energisers) {
-        el.removeEventListener("pointerenter", energyOn);
-        el.removeEventListener("pointerleave", energyOff);
-        el.removeEventListener("focus", energyOn);
-        el.removeEventListener("blur", energyOff);
-      }
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      field?.dispose();
-      field = null;
+      if (frame) cancelAnimationFrame(frame);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} id="home" aria-labelledby={labelledBy} className="hero surface-dark" data-scene="static">
-      <div className="hero__stage">
-        <div ref={sceneRef} className="hero-scene" aria-hidden="true">
-          {fallback}
-        </div>
-        <div className="hero__scrim" aria-hidden="true" />
-        {children}
-        <div className="hero__veil" aria-hidden="true" />
-      </div>
+    <section ref={ref} id="home" aria-labelledby={labelledBy} className="hero">
+      {/* One-time entrance: a soft cream wash that blooms away as the firefly lands. Decorative, non-blocking. */}
+      <span className="hero__bloom" aria-hidden="true" />
+      {ghost && (
+        <span className="hero__ghost" aria-hidden="true">
+          {ghost}
+        </span>
+      )}
+      <div className="hero__stage">{children}</div>
     </section>
   );
 }

@@ -109,13 +109,20 @@ describe("MobileMenu", () => {
 });
 
 describe("Footer", () => {
-  it("lists eight sections, a contact link and no external channel links", () => {
+  it("lists eight sections, a contact link, an email and the official community channels", () => {
     renderIntl(<Footer homeHref="/az" />);
     const nav = screen.getByRole("navigation", { name: "Altbilgi naviqasiyası" });
     expect(within(nav).getAllByRole("link")).toHaveLength(8);
     expect(screen.getByRole("link", { name: "Bizə yazın" })).toHaveAttribute("href", "#contact");
+    // Gmail contact as a mailto link (not an external http link).
+    expect(screen.getByRole("link", { name: /devtechbeu@gmail\.com/ })).toHaveAttribute("href", "mailto:devtechbeu@gmail.com");
+    // The four official community channels open safely in a new tab.
     const external = screen.getAllByRole("link").filter((a) => /^https?:/.test(a.getAttribute("href") ?? ""));
-    expect(external).toEqual([]);
+    expect(external).toHaveLength(4);
+    for (const link of external) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    }
     expect(screen.getByText(`© ${new Date().getFullYear()} DevTech`)).toBeInTheDocument();
   });
 

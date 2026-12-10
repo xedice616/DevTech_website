@@ -17,8 +17,8 @@ const SOCIAL_LINKS: { key: string; icon: IconName; href: string }[] = [
 
 /**
  * Footer on the dark brand surface (UX-WIREFRAMES §12): brand · sections · contact; bottom bar with © and AZ|EN.
- * Social/community channels are intentionally absent until DevTech supplies official links
- * (PRODUCT-STRATEGY §10) — no placeholder or guessed URLs.
+ * Includes the Gmail contact and DevTech's official community channels (LinkedIn, Instagram, two WhatsApp links),
+ * each opening in a new tab. These are the real links supplied by DevTech — no placeholder or guessed URLs.
  */
 export function Footer({ homeHref, sectionLinks = true }: { homeHref: string; sectionLinks?: boolean }) {
   const t = useTranslations();

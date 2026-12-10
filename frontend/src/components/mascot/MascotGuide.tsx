@@ -14,8 +14,11 @@ import { dockFor, mascotContext, type MascotContext, type MascotScene, bubbleSid
  * - Context: route scene (home / styleguide / notFound) + the active section on the landing page.
  * - Position: flies to the context's anchor (`[data-mascot-anchor="<context>"]`, e.g. the hero stage or the 404
  *   panel) while that anchor is on screen; otherwise docks at a per-section spot in the page margin.
- * - Life: follows the cursor a little, looks at it, flaps faster while travelling, blinks, dozes off when idle.
- * - Reactions: elements with `data-mascot-react="excited|curious"` change its expression on hover/focus;
+ * - Life: follows the cursor a little, looks at it, flaps faster while travelling, blinks; when left alone it
+ *   drifts from lively → pondering (~13s) → dozing (~30s), and hops when the cursor comes very close.
+ * - Personality beats: a greeting wave when it first flies in, and a full-turn celebration when the primary CTA
+ *   (`data-mascot-celebrate`) is activated. These outrank the idle mood but yield to a deliberate hover reaction.
+ * - Reactions: elements with `data-mascot-react="excited|curious|…"` change its expression on hover/focus;
  *   `data-mascot-say="<key>"` adds a short line.
  * - Tips: one short line per context, once per session, auto-hiding; closable; after two closes it stays quiet
  *   (remembered). Clicking the firefly shows/hides the current tip. Components can also ask for a line when
@@ -47,13 +50,18 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const moverRef = useRef<HTMLDivElement>(null);
   const fireflyRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<HTMLCanvasElement>(null);
   const contextRef = useRef(context);
 
   const [expression, setExpression] = useState<FireflyExpression>("happy");
   const [tip, setTip] = useState<string | null>(null);
   const [side, setSide] = useState<"left" | "right" | "below">("left");
   const [hop, setHop] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
   const reactionRef = useRef<FireflyExpression | null>(null);
+  // A transient personality beat (greeting on entrance, celebrating on the primary CTA) that outranks the idle
+  // mood but yields to a deliberate hover reaction. Null when the guide is in its ordinary idle/gaze life.
+  const overrideRef = useRef<FireflyExpression | null>(null);
   const hideTimer = useRef<number>(0);
 
   const showTip = (key: string, ms = 7000) => {
@@ -93,12 +101,67 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
+
+    // Glow trail: a soft mint wake the firefly leaves while travelling (the "creative on scroll" touch). One canvas,
+    // capped sparks, its own light rAF that only runs while sparks are alive. Never under reduced motion.
+    const canvas = trailRef.current;
+    const ctx = reduced ? null : (canvas?.getContext("2d") ?? null);
+    let dpr = 1;
+    const sizeCanvas = () => {
+      if (!canvas) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+    };
+    sizeCanvas();
+    type Spark = { x: number; y: number; life: number; r: number };
+    const trail: Spark[] = [];
+    let trailFrame = 0;
+    const drawTrail = () => {
+      trailFrame = 0;
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Additive blending so overlapping sparks bloom into a bright glowing wake rather than a flat smear.
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const s = trail[i]!;
+        s.life *= 0.9;
+        if (s.life < 0.03) {
+          trail.splice(i, 1);
+          continue;
+        }
+        const x = s.x * dpr;
+        const y = s.y * dpr;
+        const r = s.r * dpr * (0.6 + s.life * 1.1);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        // Hot near-white core → mint → transparent: a firefly's glow, not a paint stroke.
+        g.addColorStop(0, `rgba(222, 255, 236, ${(0.55 * s.life).toFixed(3)})`);
+        g.addColorStop(0.35, `rgba(138, 212, 169, ${(0.42 * s.life).toFixed(3)})`);
+        g.addColorStop(1, "rgba(138, 212, 169, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+      if (trail.length && document.visibilityState === "visible") trailFrame = window.requestAnimationFrame(drawTrail);
+    };
+    const scheduleTrail = () => {
+      if (!trailFrame && document.visibilityState === "visible") trailFrame = window.requestAnimationFrame(drawTrail);
+    };
+
     // Entrance: with motion allowed the guide flies in from above the top-left; otherwise it simply appears.
     const pos = { x: window.innerWidth * 0.18, y: -160, size: 88, ready: !reduced };
     document.documentElement.dataset.guide = "on";
     const pointer = { x: -1, y: -1, active: false };
     let lastActivity = performance.now();
     let sleepy = false;
+    // Idle mood arc: active → (13s) pondering → (30s) dozing. Tracked apart from `sleepy` so the stages only fire
+    // on change, not every frame.
+    let idleMood: FireflyExpression = "happy";
+    // Proximity: a small hop when the pointer comes very close, at most once every few seconds.
+    let wasNear = false;
+    let lastProximity = 0;
     let frame = 0;
     let lastSide = "";
     let lastTransform = "";
@@ -165,10 +228,30 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
       const distance = Math.hypot(gx - pos.x, gy - pos.y);
       setData("moving", String(distance > 6));
 
+      // Leave a spark while travelling (mostly during the scroll journey); the trail fades on its own.
+      if (ctx && distance > 4) {
+        trail.push({ x: pos.x, y: pos.y, life: 1, r: Math.max(14, pos.size * 0.34) });
+        if (trail.length > 90) trail.shift();
+        scheduleTrail();
+      }
+
       if (pointer.active) {
         const look = lookVector(pointer.x - pos.x, pointer.y - pos.y, 4.5);
         art.style.setProperty("--look-x", `${look.x.toFixed(2)}px`);
         art.style.setProperty("--look-y", `${look.y.toFixed(2)}px`);
+
+        // A playful hop when the cursor gets very close (debounced, and never over a scripted beat).
+        if (fine && !reduced && !overrideRef.current) {
+          const near = Math.hypot(pointer.x - pos.x, pointer.y - pos.y) < pos.size * 0.72;
+          if (near && !wasNear && performance.now() - lastProximity > 4000) {
+            wasNear = true;
+            lastProximity = performance.now();
+            setHop(true);
+            window.setTimeout(() => setHop(false), 650);
+          } else if (!near) {
+            wasNear = false;
+          }
+        }
       }
 
       // Resting in the footer or tucked away: no speech bubble over the content.
@@ -182,10 +265,12 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
         setSide(nextSide);
       }
 
-      const idle = performance.now() - lastActivity > 30000;
-      if (idle !== sleepy) {
-        sleepy = idle;
-        if (!reactionRef.current) setExpression(idle ? "sleepy" : "happy");
+      const idleMs = performance.now() - lastActivity;
+      const mood: FireflyExpression = idleMs > 30000 ? "sleepy" : idleMs > 13000 ? "thinking" : "happy";
+      if (mood !== idleMood) {
+        idleMood = mood;
+        sleepy = mood === "sleepy";
+        if (!reactionRef.current && !overrideRef.current) setExpression(mood);
       }
 
       // Anchors move with scrolling (incl. the hero's scroll-driven transform) and layout changes. While anchored the
@@ -201,16 +286,26 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
     const schedule = () => {
       if (!frame && document.visibilityState === "visible") frame = window.requestAnimationFrame(tick);
     };
-    // The loop may be stopped while the visitor is idle, so one tick is scheduled for when "sleepy" is due.
-    let sleepTimer = 0;
-    const armSleepTimer = () => {
-      window.clearTimeout(sleepTimer);
-      sleepTimer = window.setTimeout(schedule, 30050);
+    // The loop may be stopped while the visitor is idle, so ticks are scheduled for when each idle stage is due
+    // (pondering at 13s, dozing at 30s).
+    let idleTimerThink = 0;
+    let idleTimerSleep = 0;
+    const armIdleTimers = () => {
+      window.clearTimeout(idleTimerThink);
+      window.clearTimeout(idleTimerSleep);
+      idleTimerThink = window.setTimeout(schedule, 13050);
+      idleTimerSleep = window.setTimeout(schedule, 30050);
     };
     const wake = () => {
       lastActivity = performance.now();
       stillFrames = 0;
-      armSleepTimer();
+      // Any activity returns the guide to its lively self, unless a hover reaction or scripted beat owns the face.
+      if (idleMood !== "happy") {
+        idleMood = "happy";
+        sleepy = false;
+        if (!reactionRef.current && !overrideRef.current) setExpression("happy");
+      }
+      armIdleTimers();
       schedule();
     };
     // Content above an anchor can change size without a scroll (accordions, images, fonts): the page height changes.
@@ -236,14 +331,42 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
       if (!el) return;
       const mood = el.dataset.mascotReact as FireflyExpression;
       reactionRef.current = mood;
-      setExpression(mood);
+      // A playing celebration keeps the face until it finishes; the hover is remembered for when it does.
+      if (!overrideRef.current) setExpression(mood);
       if (el.dataset.mascotSay) showTip(el.dataset.mascotSay, 3200);
     };
     const unreact = (e: Event) => {
       const el = (e.target as Element | null)?.closest?.("[data-mascot-react]");
       if (!el) return;
       reactionRef.current = null;
-      setExpression(sleepy ? "sleepy" : "happy");
+      if (!overrideRef.current) setExpression(sleepy ? "sleepy" : "happy");
+    };
+
+    // Entrance greeting: a warm wave once the guide has flown in. Falls back to a static greeting pose under
+    // reduced motion, then settles.
+    let overrideTimer = 0;
+    const endOverride = () => {
+      overrideRef.current = null;
+      setCelebrate(false);
+      setExpression(reactionRef.current ?? (sleepy ? "sleepy" : "happy"));
+    };
+    const greetTimer = window.setTimeout(() => {
+      if (reactionRef.current) return; // visitor already interacting — skip the hello
+      overrideRef.current = "greeting";
+      setExpression("greeting");
+      window.clearTimeout(overrideTimer);
+      overrideTimer = window.setTimeout(endOverride, 2200);
+    }, 700);
+
+    // Celebrating: the primary CTA activation triggers a full-turn leap + cheer, once, outranking the hover mood.
+    const onCelebrate = (e: Event) => {
+      if (!(e.target as Element | null)?.closest?.("[data-mascot-celebrate]")) return;
+      overrideRef.current = "celebrating";
+      setExpression("celebrating");
+      setCelebrate(true);
+      wake();
+      window.clearTimeout(overrideTimer);
+      overrideTimer = window.setTimeout(endOverride, 900);
     };
 
     const isField = (el: EventTarget | null) =>
@@ -294,20 +417,27 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", wake, { passive: true });
+    window.addEventListener("resize", sizeCanvas, { passive: true });
     window.addEventListener("keydown", wake);
     document.addEventListener("visibilitychange", wake);
     document.addEventListener("pointerover", react);
     document.addEventListener("pointerout", unreact);
     document.addEventListener("focusin", react);
     document.addEventListener("focusout", unreact);
-    armSleepTimer();
+    document.addEventListener("click", onCelebrate);
+    armIdleTimers();
     tick();
 
     return () => {
       delete document.documentElement.dataset.guide;
       if (frame) window.cancelAnimationFrame(frame);
+      if (trailFrame) window.cancelAnimationFrame(trailFrame);
+      window.removeEventListener("resize", sizeCanvas);
       resized?.disconnect();
-      window.clearTimeout(sleepTimer);
+      window.clearTimeout(idleTimerThink);
+      window.clearTimeout(idleTimerSleep);
+      window.clearTimeout(greetTimer);
+      window.clearTimeout(overrideTimer);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
@@ -322,6 +452,7 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
       document.removeEventListener("pointerout", unreact);
       document.removeEventListener("focusin", react);
       document.removeEventListener("focusout", unreact);
+      document.removeEventListener("click", onCelebrate);
     };
   }, []);
 
@@ -356,7 +487,8 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
 
   return (
     // A labelled complementary landmark, so the guide's controls and tips are not loose content outside landmarks.
-    <aside ref={rootRef} aria-label={t("label")} className="mascot" data-context={context} data-hop={hop || undefined} style={{ "--mascot-size": "88px" } as CSSProperties}>
+    <aside ref={rootRef} aria-label={t("label")} className="mascot" data-context={context} data-hop={hop || undefined} data-celebrate={celebrate || undefined} style={{ "--mascot-size": "88px" } as CSSProperties}>
+      <canvas ref={trailRef} className="mascot__trail" aria-hidden="true" />
       <div ref={moverRef} className="mascot__mover" style={{ transform: "translate3d(-200px, -200px, 0)" }}>
         <div ref={fireflyRef} className="mascot__bob">
           <Firefly expression={expression} className="size-full" />

@@ -131,13 +131,12 @@
   "hero": {
     "eyebrow": "DevTech · Texnologiya icması",
     "title": "Texnologiyada öz yolunu <accent>birlikdə</accent> qur.",
-    "lead": "Öyrənmək, layihələr qurmaq və mentorlarla birlikdə inkişaf etmək üçün bir araya gələn icma.",
+    "lead": "Texnologiyaya həvəsli tələbələrin icması — birlikdə öyrənir, real layihələr qurur və bir-birimizin yolunu işıqlandırırıq.",
     "primaryCta": "Yolunu tap",
-    "secondaryCta": "Bizə yaz",
+    "secondaryCta": "Bizə qoşul",
     "scrollCue": "Daxil ol",
     "scrollCueLabel": "Növbəti bölməyə keç: Haqqımızda",
-    "hint": "Kursoru gəzdir · klik et — işıqlar dalğalanır",
-    "hintTouch": "Toxun — işıqlar dalğalanır",
+    "skipIntro": "Keç",
     "guideNote": "kiçik bələdçin",
     "lightNote": "işığını tap"
   },

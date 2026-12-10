@@ -11,13 +11,11 @@ import { cn } from "@/lib/cn";
 import { HeroStage } from "./HeroStage";
 
 /**
- * #home — "Find your light". A night garden of firefly lights (WebGL, scene/createLightField.ts) and the DevTech
- * firefly guide, large, as the hero's main character. The guide is the global mascot: it flies in and settles on
- * this stage's anchor (`data-mascot-anchor="home"`), its light brightens the fireflies around it, and when the
- * visitor scrolls it flies forward with the camera into the page — then docks at the edge and keeps guiding.
- *
- * Server component: copy, CTAs and a static firefly (shown only if the global guide cannot take over) are plain
- * HTML. Copy is DRAFT (hero.* messages) until DevTech approves it (PRODUCT-STRATEGY §10 Q1); no figures row.
+ * #home — "Enter the world of DevTech". A calm, editorial hero on the light brand surface: a dominant display
+ * headline and two CTAs beside the hero's one focal visual — the DevTech firefly living inside its own small
+ * glowing "habitat" world. The firefly is the global guide: it flies in, greets, and settles on this stage's
+ * anchor (`data-mascot-anchor="home"`); a static firefly is server-rendered as a fallback. Copy is DRAFT
+ * (hero.* messages) until DevTech approves it.
  */
 export function Hero() {
   const t = useTranslations();
@@ -26,35 +24,13 @@ export function Hero() {
   const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
   return (
-    <HeroStage labelledBy="home-heading" fallback={<div className="hero-fallback" />}>
-      <div className="hero__guide">
-        <div className="hero__anchor" data-mascot-anchor="home">
-          <Firefly className="hero__guide-placeholder size-full" />
-        </div>
-        <div className="hero__stickers" aria-hidden="true">
-          <span className="hero__note">
-            <StickerNote>{t("hero.guideNote")}</StickerNote>
-            <Sticker name="arrow" tone="cream" className="hero__note-arrow" />
-          </span>
-          <Sticker name="sparkle" tone="lime" className="hero__spark hero__spark--a" />
-          <Sticker name="sparkle" tone="mint" className="hero__spark hero__spark--b" />
-          <Sticker name="code" tone="mint" className="hero__code" />
-          <Sticker name="rays" tone="lime" className="hero__rays" />
-        </div>
-      </div>
-
+    <HeroStage labelledBy="home-heading" ghost="DEVTECH">
       <Container className="hero__layout">
-        <div className="hero__top">
+        <div className="hero__copy">
           <Eyebrow className="hero-enter" style={stagger(0)}>
             {t("hero.eyebrow")}
           </Eyebrow>
-          <p className="hero__hint" aria-hidden="true">
-            <span className="hero__hint-fine">{t("hero.hint")}</span>
-            <span className="hero__hint-touch">{t("hero.hintTouch")}</span>
-          </p>
-        </div>
 
-        <div className="hero__content">
           <h1 id="home-heading" className="hero__title font-display font-medium">
             <span className="sr-only">{stripAccent(title)}</span>
             <span aria-hidden="true">
@@ -70,54 +46,66 @@ export function Hero() {
                       ))}
                     </span>
                   </span>
-                  {word.some((p) => p.accent) && <Sticker name="underline" tone="lime" className="hero-title__underline" />}
+                  {word.some((p) => p.accent) && <Sticker name="underline" tone="mint" className="hero-title__underline" />}
                 </Fragment>
               ))}
             </span>
           </h1>
 
-          <div className="hero__footer">
-            <p className="hero-enter max-w-md text-lead text-fg-muted" style={stagger(words.length + 1)}>
-              {t("hero.lead")}
-              <StickerNote className="hero__light-note">
-                <Sticker name="sparkle" tone="lime" className="size-3.5" />
-                {t("hero.lightNote")}
-              </StickerNote>
-            </p>
-            <div className="hero-enter flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={stagger(words.length + 2)}>
-              <a
-                href="#paths"
-                data-hero-energy
-                data-mascot-react="excited"
-                data-mascot-say="cta"
-                className={buttonClasses({ size: "lg", className: "hero-cta group w-full sm:w-auto" })}
-              >
-                <span>{t("hero.primaryCta")}</span>
-                <span className="hero-cta__icon" aria-hidden="true">
-                  <Icon name="arrowRight" className="size-4" />
-                </span>
-              </a>
-              <a
-                href="#contact"
-                data-hero-energy
-                data-mascot-react="curious"
-                data-mascot-say="contactCta"
-                className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}
-              >
-                {t("hero.secondaryCta")}
-              </a>
-            </div>
+          <p className="hero__lead hero-enter" style={stagger(words.length + 1)}>
+            {t("hero.lead")}
+          </p>
+
+          <div className="hero__ctas hero-enter" style={stagger(words.length + 2)}>
+            <a
+              href="#paths"
+              data-mascot-react="excited"
+              data-mascot-say="cta"
+              data-mascot-celebrate
+              className={buttonClasses({ size: "lg", className: "hero-cta group w-full sm:w-auto" })}
+            >
+              <span>{t("hero.primaryCta")}</span>
+              <span className="hero-cta__icon" aria-hidden="true">
+                <Icon name="arrowRight" className="size-4" />
+              </span>
+            </a>
+            <a
+              href="#contact"
+              data-mascot-react="curious"
+              data-mascot-say="contactCta"
+              className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}
+            >
+              {t("hero.secondaryCta")}
+            </a>
           </div>
         </div>
 
-        <a href="#about" className="hero-scroll-cue hero-enter" style={stagger(words.length + 4)}>
-          <span aria-hidden="true">{t("hero.scrollCue")}</span>
-          <span className="sr-only">{t("hero.scrollCueLabel")}</span>
-          <span aria-hidden="true" className="hero-scroll-cue__track">
-            <span className="hero-scroll-cue__fill" />
+        <div className="hero__visual">
+          <div className="hero__orb" aria-hidden="true">
+            <span className="hero__orb-sheen" />
+            <span className="hero__mote hero__mote--a" />
+            <span className="hero__mote hero__mote--b" />
+            <span className="hero__mote hero__mote--c" />
+          </div>
+          <div className="hero__guide">
+            <div className="hero__anchor" data-mascot-anchor="home">
+              <Firefly className="hero__guide-placeholder size-full" />
+            </div>
+          </div>
+          <span className="hero__note" aria-hidden="true">
+            <StickerNote>{t("hero.guideNote")}</StickerNote>
+            <Sticker name="arrow" tone="ink" className="hero__note-arrow" />
           </span>
-        </a>
+        </div>
       </Container>
+
+      <a href="#about" className="hero-scroll-cue hero-enter" style={stagger(words.length + 3)}>
+        <span aria-hidden="true">{t("hero.scrollCue")}</span>
+        <span className="sr-only">{t("hero.scrollCueLabel")}</span>
+        <span aria-hidden="true" className="hero-scroll-cue__track">
+          <span className="hero-scroll-cue__fill" />
+        </span>
+      </a>
     </HeroStage>
   );
 }

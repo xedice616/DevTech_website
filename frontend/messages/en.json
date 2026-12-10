@@ -131,13 +131,12 @@
   "hero": {
     "eyebrow": "DevTech · Technology community",
     "title": "Build your path in tech, <accent>together</accent>.",
-    "lead": "A community that comes together to learn, build projects and grow alongside mentors.",
+    "lead": "A community of students who love tech — learning together, building real projects and lighting each other's way.",
     "primaryCta": "Find your path",
-    "secondaryCta": "Contact us",
+    "secondaryCta": "Join us",
     "scrollCue": "Enter",
     "scrollCueLabel": "Go to the next section: About",
-    "hint": "Move the cursor · click to send a ripple through the lights",
-    "hintTouch": "Tap to send a ripple through the lights",
+    "skipIntro": "Skip",
     "guideNote": "your little guide",
     "lightNote": "find your light"
   },

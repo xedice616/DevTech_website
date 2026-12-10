@@ -1,10 +1,10 @@
 /*
- * Hero "Assembly" and page motion (Phase 4).
+ * Hero "Enter the world of DevTech" and page motion.
  * - Only transform / opacity animate. Resting styles are the final visible state; hidden states live only in
  *   keyframes, so with animations removed (reduced motion, old browsers) everything is simply shown.
- * - `--p` (0..1) is the hero's scroll-dive progress, written by HeroStage.tsx; without JS it stays 0.
- * - Hero state hooks: [data-scene="static|loading|ready|fallback"], [data-motion="on|off"] on section.hero.
- * - prefers-reduced-motion: no pinning, no dive, no entrance, no scroll effects (bottom of file).
+ * - The hero is a calm, light editorial composition: a dominant headline + CTAs beside one focal visual — the
+ *   firefly in its glowing "habitat" orb. No WebGL particle field, no scroll pinning.
+ * - prefers-reduced-motion: no entrance, no in-orb motion, no scroll effects (bottom of file).
  */
 
 /* ======================================================================== Hero frame */
@@ -12,304 +12,117 @@
 .hero {
   position: relative;
   isolation: isolate;
-}
-
-/* The stage is pinned while the camera dives through the structure (one extra screen of scroll). */
-@media (prefers-reduced-motion: no-preference) {
-  .hero {
-    height: calc(200svh - var(--header-h));
-  }
+  background:
+    radial-gradient(58% 52% at 84% 16%, color-mix(in oklab, var(--color-mint-400) 15%, transparent), transparent 70%),
+    radial-gradient(52% 50% at 6% 94%, color-mix(in oklab, var(--color-forest-200) 20%, transparent), transparent 70%),
+    var(--color-cream-50);
 }
 
 .hero__stage {
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100svh - var(--header-h));
-  min-height: 34rem;
-  overflow: hidden;
-}
-
-.hero-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-scene__canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 500ms ease;
-}
-
-.hero[data-scene="ready"] .hero-scene__canvas {
-  opacity: 1;
-}
-
-/* Static fallback (no WebGL / Save-Data / no JS): a still night sky of a few soft lights. */
-.hero-fallback {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 74% 46%, rgb(200 255 107 / 0.14), transparent 28%),
-    radial-gradient(circle at 12% 22%, rgb(212 255 110 / 0.7) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 34% 12%, rgb(138 212 169 / 0.6) 0 1px, transparent 2.5px),
-    radial-gradient(circle at 58% 28%, rgb(212 255 110 / 0.6) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 88% 18%, rgb(251 250 245 / 0.5) 0 1px, transparent 2.5px),
-    radial-gradient(circle at 66% 70%, rgb(212 255 110 / 0.55) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 92% 82%, rgb(138 212 169 / 0.6) 0 1px, transparent 2.5px),
-    radial-gradient(circle at 46% 58%, rgb(251 250 245 / 0.35) 0 1px, transparent 2.5px);
-}
-
-.hero[data-scene="ready"] .hero-fallback {
-  opacity: 0;
-  transition: opacity 600ms ease;
-}
-
-/* ======================================================================== The guide's stage */
-
-/* Where the global firefly settles in the hero (MascotGuide reads this element's box). On scroll it drifts towards
-   the centre and grows: the guide flies forward with the camera. */
-.hero__guide {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  top: 50%;
-  right: 7vw;
-  width: var(--guide-size);
-  height: var(--guide-size);
-  --guide-size: min(30vw, 50vh, 27rem);
-  transform: translate3d(calc(var(--p, 0) * -18vw), calc(-50% + var(--p, 0) * 6vh), 0) scale(calc(1 + var(--p, 0) * 1.3));
+  display: flex;
+  align-items: center;
+  min-height: min(92svh, 54rem);
+  padding-block: clamp(2rem, 7vh, 5rem);
 }
 
-@media (max-aspect-ratio: 23/20) {
-  .hero__guide {
-    --guide-size: min(54vw, 36vh, 22rem);
-    top: 6%;
-    right: 50%;
-    transform: translate3d(50%, calc(var(--p, 0) * 10vh), 0) scale(calc(1 + var(--p, 0) * 1.2));
-  }
-}
-
-.hero__anchor {
+/* Entrance "bloom": a soft cream wash (with a mint glow where the firefly lands) that fades away once on load, so
+   the page feels like it lights up as the mascot arrives. Decorative, non-blocking, reduced-motion disables it. */
+.hero__bloom {
   position: absolute;
   inset: 0;
-}
-
-/* Visible only if the global guide has not taken over (no JS, or very slow hydration). */
-.hero__guide-placeholder {
-  animation: fade-in 700ms ease 1.8s both;
-}
-
-html[data-guide] .hero__guide-placeholder {
-  visibility: hidden;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-.hero__stickers {
-  position: absolute;
-  inset: 0;
+  z-index: 3;
   pointer-events: none;
-  opacity: calc(1 - var(--p, 0) * 3);
+  background:
+    radial-gradient(52% 44% at 72% 42%, color-mix(in oklab, var(--color-mint-300) 42%, transparent), transparent 70%),
+    var(--color-cream-50);
+  animation: hero-bloom 1150ms var(--ease-out-soft) both;
 }
 
-.hero__stickers > * {
+@keyframes hero-bloom {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Oversized ghost wordmark behind the headline — our brand take on cinematic kinetic type. Drifts on scroll. */
+.hero__ghost {
   position: absolute;
-  animation: sticker-pop 700ms var(--ease-out-soft) both;
+  z-index: 0;
+  top: 46%;
+  left: 50%;
+  translate: -50% -50%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: min(40vw, 28rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px color-mix(in oklab, var(--color-forest-600) 24%, transparent);
+  pointer-events: none;
+  user-select: none;
 }
 
-.hero__note {
-  top: -6%;
-  left: -34%;
+/* ======================================================================== Hero layout */
+
+.hero__layout {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 64rem) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.hero__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
-  animation-delay: 2.6s;
-}
-
-.hero__note-arrow {
-  width: 3.25rem;
-  margin-left: 50%;
-  transform: rotate(95deg);
-}
-
-.hero__spark--a {
-  top: 8%;
-  right: -4%;
-  width: 1.9rem;
-  animation-delay: 2.2s;
-}
-
-.hero__spark--b {
-  top: 30%;
-  right: -14%;
-  width: 0.95rem;
-  animation-delay: 2.4s;
-}
-
-.hero__code {
-  bottom: 6%;
-  right: -10%;
-  width: 2.4rem;
-  transform: rotate(-10deg);
-  animation-delay: 2.8s;
-}
-
-.hero__rays {
-  top: -14%;
-  left: 38%;
-  width: 2.4rem;
-  animation-delay: 3s;
-}
-
-@media (max-aspect-ratio: 23/20) {
-  .hero__note {
-    top: auto;
-    bottom: -2%;
-    left: -40%;
-  }
-
-  .hero__note-arrow {
-    margin-left: 70%;
-    transform: rotate(10deg);
-  }
-}
-
-@media (max-width: 30rem) {
-  .hero__note {
-    display: none;
-  }
-}
-
-@keyframes sticker-pop {
-  from {
-    opacity: 0;
-    scale: 0.4;
-  }
-}
-
-/* Legibility: the copy always sits on a calm field, whatever the voxels do behind it. */
-.hero__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(to top, var(--canvas) 0%, rgb(5 18 12 / 0.82) 34%, rgb(5 18 12 / 0) 64%);
-}
-
-@media (min-aspect-ratio: 23/20) {
-  .hero__scrim {
-    background:
-      linear-gradient(to right, rgb(5 18 12 / 0.78) 0%, rgb(5 18 12 / 0.35) 38%, rgb(5 18 12 / 0) 58%),
-      linear-gradient(to top, rgb(5 18 12 / 0.7) 0%, rgb(5 18 12 / 0) 40%);
-  }
-}
-
-/* End of the dive: the frame closes to the canvas colour, so the hero hands over to #about without a seam. */
-.hero__veil {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--canvas);
-  opacity: clamp(0, calc((var(--p, 0) - 0.7) * 3.4), 1);
-}
-
-/* ======================================================================== Hero layout (poster) */
-
-.hero__layout {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100%;
-  padding-block: clamp(1.25rem, 4vh, 2.75rem) clamp(1.75rem, 6vh, 4rem);
-}
-
-.hero__top,
-.hero__content {
-  opacity: calc(1 - var(--p, 0) * 2.6);
-  transform: translate3d(0, calc(var(--p, 0) * -16vh), 0);
-}
-
-.hero__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.hero__hint {
-  display: none;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-  opacity: 0;
-  transition: opacity 800ms ease 1.6s;
-}
-
-@media (min-width: 64rem) {
-  .hero__hint {
-    display: block;
-  }
-}
-
-.hero[data-scene="ready"][data-motion="on"] .hero__hint {
-  opacity: 1;
-}
-
-.hero__hint-touch {
-  display: none;
-}
-
-@media (pointer: coarse) {
-  .hero__hint-fine {
-    display: none;
-  }
-
-  .hero__hint-touch {
-    display: inline;
-  }
-}
-
-.hero__content {
-  align-self: end;
+  gap: clamp(1.1rem, 2.5vh, 1.75rem);
 }
 
 .hero__title {
-  max-width: 12ch;
-  font-size: clamp(2.6rem, 1.15rem + 5.6vw, 7.25rem);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 1.4rem + 4.8vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   font-variation-settings: "opsz" 144;
 }
 
-.hero__footer {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
+.hero__lead {
+  max-width: 34rem;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--fg-muted);
 }
 
-@media (min-width: 64rem) {
-  .hero__footer {
-    grid-template-columns: minmax(0, 28rem) auto;
-    align-items: end;
-    justify-content: start;
-    gap: 3rem;
+.hero__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .hero__ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
   }
 }
 
-/* Headline: each word rises out of its own mask while the voxels converge. */
+/* Headline: each word rises out of its own mask. */
 .hero-title__word {
   display: inline-block;
   overflow: hidden;
@@ -322,8 +135,8 @@ html[data-guide] .hero__guide-placeholder {
 
 .hero-title__inner {
   display: inline-block;
-  animation: hero-word 1100ms var(--ease-out-soft) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 450ms);
+  animation: hero-word 1000ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 300ms);
 }
 
 @keyframes hero-word {
@@ -336,40 +149,37 @@ html[data-guide] .hero__guide-placeholder {
   position: relative;
 }
 
-/* Hand-drawn underline under the accented word, drawn after the headline lands. */
-.hero-title__underline {
-  position: relative;
-  display: inline-block;
-  width: 0;
-  height: 0;
-  overflow: visible;
-  vertical-align: baseline;
-}
-
-.hero-title__underline {
-  width: 2.2em;
-  height: 0.6em;
-  margin-left: -2.35em;
-  margin-right: 0.15em;
-  translate: 0 0.42em;
-  stroke-width: 1.6;
-  animation: sticker-pop 600ms var(--ease-out-soft) 1.9s both;
-}
-
-.hero__light-note {
-  margin-left: 0.6rem;
-  vertical-align: 0.1em;
-}
-
 .hero-title__accent {
   font-style: italic;
   font-variation-settings: "SOFT" 100;
   color: var(--accent);
 }
 
+/* Hand-drawn underline under the accented word, drawn after the headline lands. */
+.hero-title__underline {
+  position: relative;
+  display: inline-block;
+  width: 2.2em;
+  height: 0.6em;
+  margin-left: -2.35em;
+  margin-right: 0.15em;
+  translate: 0 0.42em;
+  overflow: visible;
+  vertical-align: baseline;
+  stroke-width: 1.6;
+  animation: sticker-pop 600ms var(--ease-out-soft) 1.5s both;
+}
+
+@keyframes sticker-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 .hero-enter {
   animation: hero-rise 900ms var(--ease-out-soft) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 350ms);
+  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
 }
 
 @keyframes hero-rise {
@@ -379,8 +189,7 @@ html[data-guide] .hero__guide-placeholder {
   }
 }
 
-/* Primary CTA: the arrow sits in its own disc and turns towards "in" on hover/focus. Hovering either CTA also
-   energises the 3D structure (HeroStage → setEnergy). */
+/* Primary CTA: the arrow sits in its own disc and nudges forward on hover/focus. */
 .hero-cta {
   gap: 0.875rem;
   padding-inline-end: 0.5rem;
@@ -392,7 +201,7 @@ html[data-guide] .hero__guide-placeholder {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9999px;
-  background: rgb(5 18 12 / 0.12);
+  background: color-mix(in oklab, var(--on-primary) 16%, transparent);
   transition:
     transform var(--duration-base) var(--ease-out-soft),
     background-color var(--duration-base) ease;
@@ -400,27 +209,177 @@ html[data-guide] .hero__guide-placeholder {
 
 .hero-cta:hover .hero-cta__icon,
 .hero-cta:focus-visible .hero-cta__icon {
-  background: rgb(5 18 12 / 0.22);
-  transform: translateX(3px) rotate(-45deg);
+  background: color-mix(in oklab, var(--on-primary) 30%, transparent);
+  transform: translateX(3px);
 }
 
-/* Scroll cue: the track fills with the dive progress. */
-.hero-scroll-cue {
+/* ======================================================================== The habitat orb */
+
+/* The firefly's little glowing world — the hero's single focal visual on the calm cream page. */
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+.hero__orb {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 32% 22%, rgb(22 52 36 / 0.55) 0 38%, transparent 70%),
+    radial-gradient(95% 95% at 68% 80%, #0a2117 0%, #05120c 100%);
+  box-shadow:
+    0 2px 3px rgb(5 18 12 / 0.06),
+    0 44px 80px -44px rgb(5 18 12 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 22px 60px -22px rgb(138 212 169 / 0.16);
+  /* Idle bob uses the `translate` property so `transform` stays free for the live cursor tilt below. */
+  animation: orb-float 9s ease-in-out infinite;
+  /* 3D tilt toward the pointer: the hero section publishes --px/--py (-1..1); the orb banks in depth. */
+  transform: perspective(1100px) rotateY(calc(var(--px, 0) * 9deg)) rotateX(calc(var(--py, 0) * -9deg));
+  transition: transform 200ms var(--ease-out-soft);
+  transform-style: preserve-3d;
+}
+
+.hero__orb-sheen {
   position: absolute;
-  right: 1.5rem;
-  bottom: clamp(1.75rem, 6vh, 4rem);
-  display: none;
+  inset: 0;
+  background: radial-gradient(58% 42% at 50% 114%, color-mix(in oklab, var(--color-mint-400) 28%, transparent), transparent 70%);
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* A few slow light motes — inside the orb only, never scattered across the page. */
+.hero__mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--color-mint-300);
+  animation: mote-drift 9s ease-in-out infinite;
+}
+
+.hero__mote--a {
+  width: 6px;
+  height: 6px;
+  top: 24%;
+  left: 30%;
+  animation-delay: -1s;
+}
+
+.hero__mote--b {
+  width: 4px;
+  height: 4px;
+  top: 66%;
+  left: 68%;
+  animation-delay: -4s;
+}
+
+.hero__mote--c {
+  width: 3px;
+  height: 3px;
+  top: 40%;
+  left: 76%;
+  animation-delay: -6.5s;
+}
+
+@keyframes mote-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(6px, -12px);
+    opacity: 0.6;
+  }
+}
+
+/* Where the global firefly settles (MascotGuide reads this box); a sibling of the orb, so it is never clipped. */
+.hero__guide {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 62%;
+  height: 62%;
+  transform: translate(-50%, -52%);
+}
+
+.hero__anchor {
+  position: absolute;
+  inset: 0;
+}
+
+/* Visible only if the global guide has not taken over (no JS, or very slow hydration). */
+.hero__guide-placeholder {
+  animation: fade-in 700ms ease 1.4s both;
+}
+
+html[data-guide] .hero__guide-placeholder {
+  visibility: hidden;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One tasteful hand-drawn annotation pointing at the firefly. */
+.hero__note {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  left: 0;
+  display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  animation: sticker-pop 700ms var(--ease-out-soft) 1.9s both;
+}
+
+.hero__note .sticker-note {
+  font-size: 1.05rem;
+}
+
+.hero__note-arrow {
+  width: 3rem;
+  margin-left: 35%;
+  transform: rotate(118deg);
+}
+
+@media (max-width: 48rem) {
+  .hero__note {
+    display: none;
+  }
+}
+
+/* ======================================================================== Scroll cue */
+
+.hero-scroll-cue {
+  display: none;
+  margin-top: clamp(1.5rem, 4vh, 2.75rem);
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem;
-  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg-subtle);
-  writing-mode: vertical-rl;
   transition: color var(--duration-fast) ease;
 }
 
@@ -428,26 +387,201 @@ html[data-guide] .hero__guide-placeholder {
   color: var(--fg);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .hero-scroll-cue {
-    display: flex;
+    display: inline-flex;
   }
 }
 
 .hero-scroll-cue__track {
   position: relative;
-  width: 1px;
-  height: 4.5rem;
+  width: 2.5rem;
+  height: 1px;
   overflow: hidden;
-  background: rgb(241 239 226 / 0.18);
+  background: var(--line);
 }
 
 .hero-scroll-cue__fill {
   position: absolute;
   inset: 0;
   background: var(--accent);
-  transform-origin: top;
-  transform: scaleY(max(0.12, var(--p, 0)));
+  transform-origin: left;
+  animation: cue-sweep 2.4s var(--ease-out-soft) infinite;
+}
+
+@keyframes cue-sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50.01% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+/* ======================================================================== Cinematic entrance ("IGNITE") */
+
+/* Full-screen dark preloader: the firefly ignites, DEVTECH lights up, then it bursts into the light hero.
+   Plays once per session (JS gate), skipped under reduced motion, and clears itself via the curtain keyframe. */
+.hero-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100; /* above header (50) and the mascot (40) */
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(130% 95% at 50% 46%, #0d2a1b 0%, #05120c 70%);
+  animation: intro-curtain 2600ms var(--ease-out-soft) both;
+}
+
+html[data-intro-seen] .hero-intro {
+  display: none;
+}
+
+@keyframes intro-curtain {
+  0%,
+  72% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.hero-intro__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(92vw, 70rem);
+  height: 100%;
+}
+
+.hero-intro__firefly {
+  position: absolute;
+  z-index: 2;
+  width: clamp(7rem, 20vw, 15rem);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 40px rgba(138, 212, 169, 0.55));
+  animation: intro-firefly 2600ms var(--ease-out-soft) both;
+}
+
+@keyframes intro-firefly {
+  0% {
+    transform: translate(-56vw, 9vh) scale(0.35);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  44% {
+    transform: translate(0, -5vh) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(0, -5vh) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(20vw, 7vh) scale(1.12);
+    opacity: 0;
+  }
+}
+
+.hero-intro__word {
+  display: flex;
+  gap: 0.06em;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 12vw, 11rem);
+  letter-spacing: 0.015em;
+  line-height: 1;
+}
+
+.hero-intro__word span {
+  color: #e9fff1;
+  text-shadow:
+    0 0 26px rgba(138, 212, 169, 0.85),
+    0 0 7px rgba(138, 212, 169, 0.9);
+  animation: intro-letter 640ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 700ms);
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0.06;
+    transform: translateY(0.12em) scale(0.96);
+    filter: brightness(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: brightness(1);
+  }
+}
+
+/* The "burst": a bright bloom just before the curtain lifts, handing over to the light site. */
+.hero-intro__flash {
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(233, 255, 241, 0.92), transparent 55%);
+  opacity: 0;
+  animation: intro-flash 2600ms ease both;
+}
+
+@keyframes intro-flash {
+  0%,
+  64% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  78% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.hero-intro__skip {
+  position: absolute;
+  z-index: 3;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(241 239 226 / 0.6);
+  transition: color var(--duration-fast) ease;
+  animation: fade-in 500ms ease 600ms both;
+}
+
+.hero-intro__skip:hover,
+.hero-intro__skip:focus-visible {
+  color: var(--color-cream-50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro {
+    display: none;
+  }
 }
 
 /* ======================================================================== Sections */
@@ -463,7 +597,7 @@ html[data-guide] .hero__guide-placeholder {
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+  -webkit-text-stroke: 1.5px var(--line-strong);
   pointer-events: none;
   user-select: none;
 }
@@ -483,51 +617,90 @@ html[data-guide] .hero__guide-placeholder {
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
+
+    /* Hero depth parallax: ghost type, orb and copy drift at different rates over the first screen of scroll — a
+       camera feel without WebGL. Driven by the root scroll so at the top (scroll 0) everything is at rest (no jump
+       on load). The firefly tracks the orb's live box, so it rides along with the visual. */
+    .hero__ghost {
+      animation: hero-ghost-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    .hero__visual {
+      animation: hero-parallax-slow linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    .hero__copy {
+      animation: hero-parallax-fast linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes hero-ghost-drift {
+  to {
+    transform: translateY(-18%);
+  }
+}
+
+@keyframes hero-parallax-slow {
+  to {
+    transform: translateY(-7%);
+  }
+}
+
+@keyframes hero-parallax-fast {
+  to {
+    transform: translateY(-14%);
+    opacity: 0.55;
   }
 }
 
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(3.75rem) scale(0.955);
   }
 }
 
 @keyframes index-drift {
   from {
-    transform: translateY(2.5rem);
+    transform: translateY(4rem);
   }
   to {
-    transform: translateY(-2.5rem);
+    transform: translateY(-4rem);
   }
 }
 
 /* ======================================================================== Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__stage {
-    position: relative;
-    top: auto;
-  }
-
   .hero-enter,
   .hero-title__inner,
   .hero__guide-placeholder,
-  .hero__stickers > *,
   .hero-title__underline,
+  .hero__note,
+  .hero__orb,
+  .hero__mote,
+  .hero-scroll-cue__fill,
   .reveal-on-scroll,
   .section-index {
     animation: none !important;
   }
 
-  .hero__top,
-  .hero__content,
-  .hero__stickers {
+  .hero-enter,
+  .hero__note,
+  .hero__orb {
     opacity: 1;
     transform: none;
   }
 
-  .hero__veil {
+  /* The entrance bloom animates to "gone"; with animations off it must not stay covering the hero. */
+  .hero__bloom {
     display: none;
   }
 }

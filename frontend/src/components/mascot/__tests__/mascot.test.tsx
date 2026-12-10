@@ -134,6 +134,13 @@ describe("MascotGuide", () => {
     expect(container.querySelector(".firefly")).toHaveAttribute("data-expression", "happy");
   });
 
+  it("renders a decorative glow-trail canvas", () => {
+    const { container } = renderIntl(<MascotGuide scene="home" />, { locale: "en" });
+    const canvas = container.querySelector("canvas.mascot__trail");
+    expect(canvas).toBeInTheDocument();
+    expect(canvas).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("has no axe violations with a tip open", async () => {
     vi.useRealTimers();
     const { container } = renderIntl(<MascotGuide scene="styleguide" />, { locale: "az" });
