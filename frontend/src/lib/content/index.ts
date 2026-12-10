@@ -702,6 +702,7 @@ const PARTNERS: { slug: string; name: string; tier: Partner["tier"]; logoUrl: st
   { slug: "holberton", name: "Holberton Azerbaijan", tier: "PARTNER", logoUrl: "/images/partners/holberton.png", websiteUrl: null, az: null, en: null },
   { slug: "innotech", name: "InnoTech", tier: "PARTNER", logoUrl: "/images/partners/innotech.png", websiteUrl: null, az: null, en: null },
   { slug: "datatech", name: "Datatech", tier: "PARTNER", logoUrl: "/images/partners/datatech.png", websiteUrl: null, az: null, en: null },
+  { slug: "cybertech", name: "CyberTech", tier: "PARTNER", logoUrl: "/images/partners/cybertech.jpg", websiteUrl: null, az: null, en: null },
 ];
 
 export function getPartners(lang: string): ApiResult<Partner[]> {
