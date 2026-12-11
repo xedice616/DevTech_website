@@ -30,7 +30,7 @@ const toLocale = (lang: string): ContentLocale => (lang === "en" ? "en" : "az");
 const pick = <T>(locale: ContentLocale, az: T, en: T): T => (locale === "az" ? az : en);
 
 /** How many "coming soon" placeholder cards the team section shows after the real members. */
-export const TEAM_RESERVED_SLOTS = 2;
+export const TEAM_RESERVED_SLOTS = 0;
 
 // ---------------------------------------------------------------------------- Tracks (Find your path)
 
