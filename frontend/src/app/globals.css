@@ -22,6 +22,9 @@
     @apply bg-canvas font-sans text-base text-fg antialiased;
     min-height: 100dvh;
     text-rendering: optimizeLegibility;
+    /* Guard against horizontal overflow on narrow phones (decorative, oversized elements must never add a
+       sideways scroll). `clip` — not `hidden` — so the sticky header keeps working. */
+    overflow-x: clip;
   }
 
   .surface-dark,

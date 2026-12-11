@@ -37,7 +37,7 @@ export function Header({ homeHref, sectionLinks = true }: { homeHref: string; se
         scrolled ? "border-line shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)]" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-(--header-h) w-full max-w-(--container-content) items-center gap-4 px-(--spacing-gutter) xl:gap-6">
+      <div className="mx-auto flex h-(--header-h) w-full max-w-(--container-content) items-center gap-2 px-(--spacing-gutter) sm:gap-4 xl:gap-6">
         <a href={sectionLinks ? "#home" : homeHref} className="shrink-0 rounded-lg">
           <Logo size={40} alt={t("a11y.homeLink")} priority className="h-8 lg:h-9" />
         </a>
@@ -65,7 +65,7 @@ export function Header({ homeHref, sectionLinks = true }: { homeHref: string; se
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
           <LanguageSwitcher />
           {/* Visibility on a wrapper: `hidden` on the link itself would conflict with the button's `inline-flex`. */}
           <div className="hidden lg:block">

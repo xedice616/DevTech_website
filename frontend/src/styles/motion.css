@@ -12,6 +12,8 @@
 .hero {
   position: relative;
   isolation: isolate;
+  /* The oversized ghost wordmark bleeds past the hero edges by design; clip it so it never adds horizontal scroll. */
+  overflow-x: clip;
   background:
     radial-gradient(58% 52% at 84% 16%, color-mix(in oklab, var(--color-mint-400) 15%, transparent), transparent 70%),
     radial-gradient(52% 50% at 6% 94%, color-mix(in oklab, var(--color-forest-200) 20%, transparent), transparent 70%),
