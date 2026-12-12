@@ -343,6 +343,8 @@
     "website": "{name}'s website",
     "details": "Details",
     "detailsFor": "Details: {name}",
+    "showMore": "Read more",
+    "showLess": "Show less",
     "chair": "Chair",
     "comingSoon": "Coming soon",
     "comingSoonName": "New member"

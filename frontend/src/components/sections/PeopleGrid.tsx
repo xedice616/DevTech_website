@@ -10,6 +10,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import type { Person } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 import { ExternalLink } from "./shared";
+import { TeamStage } from "./TeamStage";
 
 type Variant = "team" | "mentors";
 
@@ -41,18 +42,18 @@ export function PeopleGrid({
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const current = people.find((p) => p.slug === openSlug) ?? null;
 
-  const featured = variant === "team" ? people.find((p) => p.featured) ?? null : null;
-  const rest = featured ? people.filter((p) => p.slug !== featured.slug) : people;
-  const showCategory = variant === "mentors";
+  // The core team gets the cinematic spotlight stage (click a portrait → that person's details reveal).
+  if (variant === "team") {
+    return <TeamStage people={people} pageLocale={pageLocale} />;
+  }
+
+  // Only the mentors/speakers variant reaches here — the team renders as <TeamStage> above.
+  const showCategory = true;
 
   return (
     <>
-      {featured && (
-        <FeaturedCard person={featured} pageLocale={pageLocale} onOpen={() => setOpenSlug(featured.slug)} />
-      )}
-
-      <ul className={cn("people", variant === "mentors" && "people--mentors")}>
-        {rest.map((person) => (
+      <ul className={cn("people", "people--mentors")}>
+        {people.map((person) => (
           <li key={person.slug}>
             <PersonCard person={person} showCategory={showCategory} pageLocale={pageLocale} onOpen={() => setOpenSlug(person.slug)} />
           </li>
@@ -101,30 +102,6 @@ function CardLinks({ person }: { person: Person }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function FeaturedCard({ person, pageLocale, onOpen }: { person: Person; pageLocale: string; onOpen: () => void }) {
-  const t = useTranslations();
-  const lead = person.summary ?? person.bio?.split("\n\n")[0];
-  return (
-    <article className="person person--featured" lang={person.locale !== pageLocale ? person.locale : undefined}>
-      <div className="person__photo person__photo--lg">
-        <Avatar name={person.fullName} src={person.photoUrl} size="lg" className="person__avatar person__avatar--lg" />
-      </div>
-      <div className="person__featured-body">
-        <Badge tone="brand" className="person__badge">
-          {t("people.chair")}
-        </Badge>
-        <h3 className="person__name person__name--lg">{person.fullName}</h3>
-        <p className="person__role">{person.roleTitle}</p>
-        {lead && <p className="person__lead">{lead}</p>}
-        <div className="person__actions">
-          <DetailButton name={person.fullName} onOpen={onOpen} />
-          <CardLinks person={person} />
-        </div>
-      </div>
-    </article>
   );
 }
 
