@@ -452,106 +452,292 @@
 
 /* ------------------------------------------------------------------ paths (direction cards) */
 
+/* "Find your path" — an interactive tech-universe bento grid of dark, glowing direction tiles. */
 .directions {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+/* Tablet: two columns, the AI/ML feature cell spans the row. */
 @media (min-width: 40rem) {
   .directions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 15.5rem;
+    gap: 1rem;
+  }
+  .direction-cell[data-key="aiml"] {
+    grid-column: span 2;
   }
 }
 
+/* Desktop: an asymmetrical bento with AI/ML as a tall 2×2 hero cell. */
 @media (min-width: 64rem) {
   .directions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 12.5rem;
+    gap: 1rem;
+    grid-template-areas:
+      "aiml aiml frontend frontend"
+      "aiml aiml backendPython backendJava"
+      "embedded embedded mobile uxui";
   }
+  .direction-cell[data-key="aiml"] {
+    grid-area: aiml;
+  }
+  .direction-cell[data-key="frontend"] {
+    grid-area: frontend;
+  }
+  .direction-cell[data-key="backendPython"] {
+    grid-area: backendPython;
+  }
+  .direction-cell[data-key="backendJava"] {
+    grid-area: backendJava;
+  }
+  .direction-cell[data-key="embedded"] {
+    grid-area: embedded;
+  }
+  .direction-cell[data-key="mobile"] {
+    grid-area: mobile;
+  }
+  .direction-cell[data-key="uxui"] {
+    grid-area: uxui;
+  }
+}
+
+/* Per-direction accent (all within the brand's blue/cyan family). */
+.direction-cell {
+  min-width: 0;
+  --dir-accent: #38bdf8;
+}
+.direction-cell[data-key="backendPython"] {
+  --dir-accent: #22d3ee;
+}
+.direction-cell[data-key="backendJava"] {
+  --dir-accent: #3b82f6;
+}
+.direction-cell[data-key="frontend"] {
+  --dir-accent: #38bdf8;
+}
+.direction-cell[data-key="embedded"] {
+  --dir-accent: #6366f1;
+}
+.direction-cell[data-key="aiml"] {
+  --dir-accent: #22d3ee;
+}
+.direction-cell[data-key="mobile"] {
+  --dir-accent: #60a5fa;
+}
+.direction-cell[data-key="uxui"] {
+  --dir-accent: #818cf8;
 }
 
 .direction {
+  position: relative;
   height: 100%;
+  min-height: 11rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: inherit;
+  padding: 1.25rem;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #eaf1ff;
   text-decoration: none;
-  transition: transform var(--duration-base) var(--ease-out-soft), box-shadow var(--duration-base) var(--ease-out-soft),
-    border-color var(--duration-base) var(--ease-out-soft);
+  background: linear-gradient(158deg, #0d1526 0%, #0a0f1c 55%, #070b14 100%);
+  border: 1px solid rgba(120, 160, 240, 0.14);
+  box-shadow: 0 18px 40px -26px rgba(5, 12, 30, 0.9);
+  transition: transform 300ms var(--ease-out-soft), box-shadow 300ms var(--ease-out-soft), border-color 300ms ease;
 }
 
-a.direction:hover,
-a.direction:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+.direction__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(92% 82% at 84% 0%, color-mix(in oklab, var(--dir-accent) 30%, transparent), transparent 62%);
+  opacity: 0.85;
+  transition: opacity 300ms ease, transform 500ms var(--ease-out-soft);
+}
+
+/* Faint blueprint grid — the "technological" texture. */
+.direction__grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(130, 170, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 170, 250, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(120% 90% at 82% 0%, #000 18%, transparent 74%);
+  mask-image: radial-gradient(120% 90% at 82% 0%, #000 18%, transparent 74%);
 }
 
 .direction__icon {
-  display: grid;
+  display: inline-grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
-  margin-bottom: 0.25rem;
-  border-radius: 0.85rem;
-  background: var(--accent-soft);
-  color: var(--on-accent-soft);
-  transition: transform var(--duration-base) var(--ease-out-soft);
+  border-radius: 14px;
+  color: var(--dir-accent);
+  background: color-mix(in oklab, var(--dir-accent) 14%, rgba(10, 16, 30, 0.55));
+  border: 1px solid color-mix(in oklab, var(--dir-accent) 40%, transparent);
+  box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--dir-accent) 60%, transparent);
+  transition: transform 500ms var(--ease-out-soft);
 }
 
-a.direction:hover .direction__icon {
-  transform: scale(1.06) rotate(-3deg);
+.direction__body {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .direction__title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.direction-cell[data-key="aiml"] .direction__title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
 }
 
 .direction__desc {
-  font-size: 0.9375rem;
-  color: var(--fg-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(224, 233, 255, 0.72);
+  max-width: 44ch;
+}
+
+.direction__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.direction__tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--dir-accent) 82%, #ffffff 18%);
+  background: color-mix(in oklab, var(--dir-accent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--dir-accent) 30%, transparent);
 }
 
 .direction__cta {
-  margin-top: auto;
-  padding-top: 0.75rem;
+  margin-top: 0.9rem;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-  transition: gap var(--duration-base) var(--ease-out-soft);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #061018;
+  background: var(--dir-accent);
+  box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--dir-accent) 70%, transparent);
+  transition: transform 300ms var(--ease-out-soft), gap 300ms var(--ease-out-soft), opacity 300ms ease;
 }
 
-a.direction:hover .direction__cta {
+.direction__cta--soon {
+  color: rgba(224, 233, 255, 0.62);
+  background: transparent;
+  border: 1px dashed rgba(150, 185, 255, 0.3);
+  box-shadow: none;
+}
+
+/* Hover / focus: lift the tile, intensify the glow, float the icon. */
+a.direction:hover,
+a.direction:focus-visible {
+  transform: translateY(-6px);
+  outline: none;
+  border-color: color-mix(in oklab, var(--dir-accent) 50%, transparent);
+  box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--dir-accent) 55%, rgba(5, 12, 30, 0.9));
+}
+
+a.direction:hover .direction__glow,
+a.direction:focus-visible .direction__glow {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+a.direction:hover .direction__icon,
+a.direction:focus-visible .direction__icon {
+  transform: translateY(-3px) scale(1.08);
+}
+
+a.direction:hover .direction__cta,
+a.direction:focus-visible .direction__cta {
   gap: 0.6rem;
 }
 
+/* Muted "coming soon" tile. */
 .direction--soon {
-  border-style: dashed;
-  background: transparent;
+  opacity: 0.82;
 }
-
 .direction--soon .direction__icon {
-  background: transparent;
-  border: 1.5px dashed var(--line-strong);
-  color: var(--fg-subtle);
+  color: rgba(224, 233, 255, 0.55);
+  background: rgba(20, 28, 46, 0.6);
+  border-color: rgba(150, 185, 255, 0.2);
+  box-shadow: none;
 }
 
-.direction--soon .direction__cta {
-  color: var(--fg-subtle);
-  font-weight: 500;
+/* On hover-capable devices the description + Join button reveal on hover; the AI/ML hero stays open. */
+@media (hover: hover) {
+  a.direction .direction__desc,
+  a.direction .direction__cta {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 320ms ease, transform 320ms var(--ease-out-soft);
+  }
+  .direction-cell[data-key="aiml"] .direction__desc,
+  .direction-cell[data-key="aiml"] .direction__cta {
+    opacity: 1;
+    transform: none;
+  }
+  a.direction:hover .direction__desc,
+  a.direction:focus-visible .direction__desc,
+  a.direction:hover .direction__cta,
+  a.direction:focus-visible .direction__cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Floating idle motion on the icons. */
+@media (prefers-reduced-motion: no-preference) {
+  .direction__icon {
+    animation: dir-float 5s ease-in-out infinite;
+  }
+  .direction-cell:nth-child(2n) .direction__icon {
+    animation-delay: -1.6s;
+  }
+  .direction-cell:nth-child(3n) .direction__icon {
+    animation-delay: -3.1s;
+  }
+}
+
+@keyframes dir-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 /* ------------------------------------------------------------------ paths (tracks) */
@@ -2143,7 +2329,12 @@ a.direction:hover .direction__cta {
   .activity,
   .partner__face,
   .contact-link svg,
-  .text-button svg {
+  .text-button svg,
+  .direction,
+  .direction__icon,
+  .direction__glow,
+  .direction__desc,
+  .direction__cta {
     transition: none !important;
   }
 
@@ -2156,7 +2347,11 @@ a.direction:hover .direction__cta {
   .project:focus-within,
   .activity:hover,
   .activity:focus-within,
-  .partner__face--link:hover {
+  .partner__face--link:hover,
+  a.direction:hover,
+  a.direction:focus-visible,
+  a.direction:hover .direction__icon,
+  a.direction:hover .direction__glow {
     transform: none;
   }
 

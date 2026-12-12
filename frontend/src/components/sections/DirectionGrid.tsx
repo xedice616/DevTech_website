@@ -1,12 +1,16 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/ui/Icon";
 import { DIRECTIONS } from "@/config/directions";
+import { cn } from "@/lib/cn";
 import { ExternalLink } from "./shared";
 
 /**
- * #paths — selectable direction cards. The whole card is a link that opens the direction's WhatsApp group in a new
- * tab; the group URLs live in `src/config/directions.ts`. A direction without a link yet renders as a non-clickable
- * "coming soon" card. Titles and descriptions are bilingual (messages `paths.directions.<key>`).
+ * #paths — "Find your path" as an interactive tech-universe bento grid. Each direction is a dark, glowing tile with
+ * its own accent colour, tech chips and a floating icon; the whole tile is a link that opens the direction's WhatsApp
+ * group in a new tab (URLs in `src/config/directions.ts` — unchanged). On hover/focus the description and a clear
+ * Join button reveal; on touch devices they show by default. The AI/ML tile is the feature cell (always expanded).
+ * A direction without a group link yet renders as a muted, non-clickable "coming soon" tile. Bilingual via
+ * `paths.directions.<key>`; tech chips are language-neutral proper nouns.
  */
 export function DirectionGrid() {
   const t = useTranslations("paths");
@@ -15,14 +19,25 @@ export function DirectionGrid() {
       {DIRECTIONS.map((d) => {
         const title = t(`directions.${d.key}.title`);
         const description = t(`directions.${d.key}.description`);
-        const body = (
+        const inner = (
           <>
+            <span className="direction__glow" aria-hidden="true" />
+            <span className="direction__grid-lines" aria-hidden="true" />
             <span className="direction__icon" aria-hidden="true">
               <Icon name={d.icon} className="size-6" />
             </span>
-            <h3 className="direction__title">{title}</h3>
-            <p className="direction__desc">{description}</p>
-            <span className="direction__cta" aria-hidden="true">
+            <div className="direction__body">
+              <h3 className="direction__title">{title}</h3>
+              <p className="direction__desc">{description}</p>
+              <ul className="direction__tags" aria-hidden="true">
+                {d.tech.map((tech) => (
+                  <li key={tech} className="direction__tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span className={cn("direction__cta", !d.whatsappUrl && "direction__cta--soon")} aria-hidden="true">
               {d.whatsappUrl ? (
                 <>
                   {t("join")}
@@ -35,13 +50,13 @@ export function DirectionGrid() {
           </>
         );
         return (
-          <li key={d.key}>
+          <li key={d.key} className="direction-cell" data-key={d.key}>
             {d.whatsappUrl ? (
               <ExternalLink href={d.whatsappUrl} label={t("openGroup", { title })} className="direction">
-                {body}
+                {inner}
               </ExternalLink>
             ) : (
-              <div className="direction direction--soon">{body}</div>
+              <div className="direction direction--soon">{inner}</div>
             )}
           </li>
         );

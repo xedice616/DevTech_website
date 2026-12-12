@@ -20,15 +20,17 @@ export interface Direction {
   key: DirectionKey;
   icon: IconName;
   whatsappUrl: string | null;
+  /** Language-neutral tech tokens shown as chips on the card (proper nouns, identical in AZ/EN). */
+  tech: string[];
 }
 
 export const DIRECTIONS: Direction[] = [
-  { key: "backendPython", icon: "terminal", whatsappUrl: "https://chat.whatsapp.com/DP9KrjywkspB9z9droQlpv?s=cl&p=i&iam=2" },
-  { key: "backendJava", icon: "server", whatsappUrl: "https://chat.whatsapp.com/FgNbZCSGoaz7yLsuoCovb2?s=cl&p=i&iam=2" },
-  { key: "frontend", icon: "layout", whatsappUrl: "https://chat.whatsapp.com/G7yQLocv8tdE2NPE8u1qb9?s=cl&p=i&iam=2" },
-  { key: "embedded", icon: "cpu", whatsappUrl: "https://chat.whatsapp.com/IC5jFkJD9f4KhtiPjdbcjf?s=cl&p=i&iam=2" },
-  { key: "aiml", icon: "sparkles", whatsappUrl: "https://chat.whatsapp.com/LeMIiWeDKIOKYYy21pk7R1?s=cl&p=i&iam=2" },
+  { key: "backendPython", icon: "terminal", whatsappUrl: "https://chat.whatsapp.com/DP9KrjywkspB9z9droQlpv?s=cl&p=i&iam=2", tech: ["Python", "FastAPI", "PostgreSQL"] },
+  { key: "backendJava", icon: "server", whatsappUrl: "https://chat.whatsapp.com/FgNbZCSGoaz7yLsuoCovb2?s=cl&p=i&iam=2", tech: ["Java", "Spring Boot", "REST"] },
+  { key: "frontend", icon: "layout", whatsappUrl: "https://chat.whatsapp.com/G7yQLocv8tdE2NPE8u1qb9?s=cl&p=i&iam=2", tech: ["React", "TypeScript", "CSS"] },
+  { key: "embedded", icon: "cpu", whatsappUrl: "https://chat.whatsapp.com/IC5jFkJD9f4KhtiPjdbcjf?s=cl&p=i&iam=2", tech: ["C / C++", "IoT", "RTOS"] },
+  { key: "aiml", icon: "sparkles", whatsappUrl: "https://chat.whatsapp.com/LeMIiWeDKIOKYYy21pk7R1?s=cl&p=i&iam=2", tech: ["Python", "PyTorch", "LLMs"] },
   // Links not provided yet — rendered as "coming soon" until a real invite URL is added here.
-  { key: "mobile", icon: "smartphone", whatsappUrl: null },
-  { key: "uxui", icon: "pen", whatsappUrl: null },
+  { key: "mobile", icon: "smartphone", whatsappUrl: null, tech: ["Kotlin", "Swift", "Flutter"] },
+  { key: "uxui", icon: "pen", whatsappUrl: null, tech: ["Figma", "UX", "UI"] },
 ];
