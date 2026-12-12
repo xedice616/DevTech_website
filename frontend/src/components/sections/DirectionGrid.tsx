@@ -50,7 +50,18 @@ export function DirectionGrid() {
           </>
         );
         return (
-          <li key={d.key} className="direction-cell" data-key={d.key}>
+          // The firefly guide (MascotGuide) reacts to these: it changes expression and turns toward the hovered
+          // tile (data-mascot-react), the hero tile adds an occasional "find your passion" line (data-mascot-say),
+          // and selecting a path plays a cheerful celebration with a "journey starts here" line
+          // (data-mascot-celebrate carries the line key). Coming-soon tiles only draw a curious glance.
+          <li
+            key={d.key}
+            className="direction-cell"
+            data-key={d.key}
+            data-mascot-react={d.whatsappUrl ? "excited" : "curious"}
+            data-mascot-celebrate={d.whatsappUrl ? "pathStart" : undefined}
+            data-mascot-say={d.key === "aiml" ? "pathPassion" : undefined}
+          >
             {d.whatsappUrl ? (
               <ExternalLink href={d.whatsappUrl} label={t("openGroup", { title })} className="direction">
                 {inner}

@@ -362,12 +362,17 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
       overrideTimer = window.setTimeout(endOverride, 2200);
     }, 700);
 
-    // Celebrating: the primary CTA activation triggers a full-turn leap + cheer, once, outranking the hover mood.
+    // Celebrating: activating a marked control (the primary CTA, a learning-path tile) triggers a full-turn leap +
+    // cheer, outranking the hover mood. When the element gives `data-mascot-celebrate` a value, it is a `say` key to
+    // show alongside the cheer (e.g. a path tile's "your journey starts here"); an empty value just cheers.
     const onCelebrate = (e: Event) => {
-      if (!(e.target as Element | null)?.closest?.("[data-mascot-celebrate]")) return;
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>("[data-mascot-celebrate]");
+      if (!el) return;
       overrideRef.current = "celebrating";
       setExpression("celebrating");
       setCelebrate(true);
+      const line = el.dataset.mascotCelebrate;
+      if (line && !tucked) showTip(line, 3600);
       wake();
       window.clearTimeout(overrideTimer);
       overrideTimer = window.setTimeout(endOverride, 900);
