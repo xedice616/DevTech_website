@@ -118,6 +118,7 @@ async function sendEmail(values: ContactValues, locale: string): Promise<boolean
   const text = [
     `Name: ${values.fullName}`,
     `Email: ${values.email}`,
+    `Subject: ${values.subject}`,
     `Language: ${locale}`,
     "",
     values.message,

@@ -30,6 +30,7 @@ describe("POST /api/v1/contact", () => {
     expect(url).toBe("https://api.resend.com/emails");
     const sent = JSON.parse((init as RequestInit).body as string);
     expect(sent).toMatchObject({ to: ["owner@example.com"], reply_to: "visitor@example.com", subject: "[DevTech] Salam" });
+    expect(sent.text).toContain("Subject: Salam");
     expect((init as RequestInit).headers).toMatchObject({ Authorization: "Bearer test-key" });
   });
 
