@@ -269,6 +269,45 @@
         "initiative": "Yaradıcılıq və təşəbbüs",
         "learnFromMistakes": "Səhvlərdən öyrənmək"
       }
+    },
+    "cards": {
+      "who": {
+        "title": "Kimik biz",
+        "body": "Fərqli bilik və təcrübə səviyyəsindən tələbələrin bir-birindən öyrənib birlikdə inkişaf etdiyi icma."
+      },
+      "mission": {
+        "title": "Missiyamız",
+        "body": "Yalnız kod yazmaq deyil — komanda işi, yaradıcı həll, ideyaları reallaşdırmaq və bilik paylaşımı."
+      },
+      "do": {
+        "title": "Nə edirik",
+        "body": "Öyrənirik, sınayırıq, yaradırıq: texnologiya istiqamətlərini praktiki təcrübə ilə kəşf edirik."
+      },
+      "learn": {
+        "title": "Birlikdə öyrənirik",
+        "body": "Seminarlar, mentorluq və spiker görüşlərində sahə mütəxəssislərindən öyrənir, istiqamət alırıq."
+      },
+      "build": {
+        "title": "Real layihələr qururuq",
+        "body": "Hackathon və birgə layihələrdə ideyalar prototiplərə və real məhsullara çevrilir."
+      },
+      "values": {
+        "title": "Dəyərlərimiz",
+        "body": "Birlikdə inkişaf, açıq bilik, praktiki öyrənmə, komanda ruhu, təşəbbüs və səhvlərdən öyrənmək."
+      },
+      "vision": {
+        "title": "Vizyonumuz",
+        "body": "Uğur vəd etmirik — inkişaf üçün mühit təqdim edirik. Hər kəsin bölüşəcək təcrübəsi var."
+      }
+    },
+    "carousel": {
+      "prev": "Əvvəlki kart",
+      "next": "Növbəti kart",
+      "goTo": "{title} kartına keç",
+      "status": "{current} / {total}",
+      "roleDescription": "karusel",
+      "label": "DevTech haqqında kartlar",
+      "hint": "Sürüşdür, kliklə və ya ox düymələrindən istifadə et"
     }
   },
   "paths": {

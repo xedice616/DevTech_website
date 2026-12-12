@@ -20,6 +20,63 @@
     var(--color-cream-50);
 }
 
+/* Ambient aurora — two large, soft colour fields that drift slowly behind the hero for cinematic depth.
+   Sits below the ghost wordmark and stage; purely decorative and disabled under reduced motion. */
+.hero__aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__aurora::before,
+.hero__aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+}
+
+.hero__aurora::before {
+  width: 40rem;
+  height: 40rem;
+  top: -16rem;
+  right: -10rem;
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-mint-400) 42%, transparent), transparent 64%);
+  animation: hero-aurora-a 18s var(--ease-out-soft) infinite;
+}
+
+.hero__aurora::after {
+  width: 34rem;
+  height: 34rem;
+  bottom: -15rem;
+  left: -11rem;
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-forest-300) 46%, transparent), transparent 64%);
+  animation: hero-aurora-b 24s var(--ease-out-soft) infinite;
+}
+
+@keyframes hero-aurora-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3.5rem, 2.5rem) scale(1.12);
+  }
+}
+
+@keyframes hero-aurora-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(3rem, -2rem) scale(1.1);
+  }
+}
+
 .hero__stage {
   position: relative;
   z-index: 1;
@@ -688,6 +745,8 @@ html[data-intro-seen] .hero-intro {
   .hero__note,
   .hero__orb,
   .hero__mote,
+  .hero__aurora::before,
+  .hero__aurora::after,
   .hero-scroll-cue__fill,
   .reveal-on-scroll,
   .section-index {

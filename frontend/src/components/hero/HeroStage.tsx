@@ -55,6 +55,8 @@ export function HeroStage({ labelledBy, ghost, children }: { labelledBy: string;
 
   return (
     <section ref={ref} id="home" aria-labelledby={labelledBy} className="hero">
+      {/* Slow-drifting aurora fields — ambient depth behind the composition (decorative, reduced-motion safe). */}
+      <span className="hero__aurora" aria-hidden="true" />
       {/* One-time entrance: a soft cream wash that blooms away as the firefly lands. Decorative, non-blocking. */}
       <span className="hero__bloom" aria-hidden="true" />
       {ghost && (

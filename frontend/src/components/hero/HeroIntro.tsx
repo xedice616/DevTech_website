@@ -32,6 +32,9 @@ export function HeroIntro() {
     } catch {}
     if (seen || reduced) {
       document.documentElement.setAttribute("data-intro-seen", "");
+      // One-off unmount on mount for visitors who should skip the splash; a client-only check (sessionStorage /
+      // matchMedia) that can't run during render without a hydration mismatch, so it stays in the effect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDone(true);
       return;
     }

@@ -269,6 +269,45 @@
         "initiative": "Creativity & initiative",
         "learnFromMistakes": "Learning from mistakes"
       }
+    },
+    "cards": {
+      "who": {
+        "title": "Who we are",
+        "body": "A community where students of different knowledge and experience levels learn from one another and grow together."
+      },
+      "mission": {
+        "title": "Our mission",
+        "body": "Not just writing code — teamwork, creative problem-solving, turning ideas into reality and sharing knowledge."
+      },
+      "do": {
+        "title": "What we do",
+        "body": "We learn, experiment and build, exploring technology directions through hands-on experience."
+      },
+      "learn": {
+        "title": "Learn together",
+        "body": "Workshops, mentorship and speaker sessions where we learn from industry professionals and get guidance."
+      },
+      "build": {
+        "title": "Build real projects",
+        "body": "In hackathons and collaborative projects, ideas turn into prototypes and real products."
+      },
+      "values": {
+        "title": "Our values",
+        "body": "Growing together, open knowledge, practical learning, team spirit, initiative and learning from mistakes."
+      },
+      "vision": {
+        "title": "Our vision",
+        "body": "We don't promise success — we provide an environment for growth. Everyone has experience worth sharing."
+      }
+    },
+    "carousel": {
+      "prev": "Previous card",
+      "next": "Next card",
+      "goTo": "Go to {title}",
+      "status": "{current} / {total}",
+      "roleDescription": "carousel",
+      "label": "About DevTech cards",
+      "hint": "Drag, click or use the arrow keys"
     }
   },
   "paths": {
