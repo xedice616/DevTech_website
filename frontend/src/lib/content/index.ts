@@ -77,7 +77,7 @@ export async function getPeople(lang: string, categories: PersonCategory[]): Pro
       slug: p.slug,
       locale,
       category: p.category as PersonCategory,
-      fullName: p.full_name,
+      fullName: pick(locale, p.full_name_az, p.full_name_en) ?? p.full_name,
       roleTitle: pick(locale, p.role_title_az, p.role_title_en) ?? "",
       organization: pick(locale, p.organization_az, p.organization_en),
       summary: pick(locale, p.summary_az, p.summary_en),

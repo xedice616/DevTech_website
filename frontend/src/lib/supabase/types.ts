@@ -51,6 +51,8 @@ export type Database = {
           created_at: string;
           featured: boolean;
           full_name: string;
+          full_name_az: string | null;
+          full_name_en: string | null;
           github_url: string | null;
           id: string;
           instagram_url: string | null;
