@@ -33,7 +33,7 @@ describe("Hero", () => {
     const ghost = container.querySelector(".hero__ghost");
     expect(ghost).toHaveAttribute("aria-hidden", "true");
     expect(ghost).toHaveTextContent("DEVTECH");
-    expect(container.querySelector("[data-mascot-anchor='home'] svg")).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("[data-mascot-anchor='home'] .firefly")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("offers a scroll cue to #about with a descriptive name", () => {

@@ -58,6 +58,10 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
   const [side, setSide] = useState<"left" | "right" | "below">("left");
   const [hop, setHop] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
+  // A playful "poke" reaction when the visitor taps/clicks Lumi: a random little stunt + a burst of sparkles.
+  const [poke, setPoke] = useState<string | null>(null);
+  const [burst, setBurst] = useState(0);
+  const pokeHide = useRef<number>(0);
   const reactionRef = useRef<FireflyExpression | null>(null);
   // A transient personality beat (greeting on entrance, celebrating on the primary CTA) that outranks the idle
   // mood but yields to a deliberate hover reaction. Null when the guide is in its ordinary idle/gaze life.
@@ -134,10 +138,10 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
         const y = s.y * dpr;
         const r = s.r * dpr * (0.6 + s.life * 1.1);
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        // Hot near-white core → mint → transparent: a firefly's glow, not a paint stroke.
-        g.addColorStop(0, `rgba(222, 255, 236, ${(0.55 * s.life).toFixed(3)})`);
-        g.addColorStop(0.35, `rgba(138, 212, 169, ${(0.42 * s.life).toFixed(3)})`);
-        g.addColorStop(1, "rgba(138, 212, 169, 0)");
+        // Warm near-white core → golden → transparent: Lumi's firefly glow, not a paint stroke.
+        g.addColorStop(0, `rgba(255, 245, 216, ${(0.6 * s.life).toFixed(3)})`);
+        g.addColorStop(0.35, `rgba(255, 206, 112, ${(0.45 * s.life).toFixed(3)})`);
+        g.addColorStop(1, "rgba(255, 196, 92, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -212,7 +216,7 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
         gx += off.x;
         gy += off.y;
       }
-      const k = reduced || !pos.ready ? 1 : 0.085;
+      const k = reduced || !pos.ready ? 1 : 0.13;
       pos.x += (gx - pos.x) * k;
       pos.y += (gy - pos.y) * k;
       pos.ready = true;
@@ -243,7 +247,7 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
         // A playful hop when the cursor gets very close (debounced, and never over a scripted beat).
         if (fine && !reduced && !overrideRef.current) {
           const near = Math.hypot(pointer.x - pos.x, pointer.y - pos.y) < pos.size * 0.72;
-          if (near && !wasNear && performance.now() - lastProximity > 4000) {
+          if (near && !wasNear && performance.now() - lastProximity > 2200) {
             wasNear = true;
             lastProximity = performance.now();
             setHop(true);
@@ -471,9 +475,20 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
     } catch {}
   };
 
+  // Every tap on Lumi plays a different little stunt, plus a sparkle burst — a quick, hyperactive reaction.
+  const POKES = ["spin", "wiggle", "flip", "pop", "bounce"] as const;
+  const triggerPoke = () => {
+    const next = POKES[Math.floor(Math.random() * POKES.length)]!;
+    // Re-arm even if the same stunt is picked twice in a row (clear, then set on the next frame).
+    setPoke(null);
+    setBurst((b) => b + 1);
+    window.requestAnimationFrame(() => setPoke(next));
+    window.clearTimeout(pokeHide.current);
+    pokeHide.current = window.setTimeout(() => setPoke(null), 820);
+  };
+
   const onFireflyClick = () => {
-    setHop(true);
-    window.setTimeout(() => setHop(false), 650);
+    triggerPoke();
     if (tip) {
       setTip(null);
     } else {
@@ -487,12 +502,19 @@ export function MascotGuide({ scene }: { scene: MascotScene }) {
 
   return (
     // A labelled complementary landmark, so the guide's controls and tips are not loose content outside landmarks.
-    <aside ref={rootRef} aria-label={t("label")} className="mascot" data-context={context} data-hop={hop || undefined} data-celebrate={celebrate || undefined} style={{ "--mascot-size": "88px" } as CSSProperties}>
+    <aside ref={rootRef} aria-label={t("label")} className="mascot" data-context={context} data-hop={hop || undefined} data-celebrate={celebrate || undefined} data-poke={poke || undefined} style={{ "--mascot-size": "88px" } as CSSProperties}>
       <canvas ref={trailRef} className="mascot__trail" aria-hidden="true" />
       <div ref={moverRef} className="mascot__mover" style={{ transform: "translate3d(-200px, -200px, 0)" }}>
         <div ref={fireflyRef} className="mascot__bob">
           <Firefly expression={expression} className="size-full" />
         </div>
+        {poke && (
+          <span className="mascot__sparkles" key={burst} aria-hidden="true">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <i key={i} style={{ "--i": i } as CSSProperties} />
+            ))}
+          </span>
+        )}
         <button
           type="button"
           className="mascot__button"

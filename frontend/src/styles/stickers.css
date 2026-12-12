@@ -7,7 +7,7 @@
 }
 
 .sticker[data-tone="lime"] {
-  color: #c8ff6b;
+  color: #64c0ff;
 }
 
 .sticker[data-tone="mint"] {
@@ -32,7 +32,7 @@
   font-size: 1.05rem;
   font-variation-settings: "SOFT" 100;
   line-height: 1.1;
-  color: #d4ff6e;
+  color: #8fd3ff;
   transform: rotate(-4deg);
   white-space: nowrap;
 }

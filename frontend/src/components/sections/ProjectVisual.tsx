@@ -3,11 +3,11 @@ import { useId } from "react";
 /**
  * Built-in themed cover illustrations for community projects, drawn when a project has no cover photo.
  * Each `kind` gives the card its own visual identity (ARCHITECTURE §15) using the DevTech palette —
- * deep forest, soft mint and warm cream — with gentle gradients instead of neon fills. Decorative only.
+ * deep navy, sky blue and ice white — with gentle gradients instead of neon fills. Decorative only.
  */
-const MINT = "#8ad4a9";
-const CREAM = "#f1efe2";
-const SAGE = "#80b79b";
+const MINT = "#64c0ff"; // sky-blue accent
+const CREAM = "#eaf3ff"; // ice white
+const SAGE = "#86b6f2"; // soft blue
 
 export type ProjectVisualKind = "bus" | "parking" | "route";
 
@@ -36,8 +36,8 @@ export function ProjectVisual({ kind }: { kind: string | null }) {
     >
       <defs>
         <linearGradient id={bgId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0c271b" />
-          <stop offset="1" stopColor="#071a12" />
+          <stop offset="0" stopColor="#0a2040" />
+          <stop offset="1" stopColor="#060f24" />
         </linearGradient>
         <radialGradient id={glowId} cx="0.78" cy="0.22" r="0.9">
           <stop offset="0" stopColor={MINT} stopOpacity="0.22" />
@@ -75,11 +75,11 @@ function BusArt() {
       ))}
       {/* Bus marker on the route */}
       <g transform="translate(166 86)">
-        <rect x="0" y="0" width="68" height="40" rx="9" fill="#0a2117" stroke={MINT} strokeWidth="2.25" />
+        <rect x="0" y="0" width="68" height="40" rx="9" fill="#0a1226" stroke={MINT} strokeWidth="2.25" />
         <rect x="9" y="9" width="21" height="13" rx="3" fill={MINT} fillOpacity="0.9" stroke="none" />
         <rect x="38" y="9" width="21" height="13" rx="3" fill={CREAM} fillOpacity="0.28" stroke="none" />
-        <circle cx="16" cy="36" r="5" fill="#0a2117" stroke={CREAM} strokeWidth="2.25" />
-        <circle cx="52" cy="36" r="5" fill="#0a2117" stroke={CREAM} strokeWidth="2.25" />
+        <circle cx="16" cy="36" r="5" fill="#0a1226" stroke={CREAM} strokeWidth="2.25" />
+        <circle cx="52" cy="36" r="5" fill="#0a1226" stroke={CREAM} strokeWidth="2.25" />
       </g>
       {/* Live signal arcs */}
       <g transform="translate(246 70)" stroke={MINT} strokeWidth="2.25">
@@ -107,12 +107,12 @@ function ParkingArt() {
       {/* An occupied bay with a car silhouette */}
       <g transform="translate(212 78)">
         <rect x="0" y="6" width="44" height="18" rx="5" fill={CREAM} fillOpacity="0.2" stroke={CREAM} strokeOpacity="0.4" strokeWidth="2" />
-        <circle cx="12" cy="24" r="4" fill="#0a2117" stroke={CREAM} strokeOpacity="0.5" strokeWidth="2" />
-        <circle cx="32" cy="24" r="4" fill="#0a2117" stroke={CREAM} strokeOpacity="0.5" strokeWidth="2" />
+        <circle cx="12" cy="24" r="4" fill="#0a1226" stroke={CREAM} strokeOpacity="0.5" strokeWidth="2" />
+        <circle cx="32" cy="24" r="4" fill="#0a1226" stroke={CREAM} strokeOpacity="0.5" strokeWidth="2" />
       </g>
       {/* Parking badge */}
       <g transform="translate(300 52)">
-        <circle cx="0" cy="0" r="18" fill="#0a2117" stroke={MINT} strokeWidth="2.25" />
+        <circle cx="0" cy="0" r="18" fill="#0a1226" stroke={MINT} strokeWidth="2.25" />
         <path d="M-5 9 v-18 h6 a6 6 0 0 1 0 12 h-6" stroke={MINT} strokeWidth="2.5" />
       </g>
     </g>
@@ -125,7 +125,7 @@ function RouteArt() {
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       {/* Document */}
       <g transform="translate(58 58)">
-        <rect x="0" y="0" width="78" height="100" rx="8" fill="#0a2117" stroke={CREAM} strokeOpacity="0.45" strokeWidth="2.25" />
+        <rect x="0" y="0" width="78" height="100" rx="8" fill="#0a1226" stroke={CREAM} strokeOpacity="0.45" strokeWidth="2.25" />
         {[20, 34, 48, 62, 76].map((y, i) => (
           <line key={y} x1="14" y1={y} x2={i % 2 ? 50 : 64} y2={y} stroke={CREAM} strokeOpacity="0.3" strokeWidth="2.5" />
         ))}
@@ -142,8 +142,8 @@ function RouteArt() {
       {/* Headphones */}
       <g transform="translate(300 74)" stroke={CREAM} strokeOpacity="0.8" strokeWidth="2.5">
         <path d="M0 26 v-6 a22 22 0 0 1 44 0 v6" />
-        <rect x="-4" y="24" width="12" height="22" rx="5" fill="#0a2117" />
-        <rect x="36" y="24" width="12" height="22" rx="5" fill="#0a2117" />
+        <rect x="-4" y="24" width="12" height="22" rx="5" fill="#0a1226" />
+        <rect x="36" y="24" width="12" height="22" rx="5" fill="#0a1226" />
       </g>
     </g>
   );

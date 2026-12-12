@@ -7,9 +7,68 @@
 /* ======================================================================== Character */
 
 .firefly {
+  position: relative;
   display: block;
   overflow: visible;
   --wing-speed: 190ms;
+  /* Subtle gaze: the whole body leans a touch toward the cursor (--look-* set by the guide on the bob wrapper). */
+  transform: translate(calc(var(--look-x, 0px) * 1.4), calc(var(--look-y, 0px) * 1.4));
+}
+
+/* Lumi stickers stacked and cross-faded by opacity — no load flash when the expression changes. */
+.firefly__sticker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  filter: drop-shadow(0 4px 10px rgb(10 15 30 / 0.35)) drop-shadow(0 0 16px rgb(255 206 112 / 0.5));
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.firefly__sticker[data-active] {
+  opacity: 1;
+  /* Always a little alive — a quick, hyperactive flutter that speeds up while travelling. */
+  animation: lumi-flutter var(--lumi-flutter, 1.5s) ease-in-out infinite;
+}
+
+/* A few expressions add a subtle flourish with the single illustration (creative use of one pose). */
+.firefly[data-expression="excited"] .firefly__sticker[data-active],
+.firefly[data-expression="greeting"] .firefly__sticker[data-active] {
+  --lumi-flutter: 0.7s; /* extra-bouncy */
+}
+
+.firefly[data-expression="thinking"] .firefly__sticker[data-active],
+.firefly[data-expression="curious"] .firefly__sticker[data-active] {
+  --lumi-flutter: 2.4s; /* a calmer, pondering hover */
+}
+
+.firefly[data-expression="sleepy"] .firefly__sticker[data-active] {
+  animation: lumi-doze 4s ease-in-out infinite;
+  opacity: 0.92;
+}
+
+@keyframes lumi-doze {
+  0%,
+  100% {
+    transform: rotate(7deg) translateY(3%) scale(0.99);
+  }
+  50% {
+    transform: rotate(9deg) translateY(6%) scale(1.01);
+  }
+}
+
+@keyframes lumi-flutter {
+  0%,
+  100% {
+    transform: translateY(2%) rotate(-2deg) scale(0.99);
+  }
+  50% {
+    transform: translateY(-4%) rotate(2.2deg) scale(1.02);
+  }
 }
 
 .firefly * {
@@ -450,7 +509,7 @@
 .mascot__bob {
   width: 100%;
   height: 100%;
-  animation: mascot-bob 3.6s ease-in-out infinite;
+  animation: mascot-bob 2.3s ease-in-out infinite;
 }
 
 /* Entrance "wake": the firefly glows into existence as it flies in (once, on load). */
@@ -472,15 +531,17 @@
 @keyframes mascot-bob {
   0%,
   100% {
-    transform: translate3d(0, -4%, 0) rotate(-2deg);
+    transform: translate3d(-2%, -6%, 0) rotate(-3deg);
   }
   50% {
-    transform: translate3d(0, 4%, 0) rotate(2deg);
+    transform: translate3d(2%, 6%, 0) rotate(3deg);
   }
 }
 
+/* While travelling, the little flutter speeds right up — Lumi is hyperactive. */
 .mascot[data-moving="true"] .firefly {
   --wing-speed: 80ms;
+  --lumi-flutter: 0.6s;
 }
 
 .mascot[data-hop="true"] .mascot__bob {
@@ -516,6 +577,128 @@
   }
   100% {
     transform: translateY(0) rotate(360deg) scale(1);
+  }
+}
+
+/* ---- Poke reactions: a random little stunt each time the visitor taps Lumi (hyperactive personality). ---- */
+.mascot[data-poke="spin"] .mascot__bob {
+  animation: poke-spin 800ms var(--ease-out-soft);
+}
+.mascot[data-poke="wiggle"] .mascot__bob {
+  animation: poke-wiggle 780ms ease-in-out;
+}
+.mascot[data-poke="flip"] .mascot__bob {
+  animation: poke-flip 820ms var(--ease-out-soft);
+}
+.mascot[data-poke="pop"] .mascot__bob {
+  animation: poke-pop 640ms var(--ease-out-soft);
+}
+.mascot[data-poke="bounce"] .mascot__bob {
+  animation: poke-bounce 760ms var(--ease-out-soft);
+}
+
+@keyframes poke-spin {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  25% {
+    transform: rotate(-24deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+@keyframes poke-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-16deg) scale(1.06);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes poke-flip {
+  0% {
+    transform: perspective(360px) rotateY(0) scale(1);
+  }
+  40% {
+    transform: perspective(360px) rotateY(180deg) translateY(-16%) scale(1.08);
+  }
+  100% {
+    transform: perspective(360px) rotateY(360deg) scale(1);
+  }
+}
+@keyframes poke-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28) rotate(-6deg);
+  }
+  60% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes poke-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-40%) scale(1.06, 0.96);
+  }
+  55% {
+    transform: translateY(6%) scale(0.95, 1.06);
+  }
+  75% {
+    transform: translateY(-14%) scale(1.02);
+  }
+}
+
+/* Sparkle burst: little golden stars fly outward from Lumi on each poke. */
+.mascot__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.mascot__sparkles i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  height: 14%;
+  margin: -7% 0 0 -7%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 0%, #ffce70 45%, rgb(255 196 92 / 0) 72%);
+  opacity: 0;
+  transform-origin: center;
+  animation: sparkle-burst 760ms var(--ease-out-soft) forwards;
+  transform: rotate(calc(var(--i) * 45deg)) translateY(0) scale(0.2);
+}
+@keyframes sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 45deg)) translateY(0) scale(0.2);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 45deg)) translateY(-150%) scale(1);
   }
 }
 
@@ -620,6 +803,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .firefly *,
+  .firefly__sticker[data-active],
   .mascot__bob,
   .mascot__bubble {
     animation: none !important;

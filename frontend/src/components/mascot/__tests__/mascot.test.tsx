@@ -51,24 +51,21 @@ describe("mascot logic", () => {
 });
 
 describe("Firefly", () => {
-  it("is decorative and renders the requested expression", () => {
+  it("is decorative and reflects the requested expression", () => {
     const { container } = renderIntl(<Firefly expression="curious" />);
-    const svg = container.querySelector("svg");
-    expect(svg).toHaveAttribute("aria-hidden", "true");
-    expect(svg).toHaveAttribute("data-expression", "curious");
-    expect(svg?.querySelectorAll(".firefly__wing")).toHaveLength(4);
-    expect(svg?.querySelectorAll(".firefly__lid")).toHaveLength(2);
+    const root = container.querySelector(".firefly");
+    expect(root).toHaveAttribute("aria-hidden", "true");
+    expect(root).toHaveAttribute("data-expression", "curious");
+    // One Lumi illustration, always shown; CSS adds the per-expression flourish.
+    const sprite = root?.querySelector(".firefly__sticker[data-active]");
+    expect(sprite).toBeTruthy();
+    expect(sprite?.getAttribute("src")).toMatch(/^\/mascot\/lumi\.png/);
   });
 
-  it("uses unique gradient ids per instance", () => {
-    const { container } = renderIntl(
-      <>
-        <Firefly />
-        <Firefly />
-      </>,
-    );
-    const ids = Array.from(container.querySelectorAll("radialGradient, linearGradient")).map((g) => g.id);
-    expect(new Set(ids).size).toBe(ids.length);
+  it("defaults to the happy expression when none is given", () => {
+    const { container } = renderIntl(<Firefly />);
+    expect(container.querySelector(".firefly")).toHaveAttribute("data-expression", "happy");
+    expect(container.querySelectorAll(".firefly__sticker[data-active]")).toHaveLength(1);
   });
 });
 

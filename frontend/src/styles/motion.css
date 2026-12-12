@@ -14,10 +14,11 @@
   isolation: isolate;
   /* The oversized ghost wordmark bleeds past the hero edges by design; clip it so it never adds horizontal scroll. */
   overflow-x: clip;
+  /* Deep black → midnight navy, lit by blue glows: a premium, futuristic opening (brand brief §3). */
   background:
-    radial-gradient(58% 52% at 84% 16%, color-mix(in oklab, var(--color-mint-400) 15%, transparent), transparent 70%),
-    radial-gradient(52% 50% at 6% 94%, color-mix(in oklab, var(--color-forest-200) 20%, transparent), transparent 70%),
-    var(--color-cream-50);
+    radial-gradient(58% 52% at 84% 14%, color-mix(in oklab, var(--color-mint-400) 22%, transparent), transparent 66%),
+    radial-gradient(62% 55% at 4% 96%, color-mix(in oklab, var(--color-forest-600) 45%, transparent), transparent 70%),
+    linear-gradient(180deg, #0a1328 0%, #05080f 72%);
 }
 
 /* Ambient aurora — two large, soft colour fields that drift slowly behind the hero for cinematic depth.
@@ -94,8 +95,8 @@
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(52% 44% at 72% 42%, color-mix(in oklab, var(--color-mint-300) 42%, transparent), transparent 70%),
-    var(--color-cream-50);
+    radial-gradient(52% 44% at 72% 42%, color-mix(in oklab, var(--color-mint-400) 44%, transparent), transparent 70%),
+    #05080f;
   animation: hero-bloom 1150ms var(--ease-out-soft) both;
 }
 
@@ -292,13 +293,13 @@
   border-radius: 50%;
   overflow: hidden;
   background:
-    radial-gradient(120% 120% at 32% 22%, rgb(22 52 36 / 0.55) 0 38%, transparent 70%),
-    radial-gradient(95% 95% at 68% 80%, #0a2117 0%, #05120c 100%);
+    radial-gradient(120% 120% at 32% 22%, rgb(16 42 85 / 0.6) 0 38%, transparent 70%),
+    radial-gradient(95% 95% at 68% 80%, #0a1226 0%, #05080f 100%);
   box-shadow:
     0 2px 3px rgb(5 18 12 / 0.06),
     0 44px 80px -44px rgb(5 18 12 / 0.45),
     inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    inset 0 22px 60px -22px rgb(138 212 169 / 0.16);
+    inset 0 22px 60px -22px rgb(100 192 255 / 0.18);
   /* Idle bob uses the `translate` property so `transform` stays free for the live cursor tilt below. */
   animation: orb-float 9s ease-in-out infinite;
   /* 3D tilt toward the pointer: the hero section publishes --px/--py (-1..1); the orb banks in depth. */
@@ -497,7 +498,7 @@ html[data-guide] .hero__guide-placeholder {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(130% 95% at 50% 46%, #0d2a1b 0%, #05120c 70%);
+  background: radial-gradient(130% 95% at 50% 46%, #0a1f45 0%, #05080f 70%);
   animation: intro-curtain 2600ms var(--ease-out-soft) both;
 }
 
@@ -531,7 +532,7 @@ html[data-intro-seen] .hero-intro {
   z-index: 2;
   width: clamp(7rem, 20vw, 15rem);
   aspect-ratio: 1;
-  filter: drop-shadow(0 0 40px rgba(138, 212, 169, 0.55));
+  filter: drop-shadow(0 0 40px rgba(100, 192, 255, 0.55));
   animation: intro-firefly 2600ms var(--ease-out-soft) both;
 }
 
@@ -569,10 +570,10 @@ html[data-intro-seen] .hero-intro {
 }
 
 .hero-intro__word span {
-  color: #e9fff1;
+  color: #eaf3ff;
   text-shadow:
-    0 0 26px rgba(138, 212, 169, 0.85),
-    0 0 7px rgba(138, 212, 169, 0.9);
+    0 0 26px rgba(100, 192, 255, 0.85),
+    0 0 7px rgba(100, 192, 255, 0.9);
   animation: intro-letter 640ms var(--ease-out-soft) both;
   animation-delay: calc(var(--i, 0) * 80ms + 700ms);
 }
@@ -595,7 +596,7 @@ html[data-intro-seen] .hero-intro {
   position: absolute;
   inset: -25%;
   z-index: 0;
-  background: radial-gradient(circle at 50% 46%, rgba(233, 255, 241, 0.92), transparent 55%);
+  background: radial-gradient(circle at 50% 46%, rgba(217, 240, 255, 0.92), transparent 55%);
   opacity: 0;
   animation: intro-flash 2600ms ease both;
 }
@@ -627,7 +628,7 @@ html[data-intro-seen] .hero-intro {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(241 239 226 / 0.6);
+  color: rgb(217 240 255 / 0.6);
   transition: color var(--duration-fast) ease;
   animation: fade-in 500ms ease 600ms both;
 }

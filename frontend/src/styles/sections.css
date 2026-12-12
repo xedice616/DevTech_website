@@ -6,8 +6,8 @@
  */
 
 :root {
-  --firefly: #c8ff6b; /* the lime light — decorative accents only, never body text on light surfaces */
-  --firefly-glow: rgb(200 255 107 / 0.35);
+  --firefly: #64c0ff; /* the electric-blue spark — decorative accents only, never body text on light surfaces */
+  --firefly-glow: rgb(100 192 255 / 0.35);
 }
 
 /* ------------------------------------------------------------------ shared */
@@ -108,7 +108,7 @@
   inset: -10% -10% auto auto;
   width: min(52rem, 85vw);
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(200 255 107 / 0.07), transparent 62%);
+  background: radial-gradient(circle, rgb(100 192 255 / 0.08), transparent 62%);
   pointer-events: none;
 }
 
@@ -206,15 +206,36 @@
 }
 
 .acard[data-active="false"] {
-  filter: brightness(0.5) saturate(0.82);
+  filter: brightness(0.58) saturate(0.85);
 }
 
+/* The front card is the focal point: a bright white → ice-blue surface with dark navy type, so it
+   lifts out of the dark section while the cards behind it stay navy (brand brief §4). */
 .acard[data-active="true"] {
-  border-color: color-mix(in oklab, var(--firefly) 36%, var(--line));
+  background: linear-gradient(158deg, #ffffff 0%, #dcebff 100%);
+  border-color: color-mix(in oklab, var(--color-forest-500) 45%, transparent);
   box-shadow:
     var(--shadow-lg),
-    0 0 0 1px color-mix(in oklab, var(--firefly) 22%, transparent),
-    0 28px 70px -30px color-mix(in oklab, var(--firefly) 28%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--color-forest-400) 35%, transparent),
+    0 30px 76px -28px color-mix(in oklab, var(--firefly) 40%, transparent);
+}
+
+.acard[data-active="true"] .acard__title {
+  color: var(--color-forest-900);
+}
+
+.acard[data-active="true"] .acard__body {
+  color: var(--color-ink-600);
+}
+
+.acard[data-active="true"] .acard__n {
+  -webkit-text-stroke-color: color-mix(in oklab, var(--color-forest-700) 85%, transparent);
+}
+
+.acard[data-active="true"] .acard__glyph {
+  color: var(--color-forest-700);
+  background: color-mix(in oklab, var(--color-forest-600) 14%, #ffffff);
+  border-color: color-mix(in oklab, var(--color-forest-600) 34%, transparent);
 }
 
 .acard__top {
@@ -1643,7 +1664,7 @@ a.direction:hover .direction__cta {
   top: 10%;
   width: min(55rem, 90vw);
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(200 255 107 / 0.06), transparent 60%);
+  background: radial-gradient(circle, rgb(100 192 255 / 0.07), transparent 60%);
   pointer-events: none;
 }
 
@@ -1712,7 +1733,7 @@ a.direction:hover .direction__cta {
   left: 50%;
   width: 7rem;
   height: 1.6rem;
-  background: rgb(200 255 107 / 0.55);
+  background: rgb(100 192 255 / 0.55);
   transform: translateX(-50%) rotate(-3deg);
   border-radius: 3px;
   mix-blend-mode: screen;

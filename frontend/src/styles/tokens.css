@@ -16,40 +16,41 @@
   --color-current: currentColor;
   --color-white: #ffffff;
 
-  /* Forest — primary brand green. 950 matches the logo's background. */
-  --color-forest-50: #eef6f1;
-  --color-forest-100: #ddede3;
-  --color-forest-200: #bbdaca;
-  --color-forest-300: #80b79b;
-  --color-forest-400: #4e9474;
-  --color-forest-500: #2b7556;
-  --color-forest-600: #1e5a40;
-  --color-forest-700: #17432f;
-  --color-forest-800: #103022;
-  --color-forest-900: #0a2117;
-  --color-forest-950: #05120c;
+  /* "Forest" ramp — repurposed to the DevTech NAVY/BLUE identity (names kept; every reference now reads blue).
+     Deep black (950) → midnight navy (900/800) → royal blue (700/600) → bright blues (500–300) → ice (100/50). */
+  --color-forest-50: #eaf2fe;
+  --color-forest-100: #d6e6fc;
+  --color-forest-200: #b4d2f8;
+  --color-forest-300: #86b6f2;
+  --color-forest-400: #4f93e4;
+  --color-forest-500: #2b7fd6;
+  --color-forest-600: #1565c7; /* royal blue — links / accent on light */
+  --color-forest-700: #10509f; /* primary button on light */
+  --color-forest-800: #0e2d59; /* deep blue — muted surfaces on dark */
+  --color-forest-900: #0a1226; /* midnight navy — dark surface */
+  --color-forest-950: #05080f; /* deep black — dark canvas (matches the new logo field) */
 
-  /* Mint — accent, sampled from the "Tech" wordmark. For dark surfaces only (low contrast on light). */
-  --color-mint-300: #b3e4c6;
-  --color-mint-400: #8ad4a9;
-  --color-mint-500: #5dba86;
+  /* "Mint" ramp — repurposed to the bright/electric blue accent (used on dark surfaces). */
+  --color-mint-300: #a6d8ff;
+  --color-mint-400: #64c0ff; /* sky blue — accent / primary on dark */
+  --color-mint-500: #2b8ff0; /* electric blue */
 
-  /* Cream — warm light surfaces, sampled from the "Dev" wordmark. */
-  --color-cream-50: #fbfaf5;
-  --color-cream-100: #f5f3e9;
-  --color-cream-200: #ebe7d6;
-  --color-cream-300: #dcd6bf;
-  --color-cream-ink: #f1efe2; /* text on dark surfaces */
-  --color-cream-ink-muted: #b9c4bc; /* secondary text on dark surfaces */
+  /* "Cream" ramp — repurposed to pure white / ice blue (light surfaces + text on dark). */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #eef4fb;
+  --color-cream-200: #dce7f4;
+  --color-cream-300: #c3d5ea;
+  --color-cream-ink: #eaf3ff; /* text on dark surfaces */
+  --color-cream-ink-muted: #a7c2e2; /* secondary text on dark surfaces */
 
-  /* Ink — warm green-tinted neutrals for text and lines on light surfaces. */
-  --color-ink-200: #d9ded9;
-  --color-ink-300: #b7c0bb;
-  --color-ink-400: #89958f;
-  --color-ink-500: #62716a;
-  --color-ink-600: #4a5951;
-  --color-ink-700: #33413a;
-  --color-ink-900: #142019;
+  /* Ink — cool blue-grey neutrals for text and lines on light surfaces. */
+  --color-ink-200: #d8e2f0;
+  --color-ink-300: #b4c4da;
+  --color-ink-400: #7e95b2;
+  --color-ink-500: #566a85;
+  --color-ink-600: #3c4e67;
+  --color-ink-700: #27364a;
+  --color-ink-900: #0a1322;
 
   /* Feedback */
   --color-red-50: #fef3f2;
