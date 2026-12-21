@@ -2037,86 +2037,135 @@ a.direction:focus-visible .direction__cta {
   color: var(--fg-subtle);
 }
 
-.tier {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-@media (min-width: 48rem) {
-  .tier {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .tier {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .tier--strategic {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .tier--strategic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.partner {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.partner__face {
+/* Each tier is a continuously scrolling logo marquee (the reference recording's moving band). */
+.marquee {
   position: relative;
-  display: grid;
+}
+
+.marquee__viewport {
+  overflow: hidden;
+  /* Fade both edges so logos glide in and out instead of popping at a hard boundary. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover/focus (so a logo can be read) and when the visitor presses the pause button. */
+.marquee__viewport:hover .marquee__track,
+.marquee__viewport:focus-within .marquee__track,
+.marquee[data-paused] .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: clamp(2.25rem, 5vw, 4.5rem);
+  list-style: none;
+  flex: none;
+}
+
+.marquee__item {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.marquee__link {
+  display: block;
+  transition: transform var(--duration-base) var(--ease-out-soft);
+}
+
+a.marquee__link:hover,
+a.marquee__link:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.marquee__logo {
+  position: relative;
+  display: block;
+  width: clamp(7rem, 11vw, 9.5rem);
+  height: 3.25rem;
+  opacity: 0.8;
+  filter: grayscale(0.2);
+  transition: opacity var(--duration-base) ease, filter var(--duration-base) ease;
+}
+
+/* Sponsors ride a taller row and stay full-colour — a wide banner like AICTIA needs the room. */
+.marquee--strategic .marquee__logo {
+  width: clamp(9rem, 15vw, 12.5rem);
+  height: 5rem;
+  opacity: 0.92;
+  filter: none;
+}
+
+a.marquee__link:hover .marquee__logo,
+a.marquee__link:focus-visible .marquee__logo {
+  opacity: 1;
+  filter: none;
+}
+
+.marquee__wordmark {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+
+@keyframes marquee-scroll {
+  to {
+    /* The track holds the tier twice, so shifting by half a track loops seamlessly. */
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause / play control in the row's top-right corner, echoing the reference. */
+.marquee__toggle {
+  position: absolute;
+  top: -2.65rem;
+  right: 0;
+  z-index: 1;
+  display: inline-grid;
   place-items: center;
-  min-height: 7rem;
-  padding: 1.25rem;
-  border-radius: var(--radius-lg);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
-  text-align: center;
-  transition: transform var(--duration-base) var(--ease-out-soft), box-shadow var(--duration-base) var(--ease-out-soft), border-color var(--duration-base) ease;
-}
-
-.tier--strategic .partner__face {
-  min-height: 10rem;
-}
-
-.partner__face--link:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-md);
-}
-
-.partner__logo {
-  position: relative;
-  width: 100%;
-  height: 4rem;
-}
-
-/* Sponsors sit on the larger tiles, so give their logos more room (a wide banner like AICTIA would
-   otherwise render much smaller than the wordmark logos next to it). */
-.tier--strategic .partner__logo {
-  height: 7.5rem;
-}
-
-.partner__name {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.partner__desc {
-  font-size: 0.875rem;
   color: var(--fg-muted);
+  transition: color var(--duration-base) ease, border-color var(--duration-base) ease, background var(--duration-base) ease;
+}
+
+.marquee__toggle:hover,
+.marquee__toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Reduced motion: no scrolling. Drop the duplicate, hide the control, and let the row scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+  .marquee__group[aria-hidden] {
+    display: none;
+  }
+  .marquee__viewport {
+    overflow-x: auto;
+  }
+  .marquee__toggle {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------------ faq */

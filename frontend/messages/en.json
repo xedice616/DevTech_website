@@ -411,6 +411,8 @@
       "SUPPORTER": "Supporters"
     },
     "visit": "{name} website",
+    "pause": "Pause the logo animation",
+    "play": "Play the logo animation",
     "cta": "Become a partner",
     "subject": "Partnership",
     "empty": "Interested in partnering with DevTech?",

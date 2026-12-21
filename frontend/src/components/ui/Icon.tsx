@@ -9,6 +9,8 @@ const PATHS = {
   arrowUpRight: <path d="M7 17L17 7M9 7h8v8" />,
   chevronDown: <path d="M6 9l6 6 6-6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  pause: <path d="M9 5v14M15 5v14" />,
+  play: <path d="M8 5l12 7-12 7z" />,
   alert: (
     <>
       <path d="M12 8v5" />
