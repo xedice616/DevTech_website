@@ -9,6 +9,7 @@ export function AdminNav() {
   const items = [
     { key: "", labelAz: "İdarə paneli", href: "/admin" },
     ...ENTITIES.map((e) => ({ key: e.key, labelAz: e.labelSingularAz, href: `/admin/${e.key}` })),
+    { key: "members", labelAz: "Üzvlər (reytinq)", href: "/admin/members" },
     { key: "points", labelAz: "Ballar (reytinq)", href: "/admin/points" },
   ];
   return (

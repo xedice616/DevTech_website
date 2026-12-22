@@ -8,7 +8,7 @@ import { PointsManager } from "./PointsManager";
 export default async function PointsPage() {
   const supabase = await adminDb();
   const [{ data: members }, { data: board }, { data: recentRaw }] = await Promise.all([
-    supabase.from("members").select("id, full_name, field").eq("active", true).order("full_name", { ascending: true }),
+    supabase.from("members").select("id, full_name, field, member_no").eq("active", true).order("full_name", { ascending: true }),
     supabase.from("leaderboard").select("member_id, total_points"),
     supabase
       .from("point_entries")

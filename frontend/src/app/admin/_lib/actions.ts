@@ -94,7 +94,7 @@ export async function signOut(): Promise<void> {
 
 // -------------------------------------------------------------------- Leaderboard points
 
-export type AwardState = { error?: string; ok?: boolean };
+export type AwardState = { error?: string; ok?: boolean; count?: number };
 
 /** Award points to a member (one ledger entry). Positive or negative integers are allowed; zero is rejected. */
 export async function awardPoints(_prev: AwardState, formData: FormData): Promise<AwardState> {
@@ -134,4 +134,64 @@ export async function deletePointEntry(id: string): Promise<void> {
   if (!user) return;
   await supabase.from("point_entries").delete().eq("id", id);
   revalidatePath("/admin/points");
+}
+
+/** Award the same points to several members at once (a whole lesson's attendees). */
+export async function awardPointsBulk(_prev: AwardState, formData: FormData): Promise<AwardState> {
+  const supabase = await adminDb();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+
+  const memberIds = formData.getAll("memberIds").map(String).filter(Boolean);
+  const points = Number.parseInt(String(formData.get("points") ?? ""), 10);
+  const reason = String(formData.get("reason") ?? "").trim() || null;
+  const awardedAt = String(formData.get("awarded_at") ?? "").trim();
+
+  if (memberIds.length === 0) return { error: "Heç bir tələbə seçilməyib." };
+  if (!Number.isInteger(points) || points === 0) return { error: "Bal sıfırdan fərqli tam ədəd olmalıdır." };
+
+  const rows = memberIds.map((member_id) => ({
+    member_id,
+    points,
+    reason,
+    awarded_by: user.email ?? null,
+    ...(awardedAt ? { awarded_at: awardedAt } : {}),
+  }));
+  const { error } = await supabase.from("point_entries").insert(rows);
+  if (error) return { error: error.message };
+
+  revalidatePath("/admin/points");
+  return { ok: true, count: memberIds.length };
+}
+
+const MEMBER_FIELDS = ["aiml", "backendPython", "backendJava", "frontend", "embedded"];
+
+/** Create a new member or update an existing one (id present). Member number is assigned automatically. */
+export async function saveMember(_prev: AwardState, formData: FormData): Promise<AwardState> {
+  const supabase = await adminDb();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+
+  const id = String(formData.get("id") ?? "").trim();
+  const full_name = String(formData.get("full_name") ?? "").trim();
+  const field = String(formData.get("field") ?? "").trim();
+  const major = String(formData.get("major") ?? "").trim() || null;
+  const active = String(formData.get("active") ?? "") === "on";
+
+  if (!full_name) return { error: "Ad və soyad mütləqdir." };
+  if (!MEMBER_FIELDS.includes(field)) return { error: "Sahə seçilməlidir." };
+
+  const row = { full_name, field, major, active };
+  const { error } = id
+    ? await supabase.from("members").update(row).eq("id", id)
+    : await supabase.from("members").insert(row);
+  if (error) return { error: error.message };
+
+  revalidatePath("/admin/members");
+  revalidatePath("/admin/points");
+  return { ok: true };
 }
