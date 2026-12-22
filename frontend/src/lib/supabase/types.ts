@@ -181,6 +181,7 @@ export type Database = {
           awarded_at: string;
           awarded_by: string | null;
           created_at: string;
+          field: string | null;
           id: string;
           member_id: string;
           points: number;
@@ -207,6 +208,7 @@ export type Database = {
       point_log: {
         Row: {
           awarded_at: string;
+          field: string | null;
           id: string;
           member_id: string;
           points: number;

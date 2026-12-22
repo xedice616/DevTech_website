@@ -11,6 +11,7 @@ const FIELDS: MemberField[] = ["aiml", "backendPython", "backendJava", "frontend
 const TOP_N = 10;
 
 type Tab = "all" | MemberField;
+type Row = LeaderboardEntry & { points: number; rank: number };
 
 /** `YYYY-MM-DD` → `DD.MM.YYYY` for display (dates are stored as plain calendar dates). */
 function formatDate(iso: string): string {
@@ -23,12 +24,17 @@ function avatarHue(no: number): number {
   return (no * 47) % 360;
 }
 
+/** Dense ranking by points (equal points share a place) over an already points-sorted list. */
+function withRanks(rows: Array<LeaderboardEntry & { points: number }>): Row[] {
+  const distinct = [...new Set(rows.map((r) => r.points))];
+  return rows.map((r) => ({ ...r, rank: distinct.indexOf(r.points) + 1 }));
+}
+
 /**
- * The members leaderboard: a summary strip, an "All" tab plus one per learning field (each with a count), a search
- * box, and a ranked list. Members are placed by dense ranking (equal points share a place — 1st, then everyone on
- * the next total is 2nd …), the top three places wear gold / silver / bronze and the leader a crown. Each member
- * shows a coloured initials avatar and a stable id (#1001), and expands to reveal their field, university major and
- * the full history of when and why they earned points. Until any points exist a friendly empty state is shown.
+ * The members leaderboard. Points are awarded per field, so a member can rank in several fields at once: the "All"
+ * tab ranks everyone by their grand total, while each field tab ranks the points earned in that field (built from
+ * the point log). A member shows a coloured avatar and a stable id (#1001), and expands to reveal their field,
+ * university major and the full history — each award tagged with the field it was for.
  */
 export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log: PointLogEntry[] }) {
   const t = useTranslations("leaderboard");
@@ -38,19 +44,31 @@ export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log
   const [openId, setOpenId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
-  const anyPoints = useMemo(() => entries.some((e) => e.totalPoints > 0), [entries]);
+  const anyPoints = log.length > 0;
 
   const stats = useMemo(() => {
     const totalPoints = entries.reduce((sum, e) => sum + e.totalPoints, 0);
-    const lessons = new Set(log.map((l) => `${l.awardedAt}|${l.reason ?? ""}`)).size;
+    const lessons = new Set(log.map((l) => `${l.awardedAt}|${l.reason ?? ""}|${l.field ?? ""}`)).size;
     return { members: entries.length, totalPoints, lessons };
   }, [entries, log]);
 
+  const entryByMember = useMemo(() => new Map(entries.map((e) => [e.memberId, e])), [entries]);
+
   const fieldCounts = useMemo(() => {
     const counts: Record<string, number> = { all: entries.length, aiml: 0, backendPython: 0, backendJava: 0, frontend: 0, embedded: 0 };
-    for (const e of entries) counts[e.field] = (counts[e.field] ?? 0) + 1;
+    const earners = new Map<string, Set<string>>();
+    for (const l of log) {
+      if (!l.field) continue;
+      let set = earners.get(l.field);
+      if (!set) {
+        set = new Set();
+        earners.set(l.field, set);
+      }
+      set.add(l.memberId);
+    }
+    for (const f of FIELDS) counts[f] = earners.get(f)?.size ?? 0;
     return counts;
-  }, [entries]);
+  }, [entries, log]);
 
   const historyByMember = useMemo(() => {
     const map = new Map<string, PointLogEntry[]>();
@@ -62,13 +80,25 @@ export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log
     return map;
   }, [log]);
 
-  const ranked = useMemo(() => {
-    const list = tab === "all" ? entries : entries.filter((e) => e.field === tab);
-    // Dense ranking by points: each distinct points total is one place everyone on it shares (the list is already
-    // sorted highest first), so the top scorer is 1st, the next total is 2nd, and so on.
-    const distinct = [...new Set(list.map((e) => e.totalPoints))];
-    return list.map((e) => ({ ...e, rank: distinct.indexOf(e.totalPoints) + 1 }));
-  }, [entries, tab]);
+  const ranked = useMemo<Row[]>(() => {
+    if (tab === "all") {
+      return withRanks(entries.map((e) => ({ ...e, points: e.totalPoints })));
+    }
+    // Field tab: sum the points each member earned in this field (from the log).
+    const sums = new Map<string, number>();
+    for (const l of log) {
+      if (l.field !== tab) continue;
+      sums.set(l.memberId, (sums.get(l.memberId) ?? 0) + l.points);
+    }
+    const rows = [...sums.entries()]
+      .map(([memberId, points]) => {
+        const meta = entryByMember.get(memberId);
+        return meta && points !== 0 ? { ...meta, points } : null;
+      })
+      .filter((r): r is LeaderboardEntry & { points: number } => r !== null)
+      .sort((a, b) => b.points - a.points || a.fullName.localeCompare(b.fullName));
+    return withRanks(rows);
+  }, [entries, log, tab, entryByMember]);
 
   const q = query.trim().toLowerCase();
   const filtered = useMemo(
@@ -86,7 +116,7 @@ export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log
   const visible = searching || expanded ? filtered : filtered.slice(0, TOP_N);
 
   return (
-    <div className={cn("lb", tab !== "all" && "lb--compact")}>
+    <div className="lb">
       <div className="lb__stats">
         <div className="lb__stat">
           <Icon name="users" className="size-5 lb__stat-icon" />
@@ -155,9 +185,8 @@ export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log
                     <span className="lb__name">{e.fullName}</span>
                     <span className="lb__id">#{e.memberNo}</span>
                   </span>
-                  {tab === "all" && <span className="lb__field">{t(`fields.${e.field}`)}</span>}
                   <span className="lb__points">
-                    <span className="lb__points-num">{e.totalPoints}</span>
+                    <span className="lb__points-num">{e.points}</span>
                     <span className="lb__points-unit">{t("pointsUnit")}</span>
                   </span>
                   {hasHistory && (
@@ -181,18 +210,14 @@ export function Leaderboard({ entries, log }: { entries: LeaderboardEntry[]; log
                     <div className="lb__detail" id={panelId}>
                       <div className="lb__detail-meta">
                         <span className="lb__detail-tag">
-                          <span className="lb__detail-label">{t("field")}:</span> {t(`fields.${e.field}`)}
+                          <span className="lb__detail-label">{t("major")}:</span> {e.major ?? "—"}
                         </span>
-                        {e.major && (
-                          <span className="lb__detail-tag">
-                            <span className="lb__detail-label">{t("major")}:</span> {e.major}
-                          </span>
-                        )}
                       </div>
                       <ul className="lb__detail-list">
                         {history.map((h) => (
                           <li key={h.id} className="lb__detail-row">
                             <span className="lb__detail-date">{formatDate(h.awardedAt)}</span>
+                            <span className="lb__detail-field-tag">{h.field ? t(`fields.${h.field}`) : "—"}</span>
                             <span className="lb__detail-reason">{h.reason ?? "—"}</span>
                             <span className="lb__detail-points">{h.points > 0 ? `+${h.points}` : h.points}</span>
                           </li>

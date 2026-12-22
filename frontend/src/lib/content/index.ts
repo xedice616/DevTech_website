@@ -243,7 +243,7 @@ export async function getPointLog(): Promise<ApiResult<PointLogEntry[]>> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("point_log")
-    .select("id, member_id, points, reason, awarded_at")
+    .select("id, member_id, points, reason, awarded_at, field")
     .order("awarded_at", { ascending: false });
   if (error || !data) return { ok: false };
   return {
@@ -254,6 +254,7 @@ export async function getPointLog(): Promise<ApiResult<PointLogEntry[]>> {
       points: r.points,
       reason: r.reason,
       awardedAt: r.awarded_at,
+      field: (r.field as MemberField | null) ?? null,
     })),
   };
 }

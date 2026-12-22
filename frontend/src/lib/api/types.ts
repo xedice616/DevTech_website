@@ -123,6 +123,7 @@ export interface PointLogEntry {
   points: number;
   reason: string | null;
   awardedAt: string;
+  field: MemberField | null;
 }
 
 /** Result of one content request: a failed request affects only its own section (ARCHITECTURE §5). */

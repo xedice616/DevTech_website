@@ -65,6 +65,19 @@ export function PointsManager({ members, totals, recent }: { members: Member[]; 
           </label>
         </div>
         <label className="pts__label">
+          Sahə (bal hansı sahə üçündür)
+          <select name="field" required defaultValue="" className="pts__input">
+            <option value="" disabled>
+              Sahə seç…
+            </option>
+            {FIELDS.map((f) => (
+              <option key={f} value={f}>
+                {FIELD_LABELS[f]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="pts__label">
           Qeyd (dərs / səbəb)
           <input name="reason" type="text" placeholder="məs. Backend Java dərsi" className="pts__input" />
         </label>

@@ -96,6 +96,8 @@ export async function signOut(): Promise<void> {
 
 export type AwardState = { error?: string; ok?: boolean; count?: number };
 
+const MEMBER_FIELDS = ["aiml", "backendPython", "backendJava", "frontend", "embedded"];
+
 /** Award points to a member (one ledger entry). Positive or negative integers are allowed; zero is rejected. */
 export async function awardPoints(_prev: AwardState, formData: FormData): Promise<AwardState> {
   const supabase = await adminDb();
@@ -146,15 +148,18 @@ export async function awardPointsBulk(_prev: AwardState, formData: FormData): Pr
 
   const memberIds = formData.getAll("memberIds").map(String).filter(Boolean);
   const points = Number.parseInt(String(formData.get("points") ?? ""), 10);
+  const field = String(formData.get("field") ?? "").trim();
   const reason = String(formData.get("reason") ?? "").trim() || null;
   const awardedAt = String(formData.get("awarded_at") ?? "").trim();
 
   if (memberIds.length === 0) return { error: "Heç bir tələbə seçilməyib." };
   if (!Number.isInteger(points) || points === 0) return { error: "Bal sıfırdan fərqli tam ədəd olmalıdır." };
+  if (!MEMBER_FIELDS.includes(field)) return { error: "Balın verildiyi sahə seçilməlidir." };
 
   const rows = memberIds.map((member_id) => ({
     member_id,
     points,
+    field,
     reason,
     awarded_by: user.email ?? null,
     ...(awardedAt ? { awarded_at: awardedAt } : {}),
@@ -165,8 +170,6 @@ export async function awardPointsBulk(_prev: AwardState, formData: FormData): Pr
   revalidatePath("/admin/points");
   return { ok: true, count: memberIds.length };
 }
-
-const MEMBER_FIELDS = ["aiml", "backendPython", "backendJava", "frontend", "embedded"];
 
 /** Create a new member or update an existing one (id present). Member number is assigned automatically. */
 export async function saveMember(_prev: AwardState, formData: FormData): Promise<AwardState> {
