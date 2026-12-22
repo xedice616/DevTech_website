@@ -32,7 +32,9 @@ export function contentSecurityPolicy({ dev }: { dev: boolean }): string {
   const supabase = supabaseOrigin();
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
+    // Vercel Web Analytics loads its small script from va.vercel-scripts.com; its beacon is first-party
+    // (/_vercel/insights/*), so connect-src stays 'self'.
+    "script-src": ["'self'", "'unsafe-inline'", "https://va.vercel-scripts.com", ...(dev ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", ...(supabase ? [supabase] : [])],
     "font-src": ["'self'"],

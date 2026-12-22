@@ -11,7 +11,7 @@ function directives(policy: string): Map<string, string[]> {
 }
 
 describe("security headers", () => {
-  it("production CSP allows only this origin and forbids framing, plugins and eval", () => {
+  it("production CSP allows only this origin (plus the Vercel Analytics script) and forbids framing, plugins and eval", () => {
     const csp = directives(contentSecurityPolicy({ dev: false }));
 
     expect(csp.get("default-src")).toEqual(["'self'"]);
@@ -22,8 +22,9 @@ describe("security headers", () => {
     expect(csp.get("base-uri")).toEqual(["'self'"]);
     expect(csp.get("form-action")).toEqual(["'self'"]);
     expect(csp.get("script-src")).not.toContain("'unsafe-eval'");
-    // No third-party origin anywhere in the policy.
-    expect([...csp.values()].flat().filter((v) => /^https?:/.test(v))).toEqual([]);
+    // The only third-party origin is the Vercel Web Analytics script host.
+    expect([...csp.values()].flat().filter((v) => /^https?:/.test(v))).toEqual(["https://va.vercel-scripts.com"]);
+    expect(csp.get("script-src")).toContain("https://va.vercel-scripts.com");
   });
 
   it("dev CSP adds only what hot reloading needs", () => {
