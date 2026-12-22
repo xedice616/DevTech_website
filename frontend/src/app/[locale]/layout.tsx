@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { localeMetadata } from "@/lib/seo";
 import { fraunces, onest } from "../fonts";
@@ -40,6 +41,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           }}
         />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* Privacy-friendly visitor counts (no cookies); data shows in the Vercel dashboard → Analytics. */}
+        <Analytics />
       </body>
     </html>
   );
