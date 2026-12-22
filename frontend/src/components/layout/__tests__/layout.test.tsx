@@ -56,11 +56,11 @@ describe("LanguageSwitcher", () => {
 });
 
 describe("Header", () => {
-  it("landing page: seven in-page links, contact CTA, switcher, menu button", () => {
+  it("landing page: in-page links, contact CTA, switcher, menu button", () => {
     renderIntl(<Header homeHref="/az" />);
     const nav = screen.getByRole("navigation", { name: "Əsas naviqasiya" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#about", "#paths", "#team", "#mentors", "#projects", "#stories", "#faq"]);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#about", "#paths", "#team", "#mentors", "#leaderboard", "#projects", "#stories", "#faq"]);
     expect(links.map((a) => a.textContent)).toContain("Mentorlar");
     expect(screen.getByRole("link", { name: "Bizə yaz" })).toHaveAttribute("href", "#contact");
     expect(screen.getByRole("link", { name: "DevTech — səhifənin əvvəlinə" })).toHaveAttribute("href", "#home");
@@ -80,7 +80,7 @@ describe("Header", () => {
 });
 
 describe("MobileMenu", () => {
-  it("opens a modal with all ten sections and closes when a link is chosen", async () => {
+  it("opens a modal with all sections and closes when a link is chosen", async () => {
     const user = userEvent.setup();
     renderIntl(<MobileMenu homeHref="/az" />);
     const toggle = screen.getByRole("button", { name: "Menyunu aç" });
@@ -90,8 +90,8 @@ describe("MobileMenu", () => {
     expect(dialog).toHaveAttribute("open");
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     const sectionLinks = within(within(dialog).getByRole("navigation", { name: "Mobil naviqasiya" })).getAllByRole("link");
-    expect(sectionLinks).toHaveLength(10);
-    expect(sectionLinks.map((a) => a.getAttribute("href"))[9]).toBe("#contact");
+    expect(sectionLinks).toHaveLength(11);
+    expect(sectionLinks.map((a) => a.getAttribute("href"))[10]).toBe("#contact");
 
     sectionLinks[3]!.addEventListener("click", (e) => e.preventDefault());
     await user.click(sectionLinks[3]!);
@@ -109,10 +109,10 @@ describe("MobileMenu", () => {
 });
 
 describe("Footer", () => {
-  it("lists eight sections, a contact link, an email and the official community channels", () => {
+  it("lists the sections, a contact link, an email and the official community channels", () => {
     renderIntl(<Footer homeHref="/az" />);
     const nav = screen.getByRole("navigation", { name: "Altbilgi naviqasiyası" });
-    expect(within(nav).getAllByRole("link")).toHaveLength(8);
+    expect(within(nav).getAllByRole("link")).toHaveLength(9);
     expect(screen.getByRole("link", { name: "Bizə yazın" })).toHaveAttribute("href", "#contact");
     // Gmail contact as a mailto link (not an external http link).
     expect(screen.getByRole("link", { name: /devtechbeu@gmail\.com/ })).toHaveAttribute("href", "mailto:devtechbeu@gmail.com");

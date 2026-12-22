@@ -8,6 +8,7 @@ export const SECTIONS = [
   { id: "paths", inHeader: true },
   { id: "team", inHeader: true },
   { id: "mentors", inHeader: true },
+  { id: "leaderboard", inHeader: true },
   { id: "projects", inHeader: true },
   { id: "stories", inHeader: true },
   { id: "partners", inHeader: false }, // reachable by scroll, mobile menu and footer

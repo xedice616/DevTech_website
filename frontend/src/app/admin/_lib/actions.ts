@@ -91,3 +91,47 @@ export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
   redirect("/admin/login");
 }
+
+// -------------------------------------------------------------------- Leaderboard points
+
+export type AwardState = { error?: string; ok?: boolean };
+
+/** Award points to a member (one ledger entry). Positive or negative integers are allowed; zero is rejected. */
+export async function awardPoints(_prev: AwardState, formData: FormData): Promise<AwardState> {
+  const supabase = await adminDb();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+
+  const memberId = String(formData.get("memberId") ?? "").trim();
+  const points = Number.parseInt(String(formData.get("points") ?? ""), 10);
+  const reason = String(formData.get("reason") ?? "").trim() || null;
+  const awardedAt = String(formData.get("awarded_at") ?? "").trim();
+
+  if (!memberId) return { error: "Üzv seçilməyib." };
+  if (!Number.isInteger(points) || points === 0) return { error: "Bal sıfırdan fərqli tam ədəd olmalıdır." };
+
+  const { error } = await supabase.from("point_entries").insert({
+    member_id: memberId,
+    points,
+    reason,
+    awarded_by: user.email ?? null,
+    ...(awardedAt ? { awarded_at: awardedAt } : {}),
+  });
+  if (error) return { error: error.message };
+
+  revalidatePath("/admin/points");
+  return { ok: true };
+}
+
+/** Remove a points entry (undo a mistaken award). */
+export async function deletePointEntry(id: string): Promise<void> {
+  const supabase = await adminDb();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return;
+  await supabase.from("point_entries").delete().eq("id", id);
+  revalidatePath("/admin/points");
+}

@@ -21,6 +21,7 @@ const DOCK_HEIGHT: Record<MascotContext, number> = {
   paths: 0.78,
   team: 0.5,
   mentors: 0.7,
+  leaderboard: 0.6,
   projects: 0.46,
   stories: 0.74,
   partners: 0.56,

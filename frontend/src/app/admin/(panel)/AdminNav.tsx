@@ -6,7 +6,11 @@ import { ENTITIES } from "../_lib/config";
 
 export function AdminNav() {
   const pathname = usePathname();
-  const items = [{ key: "", labelAz: "İdarə paneli", href: "/admin" }, ...ENTITIES.map((e) => ({ key: e.key, labelAz: e.labelSingularAz, href: `/admin/${e.key}` }))];
+  const items = [
+    { key: "", labelAz: "İdarə paneli", href: "/admin" },
+    ...ENTITIES.map((e) => ({ key: e.key, labelAz: e.labelSingularAz, href: `/admin/${e.key}` })),
+    { key: "points", labelAz: "Ballar (reytinq)", href: "/admin/points" },
+  ];
   return (
     <nav className="adm__nav">
       {items.map((item) => {

@@ -159,8 +159,62 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["tracks"]["Row"]>;
         Relationships: [];
       };
+      members: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          email: string | null;
+          experience: string | null;
+          field: string;
+          full_name: string;
+          id: string;
+          major: string | null;
+          member_no: number;
+          updated_at: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["members"]["Row"]> & { full_name: string; email: string; field: string };
+        Update: Partial<Database["public"]["Tables"]["members"]["Row"]>;
+        Relationships: [];
+      };
+      point_entries: {
+        Row: {
+          awarded_at: string;
+          awarded_by: string | null;
+          created_at: string;
+          id: string;
+          member_id: string;
+          points: number;
+          reason: string | null;
+        };
+        Insert: Partial<Database["public"]["Tables"]["point_entries"]["Row"]> & { member_id: string; points: number };
+        Update: Partial<Database["public"]["Tables"]["point_entries"]["Row"]>;
+        Relationships: [];
+      };
     };
-    Views: Record<string, never>;
+    Views: {
+      leaderboard: {
+        Row: {
+          awards: number;
+          field: string;
+          full_name: string;
+          major: string | null;
+          member_id: string;
+          member_no: number;
+          total_points: number;
+        };
+        Relationships: [];
+      };
+      point_log: {
+        Row: {
+          awarded_at: string;
+          id: string;
+          member_id: string;
+          points: number;
+          reason: string | null;
+        };
+        Relationships: [];
+      };
+    };
     Functions: Record<string, never>;
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
@@ -174,3 +228,6 @@ export type StoryRow = Database["public"]["Tables"]["stories"]["Row"];
 export type PartnerRow = Database["public"]["Tables"]["partners"]["Row"];
 export type FaqRow = Database["public"]["Tables"]["faqs"]["Row"];
 export type TrackRow = Database["public"]["Tables"]["tracks"]["Row"];
+export type MemberRow = Database["public"]["Tables"]["members"]["Row"];
+export type PointEntryRow = Database["public"]["Tables"]["point_entries"]["Row"];
+export type LeaderboardRow = Database["public"]["Views"]["leaderboard"]["Row"];

@@ -11,6 +11,19 @@ const PATHS = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   pause: <path d="M9 5v14M15 5v14" />,
   play: <path d="M8 5l12 7-12 7z" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20.5 20.5L16 16" />
+    </>
+  ),
+  crown: <path d="M4 17.5h16M4.5 17.5L3 7l5.2 4L12 4.5 15.8 11 21 7l-1.5 10.5" />,
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 20a5.5 5.5 0 0111 0M16.5 5.2a3.2 3.2 0 010 5.8M21 20a5.5 5.5 0 00-4.2-5.4" />
+    </>
+  ),
   alert: (
     <>
       <path d="M12 8v5" />

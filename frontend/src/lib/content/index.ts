@@ -2,9 +2,12 @@ import type {
   ActivityType,
   ApiResult,
   Faq,
+  LeaderboardEntry,
+  MemberField,
   Partner,
   PartnerTier,
   Person,
+  PointLogEntry,
   PersonCategory,
   Project,
   ProjectStatus,
@@ -200,6 +203,57 @@ export async function getFaqs(lang: string): Promise<ApiResult<Faq[]>> {
       locale,
       question: pick(locale, f.question_az, f.question_en) ?? "",
       answer: pick(locale, f.answer_az, f.answer_en) ?? "",
+    })),
+  };
+}
+
+// ---------------------------------------------------------------------------- Leaderboard (member points)
+
+/**
+ * The public members leaderboard, read from the `leaderboard` view (ranking data only — never emails). Members are
+ * returned highest points first, name as a stable tiebreak. The UI groups them by field and computes the ranks.
+ */
+export async function getLeaderboard(): Promise<ApiResult<LeaderboardEntry[]>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("leaderboard")
+    .select("member_id, member_no, full_name, field, major, total_points, awards")
+    .order("total_points", { ascending: false })
+    .order("full_name", { ascending: true });
+  if (error || !data) return { ok: false };
+  return {
+    ok: true,
+    data: data.map((r) => ({
+      memberId: r.member_id,
+      memberNo: r.member_no,
+      fullName: r.full_name,
+      field: r.field as MemberField,
+      major: r.major,
+      totalPoints: r.total_points ?? 0,
+      awards: r.awards ?? 0,
+    })),
+  };
+}
+
+/**
+ * Every member's public points history (date + reason + amount), newest first. Carries no mentor identity or
+ * email. The leaderboard section groups these by member so a visitor can see when and why someone earned points.
+ */
+export async function getPointLog(): Promise<ApiResult<PointLogEntry[]>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("point_log")
+    .select("id, member_id, points, reason, awarded_at")
+    .order("awarded_at", { ascending: false });
+  if (error || !data) return { ok: false };
+  return {
+    ok: true,
+    data: data.map((r) => ({
+      id: r.id,
+      memberId: r.member_id,
+      points: r.points,
+      reason: r.reason,
+      awardedAt: r.awarded_at,
     })),
   };
 }

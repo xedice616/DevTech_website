@@ -102,5 +102,28 @@ export interface Faq {
   answer: string;
 }
 
+/** The five learning fields a member can belong to (mirrors the active direction keys in `config/directions`). */
+export type MemberField = "aiml" | "backendPython" | "backendJava" | "frontend" | "embedded";
+
+/** One row of the members leaderboard — ranking data only; a member's email is never exposed to the public site. */
+export interface LeaderboardEntry {
+  memberId: string;
+  memberNo: number;
+  fullName: string;
+  field: MemberField;
+  major: string | null;
+  totalPoints: number;
+  awards: number;
+}
+
+/** One points award in a member's public history (date + reason + amount; no mentor identity or email). */
+export interface PointLogEntry {
+  id: string;
+  memberId: string;
+  points: number;
+  reason: string | null;
+  awardedAt: string;
+}
+
 /** Result of one content request: a failed request affects only its own section (ARCHITECTURE §5). */
 export type ApiResult<T> = { ok: true; data: T } | { ok: false };

@@ -8,6 +8,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { LeaderboardSection } from "@/components/sections/LeaderboardSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { PathsSection } from "@/components/sections/PathsSection";
 import { PeopleSection } from "@/components/sections/PeopleSection";
@@ -15,7 +16,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { StoriesSection } from "@/components/sections/StoriesSection";
 import { SECTION_IDS, type SectionId } from "@/config/sections";
 import { routing } from "@/i18n/routing";
-import { getFaqs, getPartners, getPeople, getProjects, getStories } from "@/lib/content";
+import { getFaqs, getLeaderboard, getPartners, getPeople, getPointLog, getProjects, getStories } from "@/lib/content";
 import { jsonLd, localeMetadata, pageAlternates, structuredData } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -44,9 +45,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   await connection();
 
-  const [team, mentors, projects, stories, partners, faqs] = await Promise.all([
+  const [team, mentors, leaderboard, pointLog, projects, stories, partners, faqs] = await Promise.all([
     getPeople(locale, ["TEAM"]),
     getPeople(locale, ["MENTOR", "SPEAKER"]),
+    getLeaderboard(),
+    getPointLog(),
     getProjects(locale),
     getStories(locale),
     getPartners(locale),
@@ -65,6 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <PathsSection index={at("paths")} />
       <PeopleSection variant="team" result={team} index={at("team")} surface="light" sticker="rays" />
       <PeopleSection variant="mentors" result={mentors} index={at("mentors")} surface="subtle" sticker="loop" />
+      <LeaderboardSection result={leaderboard} log={pointLog} index={at("leaderboard")} />
       <ProjectsSection result={projects} index={at("projects")} />
       <StoriesSection result={stories} index={at("stories")} />
       <PartnersSection result={partners} index={at("partners")} />
