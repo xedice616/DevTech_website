@@ -161,6 +161,27 @@ export const ENTITIES: EntityConfig[] = [
     ],
   },
   {
+    key: "events",
+    table: "events",
+    labelAz: "Tədbirlər (sertifikat kodları)",
+    labelSingularAz: "Tədbir",
+    descAz: "Tədbirlər və tələbələrin sertifikat almaq üçün daxil etdiyi kodlar.",
+    titleField: "title",
+    fields: [
+      ...COMMON_HEAD,
+      { name: "title", label: "Başlıq", type: "text", localized: true, required: true },
+      { name: "event_date", label: "Tarix", type: "date" },
+      {
+        name: "code",
+        label: "Sertifikat kodu",
+        type: "text",
+        required: true,
+        help: "Tələbələr bu kodu daxil edib sertifikat alır. Yadda qalan bir şey seç, məs. 'DEVTECH-AI-07'.",
+      },
+      ...COMMON_TAIL,
+    ],
+  },
+  {
     key: "partners",
     table: "partners",
     labelAz: "Tərəfdaşlar",

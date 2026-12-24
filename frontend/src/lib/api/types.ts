@@ -133,6 +133,26 @@ export interface PublicProfile {
   totalPoints: number;
 }
 
+/** A certificate shown in a student's own profile list (resolved to the active locale). */
+export interface MyCertificate {
+  id: string;
+  certNo: number;
+  eventTitle: string;
+  eventDate: string | null;
+  issuedAt: string;
+}
+
+/** A publicly verifiable certificate (no email, no event code), resolved to the active locale. */
+export interface CertificatePublic {
+  id: string;
+  certNo: number;
+  memberNo: number;
+  fullName: string;
+  eventTitle: string;
+  eventDate: string | null;
+  issuedAt: string;
+}
+
 /** One points award in a member's public history (date + reason + amount; no mentor identity or email). */
 export interface PointLogEntry {
   id: string;

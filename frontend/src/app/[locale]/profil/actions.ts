@@ -47,6 +47,39 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
   return { ok: true };
 }
 
+export type ClaimState = { error?: string; ok?: boolean; certificateId?: string; already?: boolean };
+
+/**
+ * Claim a certificate by entering an event code. Validation happens inside the `claim_certificate`
+ * SECURITY DEFINER function so the events table (and its codes) stay unreadable from the client.
+ * Returns the certificate id on success; distinguishes a fresh claim from an already-held one.
+ */
+export async function claimCertificate(locale: string, _prev: ClaimState, formData: FormData): Promise<ClaimState> {
+  const code = String(formData.get("code") ?? "").trim();
+  if (!code) return { error: "empty" };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "session" };
+
+  // Does the student already hold a certificate? (to tell "new" from "already claimed")
+  const { data: before } = await supabase.rpc("get_my_certificates");
+  const beforeIds = new Set((before ?? []).map((c) => c.id));
+
+  const { data: certificateId, error } = await supabase.rpc("claim_certificate", { p_code: code });
+  if (error) {
+    if (error.message.includes("BAD_CODE")) return { error: "bad_code" };
+    if (error.message.includes("NO_MEMBER")) return { error: "no_member" };
+    return { error: "generic" };
+  }
+  if (!certificateId) return { error: "generic" };
+
+  revalidatePath(`/${locale === "en" ? "en" : "az"}/profil`);
+  return { ok: true, certificateId, already: beforeIds.has(certificateId) };
+}
+
 /** Sign the student out and return them to the localized home page. */
 export async function signOutStudent(locale: string): Promise<void> {
   const supabase = await createClient();

@@ -9,6 +9,7 @@ import type { MemberField } from "@/lib/api/types";
 import { routing } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import type { MemberRow } from "@/lib/supabase/types";
+import { CertificateClaim } from "./CertificateClaim";
 import { ProfileForm } from "./ProfileForm";
 import { signOutStudent } from "./actions";
 
@@ -24,6 +25,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   if (hasLocale(routing.locales, locale)) setRequestLocale(locale);
   const t = await getTranslations("profile");
   const tf = await getTranslations("leaderboard");
+  const tc = await getTranslations("certificates");
 
   const supabase = await createClient();
   const {
@@ -79,6 +81,14 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
     .maybeSingle<{ total_points: number }>();
   const totalPoints = lb?.total_points ?? 0;
 
+  const { data: certificates } = await supabase.rpc("get_my_certificates");
+  const dateFmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "az-Latn-AZ", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const fmtDate = (d: string | null) => (d ? dateFmt.format(new Date(d)) : "");
+
   return (
     <PageShell homeHref={`/${locale}`}>
       <Container width="narrow" className="py-(--spacing-section)">
@@ -129,6 +139,39 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
                 }}
               />
             </div>
+          </section>
+
+          <section className="mt-8 rounded-2xl border border-line bg-surface-muted p-6 sm:p-8">
+            <h2 className="font-display text-h3 font-medium">{tc("sectionTitle")}</h2>
+            <p className="mt-1 text-sm text-fg-muted">{tc("sectionIntro")}</p>
+
+            <div className="mt-6">
+              <CertificateClaim locale={locale} />
+            </div>
+
+            {certificates && certificates.length > 0 ? (
+              <ul className="mt-6 flex flex-col gap-3">
+                {certificates.map((c) => {
+                  const title =
+                    (locale === "en" ? c.title_en ?? c.title_az : c.title_az ?? c.title_en) ?? "";
+                  return (
+                    <li key={c.id}>
+                      <Link
+                        href={`/${locale}/sertifikat/${c.id}`}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent"
+                      >
+                        <span className="font-medium text-fg">{title}</span>
+                        <span className="text-sm text-fg-muted">
+                          {fmtDate(c.event_date)} · {tc("number", { no: c.cert_no })}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-6 text-sm text-fg-muted">{tc("empty")}</p>
+            )}
           </section>
         </div>
       </Container>

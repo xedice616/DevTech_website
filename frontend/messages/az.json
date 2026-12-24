@@ -540,5 +540,32 @@
     "saved": "Dəyişikliklər yadda saxlandı.",
     "signOut": "Çıxış",
     "noProfile": "Bu hesaba bağlı üzv profili tapılmadı."
+  },
+  "certificates": {
+    "sectionTitle": "Sertifikatlar",
+    "sectionIntro": "Tədbirin kodunu daxil edib sertifikatını al və yüklə.",
+    "codeLabel": "Tədbir kodu",
+    "codePlaceholder": "məs. DEVTECH-AI-07",
+    "claimCta": "Sertifikat al",
+    "claiming": "Yoxlanılır…",
+    "success": "Təbriklər! Sertifikatın hazırdır.",
+    "already": "Bu tədbir üçün sertifikatın artıq var.",
+    "view": "Sertifikata bax",
+    "empty": "Hələ sertifikatın yoxdur. Tədbirin kodunu daxil et.",
+    "number": "Sertifikat №{no}",
+    "errorEmpty": "Kodu daxil et.",
+    "errorSession": "Sessiya bitib. Yenidən daxil ol.",
+    "errorBadCode": "Kod yanlışdır və ya aktiv deyil.",
+    "errorNoMember": "Üzv profili tapılmadı.",
+    "errorGeneric": "Xəta baş verdi. Yenidən cəhd et.",
+    "verifiedTitle": "Təsdiqlənmiş sertifikat",
+    "communityLine": "BMU DevTech icması",
+    "certHeading": "SERTİFİKAT",
+    "awardedTo": "Bu sertifikat təqdim olunur",
+    "forEvent": "tədbirində iştiraka görə",
+    "issued": "Verilmə tarixi",
+    "downloadPdf": "PDF yüklə",
+    "downloadPng": "PNG yüklə",
+    "verifyLine": "Həqiqiliyini yoxla:"
   }
 }

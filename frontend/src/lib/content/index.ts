@@ -1,6 +1,7 @@
 import type {
   ActivityType,
   ApiResult,
+  CertificatePublic,
   Faq,
   LeaderboardEntry,
   MemberField,
@@ -289,6 +290,35 @@ export async function getPublicProfile(memberNo: number): Promise<ApiResult<Publ
       linkedinUrl: data.linkedin_url,
       websiteUrl: data.website_url,
       totalPoints: data.total_points ?? 0,
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------- Certificate (public verify)
+
+/**
+ * A single publicly verifiable certificate, read by its id from the `certificate_public` view
+ * (no email, no event code). Returns `{ ok: false }` when the id matches nothing, so the page can 404.
+ */
+export async function getCertificate(id: string, lang: string): Promise<ApiResult<CertificatePublic>> {
+  const locale = toLocale(lang);
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("certificate_public")
+    .select("id, cert_no, member_no, full_name, title_az, title_en, event_date, issued_at")
+    .eq("id", id)
+    .maybeSingle();
+  if (error || !data) return { ok: false };
+  return {
+    ok: true,
+    data: {
+      id: data.id,
+      certNo: data.cert_no,
+      memberNo: data.member_no,
+      fullName: data.full_name,
+      eventTitle: pick(locale, data.title_az, data.title_en) ?? data.title_az ?? data.title_en ?? "",
+      eventDate: data.event_date,
+      issuedAt: data.issued_at,
     },
   };
 }

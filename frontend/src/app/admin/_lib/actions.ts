@@ -70,7 +70,7 @@ export async function saveRow(entityKey: string, id: string, _prev: SaveState, f
     : await supabase.from(entity.table).insert(row);
 
   if (error) {
-    if (error.code === "23505") return { error: "Bu slug artıq istifadə olunur. Başqa slug seç." };
+    if (error.code === "23505") return { error: "Bu dəyər artıq istifadə olunur (slug və ya kod unikal olmalıdır)." };
     return { error: error.message };
   }
 

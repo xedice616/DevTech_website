@@ -540,5 +540,32 @@
     "saved": "Your changes have been saved.",
     "signOut": "Sign out",
     "noProfile": "No member profile is linked to this account."
+  },
+  "certificates": {
+    "sectionTitle": "Certificates",
+    "sectionIntro": "Enter an event code to claim and download your certificate.",
+    "codeLabel": "Event code",
+    "codePlaceholder": "e.g. DEVTECH-AI-07",
+    "claimCta": "Get certificate",
+    "claiming": "Checking…",
+    "success": "Congratulations! Your certificate is ready.",
+    "already": "You already have a certificate for this event.",
+    "view": "View certificate",
+    "empty": "You have no certificates yet. Enter an event code.",
+    "number": "Certificate №{no}",
+    "errorEmpty": "Enter the code.",
+    "errorSession": "Session expired. Please sign in again.",
+    "errorBadCode": "The code is invalid or inactive.",
+    "errorNoMember": "Member profile not found.",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "verifiedTitle": "Verified certificate",
+    "communityLine": "BMU DevTech community",
+    "certHeading": "CERTIFICATE",
+    "awardedTo": "This certificate is awarded to",
+    "forEvent": "for participating in the event",
+    "issued": "Issued on",
+    "downloadPdf": "Download PDF",
+    "downloadPng": "Download PNG",
+    "verifyLine": "Verify authenticity:"
   }
 }

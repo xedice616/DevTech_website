@@ -206,6 +206,34 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["point_entries"]["Row"]>;
         Relationships: [];
       };
+      events: {
+        Row: {
+          code: string;
+          created_at: string;
+          event_date: string | null;
+          id: string;
+          published: boolean;
+          slug: string;
+          sort_order: number;
+          title_az: string | null;
+          title_en: string | null;
+        };
+        Insert: Partial<Database["public"]["Tables"]["events"]["Row"]> & { slug: string; code: string };
+        Update: Partial<Database["public"]["Tables"]["events"]["Row"]>;
+        Relationships: [];
+      };
+      certificates: {
+        Row: {
+          cert_no: number;
+          event_id: string;
+          id: string;
+          issued_at: string;
+          member_id: string;
+        };
+        Insert: Partial<Database["public"]["Tables"]["certificates"]["Row"]> & { member_id: string; event_id: string };
+        Update: Partial<Database["public"]["Tables"]["certificates"]["Row"]>;
+        Relationships: [];
+      };
     };
     Views: {
       leaderboard: {
@@ -246,8 +274,37 @@ export type Database = {
         };
         Relationships: [];
       };
+      certificate_public: {
+        Row: {
+          cert_no: number;
+          event_date: string | null;
+          full_name: string;
+          id: string;
+          issued_at: string;
+          member_no: number;
+          title_az: string | null;
+          title_en: string | null;
+        };
+        Relationships: [];
+      };
     };
-    Functions: Record<string, never>;
+    Functions: {
+      claim_certificate: {
+        Args: { p_code: string };
+        Returns: string;
+      };
+      get_my_certificates: {
+        Args: Record<string, never>;
+        Returns: {
+          id: string;
+          cert_no: number;
+          title_az: string | null;
+          title_en: string | null;
+          event_date: string | null;
+          issued_at: string;
+        }[];
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
