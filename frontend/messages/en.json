@@ -323,13 +323,34 @@
     "comingSoon": "Coming soon",
     "openGroup": "{title} — join the WhatsApp group",
     "directions": {
-      "backendPython": { "title": "Backend Python", "description": "Server-side, APIs and databases with Python." },
-      "backendJava": { "title": "Backend Java", "description": "Reliable backend systems with Java and Spring Boot." },
-      "frontend": { "title": "Frontend", "description": "Build modern, responsive web interfaces." },
-      "embedded": { "title": "Embedded Systems", "description": "Microcontrollers and hardware-software solutions." },
-      "aiml": { "title": "AI / ML", "description": "Artificial intelligence and machine learning models." },
-      "mobile": { "title": "Mobile Development", "description": "Mobile apps for iOS and Android." },
-      "uxui": { "title": "UX / UI Designer", "description": "User experience and interface design." }
+      "backendPython": {
+        "title": "Backend Python",
+        "description": "Server-side, APIs and databases with Python."
+      },
+      "backendJava": {
+        "title": "Backend Java",
+        "description": "Reliable backend systems with Java and Spring Boot."
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "Build modern, responsive web interfaces."
+      },
+      "embedded": {
+        "title": "Embedded Systems",
+        "description": "Microcontrollers and hardware-software solutions."
+      },
+      "aiml": {
+        "title": "AI / ML",
+        "description": "Artificial intelligence and machine learning models."
+      },
+      "mobile": {
+        "title": "Mobile Development",
+        "description": "Mobile apps for iOS and Android."
+      },
+      "uxui": {
+        "title": "UX / UI Designer",
+        "description": "User experience and interface design."
+      }
     },
     "levelLabel": "Level",
     "show": "Show details",
@@ -478,5 +499,46 @@
     "rateLimited": "Too many messages. Please try again later.",
     "failed": "Something went wrong and your message wasn't sent. Please try again in a little while.",
     "subjectPrefilled": "We've filled in the subject for you — feel free to change it."
+  },
+  "auth": {
+    "registerTitle": "Sign up",
+    "registerIntro": "Register with your university email and create your profile.",
+    "loginTitle": "Log in",
+    "loginIntro": "Log in to your account.",
+    "fullName": "Full name",
+    "email": "Email",
+    "emailHint": "Only @std.beu.edu.az addresses are accepted.",
+    "field": "Field",
+    "fieldPlaceholder": "Choose a field",
+    "password": "Password",
+    "registerCta": "Sign up",
+    "registering": "Signing up…",
+    "loginCta": "Log in",
+    "loggingIn": "Logging in…",
+    "loginError": "Email or password is incorrect.",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don’t have an account?",
+    "navLogin": "Log in",
+    "navProfile": "Profile"
+  },
+  "profile": {
+    "title": "My profile",
+    "publicTitle": "Profile",
+    "totalPoints": "total points",
+    "viewPublic": "View public profile",
+    "editTitle": "Edit profile",
+    "editIntro": "Add your bio, photo and social links.",
+    "avatar": "Profile photo",
+    "avatarRemove": "Remove photo",
+    "avatarUploading": "Uploading…",
+    "avatarError": "Upload failed.",
+    "major": "Major",
+    "bio": "About",
+    "website": "Website",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Your changes have been saved.",
+    "signOut": "Sign out",
+    "noProfile": "No member profile is linked to this account."
   }
 }

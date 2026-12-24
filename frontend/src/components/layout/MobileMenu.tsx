@@ -6,6 +6,7 @@ import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Icon } from "@/components/ui/Icon";
 import { SECTIONS } from "@/config/sections";
 import { cn } from "@/lib/cn";
+import { AccountLink } from "./AccountLink";
 import { useActiveSection } from "./ActiveSection";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -96,11 +97,14 @@ export function MobileMenu({ homeHref }: { homeHref: string }) {
             </ul>
           </nav>
 
-          <div className="flex items-center justify-between gap-4 border-t border-line px-(--spacing-gutter) py-5">
-            <a href="#contact" onClick={close} className={buttonClasses({ variant: "primary" })}>
-              {t("header.contactCta")}
-            </a>
-            <LanguageSwitcher />
+          <div className="flex flex-col gap-4 border-t border-line px-(--spacing-gutter) py-5">
+            <AccountLink onClick={close} className="justify-center" />
+            <div className="flex items-center justify-between gap-4">
+              <a href="#contact" onClick={close} className={buttonClasses({ variant: "primary" })}>
+                {t("header.contactCta")}
+              </a>
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       </dialog>

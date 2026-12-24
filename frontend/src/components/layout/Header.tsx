@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { HEADER_SECTIONS } from "@/config/sections";
 import { cn } from "@/lib/cn";
+import { AccountLink } from "./AccountLink";
 import { useActiveSection } from "./ActiveSection";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -68,7 +69,8 @@ export function Header({ homeHref, sectionLinks = true }: { homeHref: string; se
         <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
           <LanguageSwitcher />
           {/* Visibility on a wrapper: `hidden` on the link itself would conflict with the button's `inline-flex`. */}
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+            <AccountLink />
             <a href={anchor("contact")} className={buttonClasses({ variant: "primary" })}>
               {t("header.contactCta")}
             </a>

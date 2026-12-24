@@ -8,6 +8,7 @@ import type {
   PartnerTier,
   Person,
   PointLogEntry,
+  PublicProfile,
   PersonCategory,
   Project,
   ProjectStatus,
@@ -256,5 +257,38 @@ export async function getPointLog(): Promise<ApiResult<PointLogEntry[]>> {
       awardedAt: r.awarded_at,
       field: (r.field as MemberField | null) ?? null,
     })),
+  };
+}
+
+// ---------------------------------------------------------------------------- Public member profile
+
+/**
+ * A single registered student's public profile, read by member number from the `public_profiles` view
+ * (no email). Returns `{ ok: false }` when the number matches no profile, so the page can 404.
+ */
+export async function getPublicProfile(memberNo: number): Promise<ApiResult<PublicProfile>> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("public_profiles")
+    .select(
+      "member_no, full_name, field, major, bio, avatar_url, github_url, linkedin_url, website_url, total_points",
+    )
+    .eq("member_no", memberNo)
+    .maybeSingle();
+  if (error || !data) return { ok: false };
+  return {
+    ok: true,
+    data: {
+      memberNo: data.member_no,
+      fullName: data.full_name,
+      field: data.field as MemberField,
+      major: data.major,
+      bio: data.bio,
+      avatarUrl: data.avatar_url,
+      githubUrl: data.github_url,
+      linkedinUrl: data.linkedin_url,
+      websiteUrl: data.website_url,
+      totalPoints: data.total_points ?? 0,
+    },
   };
 }

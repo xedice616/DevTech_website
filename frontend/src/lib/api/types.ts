@@ -116,6 +116,23 @@ export interface LeaderboardEntry {
   awards: number;
 }
 
+/**
+ * A registered student's public profile (shown at /uzv/[memberNo] and, for the owner, on /profil).
+ * Editable by the owner; never carries an email. Points/ranking are read-only.
+ */
+export interface PublicProfile {
+  memberNo: number;
+  fullName: string;
+  field: MemberField;
+  major: string | null;
+  bio: string | null;
+  avatarUrl: string | null;
+  githubUrl: string | null;
+  linkedinUrl: string | null;
+  websiteUrl: string | null;
+  totalPoints: number;
+}
+
 /** One points award in a member's public history (date + reason + amount; no mentor identity or email). */
 export interface PointLogEntry {
   id: string;

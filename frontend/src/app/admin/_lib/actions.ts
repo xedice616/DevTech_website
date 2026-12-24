@@ -1,11 +1,22 @@
 "use server";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isAdmin } from "@/lib/supabase/roles";
 import { getEntity, type EntityConfig, type FieldConfig } from "./config";
 import { adminDb } from "./db";
 
 type Row = Record<string, unknown>;
+
+/**
+ * Resolve the admin Supabase client only for a signed-in admin (mentor). Returns null otherwise —
+ * a plain student session must never reach a write action, so every mutation guards with this.
+ */
+async function requireAdmin(): Promise<SupabaseClient | null> {
+  const supabase = await adminDb();
+  return (await isAdmin(supabase)) ? supabase : null;
+}
 
 function parseField(field: FieldConfig, raw: FormDataEntryValue | null): unknown {
   const v = typeof raw === "string" ? raw : "";
@@ -48,11 +59,8 @@ export async function saveRow(entityKey: string, id: string, _prev: SaveState, f
   const entity = getEntity(entityKey);
   if (!entity) return { error: "Naməlum məzmun növü." };
 
-  const supabase = await adminDb();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+  const supabase = await requireAdmin();
+  if (!supabase) return { error: "Sessiya bitib və ya icazə yoxdur. Yenidən daxil ol." };
 
   const row = buildRow(entity, formData);
   if (!row.slug || String(row.slug).trim() === "") return { error: "Slug mütləqdir." };
@@ -73,7 +81,8 @@ export async function saveRow(entityKey: string, id: string, _prev: SaveState, f
 export async function deleteRow(entityKey: string, id: string): Promise<void> {
   const entity = getEntity(entityKey);
   if (!entity) return;
-  const supabase = await adminDb();
+  const supabase = await requireAdmin();
+  if (!supabase) return;
   await supabase.from(entity.table).delete().eq("id", id);
   revalidatePath(`/admin/${entity.key}`);
 }
@@ -81,7 +90,8 @@ export async function deleteRow(entityKey: string, id: string): Promise<void> {
 export async function setPublished(entityKey: string, id: string, published: boolean): Promise<void> {
   const entity = getEntity(entityKey);
   if (!entity) return;
-  const supabase = await adminDb();
+  const supabase = await requireAdmin();
+  if (!supabase) return;
   await supabase.from(entity.table).update({ published }).eq("id", id);
   revalidatePath(`/admin/${entity.key}`);
 }
@@ -100,11 +110,11 @@ const MEMBER_FIELDS = ["aiml", "backendPython", "backendJava", "frontend", "embe
 
 /** Award points to a member (one ledger entry). Positive or negative integers are allowed; zero is rejected. */
 export async function awardPoints(_prev: AwardState, formData: FormData): Promise<AwardState> {
-  const supabase = await adminDb();
+  const supabase = await requireAdmin();
+  if (!supabase) return { error: "Sessiya bitib və ya icazə yoxdur. Yenidən daxil ol." };
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
 
   const memberId = String(formData.get("memberId") ?? "").trim();
   const points = Number.parseInt(String(formData.get("points") ?? ""), 10);
@@ -118,7 +128,7 @@ export async function awardPoints(_prev: AwardState, formData: FormData): Promis
     member_id: memberId,
     points,
     reason,
-    awarded_by: user.email ?? null,
+    awarded_by: user?.email ?? null,
     ...(awardedAt ? { awarded_at: awardedAt } : {}),
   });
   if (error) return { error: error.message };
@@ -129,22 +139,19 @@ export async function awardPoints(_prev: AwardState, formData: FormData): Promis
 
 /** Remove a points entry (undo a mistaken award). */
 export async function deletePointEntry(id: string): Promise<void> {
-  const supabase = await adminDb();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return;
+  const supabase = await requireAdmin();
+  if (!supabase) return;
   await supabase.from("point_entries").delete().eq("id", id);
   revalidatePath("/admin/points");
 }
 
 /** Award the same points to several members at once (a whole lesson's attendees). */
 export async function awardPointsBulk(_prev: AwardState, formData: FormData): Promise<AwardState> {
-  const supabase = await adminDb();
+  const supabase = await requireAdmin();
+  if (!supabase) return { error: "Sessiya bitib və ya icazə yoxdur. Yenidən daxil ol." };
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
 
   const memberIds = formData.getAll("memberIds").map(String).filter(Boolean);
   const points = Number.parseInt(String(formData.get("points") ?? ""), 10);
@@ -161,7 +168,7 @@ export async function awardPointsBulk(_prev: AwardState, formData: FormData): Pr
     points,
     field,
     reason,
-    awarded_by: user.email ?? null,
+    awarded_by: user?.email ?? null,
     ...(awardedAt ? { awarded_at: awardedAt } : {}),
   }));
   const { error } = await supabase.from("point_entries").insert(rows);
@@ -173,11 +180,8 @@ export async function awardPointsBulk(_prev: AwardState, formData: FormData): Pr
 
 /** Create a new member or update an existing one (id present). Member number is assigned automatically. */
 export async function saveMember(_prev: AwardState, formData: FormData): Promise<AwardState> {
-  const supabase = await adminDb();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+  const supabase = await requireAdmin();
+  if (!supabase) return { error: "Sessiya bitib və ya icazə yoxdur. Yenidən daxil ol." };
 
   const id = String(formData.get("id") ?? "").trim();
   const full_name = String(formData.get("full_name") ?? "").trim();

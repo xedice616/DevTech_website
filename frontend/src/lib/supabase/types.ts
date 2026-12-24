@@ -162,18 +162,33 @@ export type Database = {
       members: {
         Row: {
           active: boolean;
+          avatar_url: string | null;
+          bio: string | null;
           created_at: string;
           email: string | null;
           experience: string | null;
           field: string;
           full_name: string;
+          github_url: string | null;
           id: string;
+          linkedin_url: string | null;
           major: string | null;
           member_no: number;
           updated_at: string;
+          user_id: string | null;
+          website_url: string | null;
         };
-        Insert: Partial<Database["public"]["Tables"]["members"]["Row"]> & { full_name: string; email: string; field: string };
+        Insert: Partial<Database["public"]["Tables"]["members"]["Row"]> & { full_name: string; field: string };
         Update: Partial<Database["public"]["Tables"]["members"]["Row"]>;
+        Relationships: [];
+      };
+      admin_users: {
+        Row: {
+          created_at: string;
+          user_id: string;
+        };
+        Insert: { user_id: string; created_at?: string };
+        Update: Partial<Database["public"]["Tables"]["admin_users"]["Row"]>;
         Relationships: [];
       };
       point_entries: {
@@ -213,6 +228,21 @@ export type Database = {
           member_id: string;
           points: number;
           reason: string | null;
+        };
+        Relationships: [];
+      };
+      public_profiles: {
+        Row: {
+          avatar_url: string | null;
+          bio: string | null;
+          field: string;
+          full_name: string;
+          github_url: string | null;
+          linkedin_url: string | null;
+          major: string | null;
+          member_no: number;
+          total_points: number;
+          website_url: string | null;
         };
         Relationships: [];
       };

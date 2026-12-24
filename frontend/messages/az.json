@@ -323,13 +323,34 @@
     "comingSoon": "Tezliklə",
     "openGroup": "{title} — WhatsApp qrupuna qoşul",
     "directions": {
-      "backendPython": { "title": "Backend Python", "description": "Python ilə server tərəfi, API və verilənlər bazası." },
-      "backendJava": { "title": "Backend Java", "description": "Java və Spring Boot ilə etibarlı backend sistemləri." },
-      "frontend": { "title": "Frontend", "description": "Müasir, responsiv veb interfeyslər qur." },
-      "embedded": { "title": "Embedded Systems", "description": "Mikrokontrollerlər və aparat-proqram həlləri." },
-      "aiml": { "title": "AI / ML", "description": "Süni intellekt və maşın öyrənməsi modelləri." },
-      "mobile": { "title": "Mobile Development", "description": "iOS və Android üçün mobil tətbiqlər." },
-      "uxui": { "title": "UX / UI Designer", "description": "İstifadəçi təcrübəsi və interfeys dizaynı." }
+      "backendPython": {
+        "title": "Backend Python",
+        "description": "Python ilə server tərəfi, API və verilənlər bazası."
+      },
+      "backendJava": {
+        "title": "Backend Java",
+        "description": "Java və Spring Boot ilə etibarlı backend sistemləri."
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "Müasir, responsiv veb interfeyslər qur."
+      },
+      "embedded": {
+        "title": "Embedded Systems",
+        "description": "Mikrokontrollerlər və aparat-proqram həlləri."
+      },
+      "aiml": {
+        "title": "AI / ML",
+        "description": "Süni intellekt və maşın öyrənməsi modelləri."
+      },
+      "mobile": {
+        "title": "Mobile Development",
+        "description": "iOS və Android üçün mobil tətbiqlər."
+      },
+      "uxui": {
+        "title": "UX / UI Designer",
+        "description": "İstifadəçi təcrübəsi və interfeys dizaynı."
+      }
     },
     "levelLabel": "Səviyyə",
     "show": "Ətraflı göstər",
@@ -478,5 +499,46 @@
     "rateLimited": "Çox sayda mesaj göndərildi. Bir az sonra yenidən cəhd et.",
     "failed": "Xəta baş verdi və mesajın göndərilmədi. Bir az sonra yenidən cəhd et.",
     "subjectPrefilled": "Mövzunu sənin üçün doldurduq — istəsən dəyişə bilərsən."
+  },
+  "auth": {
+    "registerTitle": "Qeydiyyat",
+    "registerIntro": "Universitet e-poçtunla qeydiyyatdan keç və öz profil hesabını yarat.",
+    "loginTitle": "Daxil ol",
+    "loginIntro": "Hesabına daxil ol.",
+    "fullName": "Ad və soyad",
+    "email": "E-poçt",
+    "emailHint": "Yalnız @std.beu.edu.az ünvanı qəbul olunur.",
+    "field": "Sahə",
+    "fieldPlaceholder": "Sahə seç",
+    "password": "Parol",
+    "registerCta": "Qeydiyyatdan keç",
+    "registering": "Qeydiyyat gedir…",
+    "loginCta": "Daxil ol",
+    "loggingIn": "Daxil olunur…",
+    "loginError": "E-poçt və ya parol yanlışdır.",
+    "haveAccount": "Artıq hesabın var?",
+    "noAccount": "Hesabın yoxdur?",
+    "navLogin": "Giriş",
+    "navProfile": "Profil"
+  },
+  "profile": {
+    "title": "Profilim",
+    "publicTitle": "Profil",
+    "totalPoints": "ümumi bal",
+    "viewPublic": "İctimai profilə bax",
+    "editTitle": "Profili redaktə et",
+    "editIntro": "Bio, foto və sosial linklərini əlavə et.",
+    "avatar": "Profil şəkli",
+    "avatarRemove": "Şəkli sil",
+    "avatarUploading": "Yüklənir…",
+    "avatarError": "Yükləmə alınmadı.",
+    "major": "İxtisas",
+    "bio": "Haqqında",
+    "website": "Veb sayt",
+    "save": "Yadda saxla",
+    "saving": "Saxlanılır…",
+    "saved": "Dəyişikliklər yadda saxlandı.",
+    "signOut": "Çıxış",
+    "noProfile": "Bu hesaba bağlı üzv profili tapılmadı."
   }
 }

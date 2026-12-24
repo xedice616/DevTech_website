@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isAdmin } from "@/lib/supabase/roles";
 import { signOut } from "../_lib/actions";
 import { AdminNav } from "./AdminNav";
 
@@ -9,8 +10,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  // Defense in depth — middleware already redirects, but never render the panel without a session.
-  if (!user) redirect("/admin/login");
+  // Defense in depth — middleware already redirects, but never render the panel for a non-admin.
+  // A plain session is not enough: students can sign up, so admin access needs an allowlist row.
+  if (!user || !(await isAdmin(supabase))) redirect("/admin/login");
 
   return (
     <div className="adm__shell">

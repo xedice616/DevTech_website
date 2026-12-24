@@ -1,20 +1,22 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { updateSession } from "./lib/supabase/middleware";
+import { gateStudentRoutes, updateSession } from "./lib/supabase/middleware";
 
 /**
  * Next.js 16 "proxy" (formerly middleware).
- * - /admin/*  → Supabase session refresh + auth gate (no locale prefix).
- * - everything else → next-intl locale routing (`/` → `/az` or `/en`).
+ * - /admin/*  → Supabase session refresh + admin-allowlist gate (no locale prefix).
+ * - everything else → next-intl locale routing, then a Supabase session refresh so the student
+ *   session cookie stays fresh and /<locale>/profil and the auth pages are gated.
  */
 const intlMiddleware = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/admin")) {
     return updateSession(request);
   }
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  return gateStudentRoutes(request, response);
 }
 
 export const config = {
