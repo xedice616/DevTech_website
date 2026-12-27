@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@/components/ui/Avatar";
 import { buttonClasses } from "@/components/ui/buttonStyles";
@@ -13,21 +13,26 @@ import { ContactLink, ExternalLink, SectionEmpty } from "./shared";
 
 export type StoryView = Story & {
   dateLabel: string | null;
-  day: string | null;
+  date: { day: string; month: string; year: string } | null;
   upcoming: boolean;
 };
 
 const TYPE_ORDER: ActivityType[] = ["WORKSHOP", "HACKATHON", "IDEATHON", "EVENT", "COLLABORATION"];
 
+/** How many events the page shows before "Show all": the section keeps its height as the list grows. */
+const SHORT = 5;
+
 /**
- * The events, upcoming ones first (soonest first), then past ones (latest first). Types become filters once there is
- * more than one. Member stories follow when there are any. Everything about an event, its photos included, opens in a
- * dialog.
+ * The events, upcoming ones first (soonest first), then past ones (latest first), one line each. Types become filters
+ * once there is more than one. Member stories follow when there are any. Everything about an event, its photos
+ * included, opens in a dialog.
  */
 export function StoriesExplorer({ stories, pageLocale }: { stories: StoryView[]; pageLocale: string }) {
   const t = useTranslations();
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [filter, setFilter] = useState<ActivityType | "ALL">("ALL");
+  const [all, setAll] = useState(false);
+  const listId = useId();
   const current = stories.find((s) => s.slug === openSlug) ?? null;
 
   const activities = stories.filter((s) => s.category === "ACTIVITY");
@@ -52,13 +57,21 @@ export function StoriesExplorer({ stories, pageLocale }: { stories: StoryView[];
       {ordered.length === 0 ? (
         <SectionEmpty message={t("stories.emptyActivities")} />
       ) : (
-        <ol className="events__list">
-          {ordered.map((story, i) => (
-            <li key={story.slug} className="event">
-              <EventCard story={story} pageLocale={pageLocale} lead={i === 0} onOpen={() => setOpenSlug(story.slug)} />
-            </li>
-          ))}
-        </ol>
+        <>
+          <ol id={listId} className="events__list">
+            {(all ? ordered : ordered.slice(0, SHORT)).map((story) => (
+              <li key={story.slug} className="event" data-upcoming={story.upcoming || undefined}>
+                <EventRow story={story} pageLocale={pageLocale} showType={types.length > 1} onOpen={() => setOpenSlug(story.slug)} />
+              </li>
+            ))}
+          </ol>
+          {ordered.length > SHORT && (
+            <button type="button" className="link events__all" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)}>
+              {all ? t("common.showLess") : t("stories.showAll", { count: ordered.length })}
+              <Icon name="chevronDown" className={all ? "size-4 rotate-180" : "size-4"} />
+            </button>
+          )}
+        </>
       )}
 
       {members.length > 0 && (
@@ -96,44 +109,46 @@ function ReadMore({ title, label, onOpen }: { title: string; label: string; onOp
   );
 }
 
-function EventCard({ story, pageLocale, lead, onOpen }: { story: StoryView; pageLocale: string; lead: boolean; onOpen: () => void }) {
+/** One line: date, name, "View details". The whole line is the button's target; the cover peeks in under a mouse. */
+function EventRow({ story, pageLocale, showType, onOpen }: { story: StoryView; pageLocale: string; showType: boolean; onOpen: () => void }) {
   const t = useTranslations();
-  const photos = (story.coverImageUrl ? 1 : 0) + story.galleryImageUrls.length;
+  // Where it is only matters in the list while you can still go; past events keep it for the dialog.
+  const notes = [
+    showType && story.activityType ? t(`enums.activityType.${story.activityType}`) : null,
+    story.upcoming ? story.location : null,
+  ].filter(Boolean);
   return (
     <article lang={story.locale !== pageLocale ? story.locale : undefined}>
-      {story.day && (
-        <p className="event__day narrow" aria-hidden="true">
-          {story.day}
-        </p>
-      )}
-      {story.coverImageUrl && (
-        <div className="event__photo">
-          <Image
-            src={story.coverImageUrl}
-            alt=""
-            fill
-            unoptimized={isExternalImage(story.coverImageUrl)}
-            sizes={lead ? "(min-width: 48rem) 58vw, 100vw" : "(min-width: 48rem) 45vw, 80vw"}
-          />
-        </div>
-      )}
-      <div className="event__text">
-        <div>
-          <p className="event__when">
-            {story.upcoming && <span className="lit">{t("stories.upcoming")}</span>}
-            {story.dateLabel}
+      <p className="event__date">
+        {story.date && (
+          <>
+            <span className="sr-only">{story.dateLabel}</span>
+            <span className="event__day narrow" aria-hidden="true">
+              {story.date.day}
+            </span>
+            <span className="event__month" aria-hidden="true">
+              {story.date.month}
+              <br />
+              {story.date.year}
+            </span>
+          </>
+        )}
+      </p>
+      <div className="event__name">
+        <h3 className="wide">{story.title}</h3>
+        {(story.upcoming || notes.length > 0) && (
+          <p className="event__note">
+            {story.upcoming && <strong>{t("stories.upcoming")}</strong>}
+            {notes.length > 0 && <span>{notes.join(", ")}</span>}
           </p>
-          <h3 className="wide text-h3">{story.title}</h3>
-        </div>
-        <div>
-          {story.summary && <p className="text-fg-muted">{story.summary}</p>}
-          <ReadMore
-            title={story.title}
-            label={photos > 1 ? t("stories.readMorePhotos", { count: photos }) : t("stories.readMore")}
-            onOpen={onOpen}
-          />
-        </div>
+        )}
       </div>
+      {story.coverImageUrl && (
+        <span className="event__peek" aria-hidden="true">
+          <Image src={story.coverImageUrl} alt="" fill unoptimized={isExternalImage(story.coverImageUrl)} sizes="16rem" />
+        </span>
+      )}
+      <ReadMore title={story.title} label={t("stories.readMore")} onOpen={onOpen} />
     </article>
   );
 }
@@ -153,7 +168,7 @@ function Person({ story }: { story: StoryView }) {
 
 function StoryDetails({ story, pageLocale, onLeave }: { story: StoryView; pageLocale: string; onLeave: () => void }) {
   const t = useTranslations();
-  const photos = [story.coverImageUrl, ...story.galleryImageUrls].filter((url): url is string => Boolean(url));
+  const cover = story.coverImageUrl;
   return (
     <div className="flex flex-col gap-6" lang={story.locale !== pageLocale ? story.locale : undefined}>
       {story.category === "ACTIVITY" ? (
@@ -176,11 +191,20 @@ function StoryDetails({ story, pageLocale, onLeave }: { story: StoryView; pageLo
         <Person story={story} />
       )}
 
+      {cover && (
+        <div className="photo-lead">
+          <Image src={cover} alt="" fill unoptimized={isExternalImage(cover)} sizes="(min-width: 60rem) 55rem, 95vw" />
+        </div>
+      )}
+
+      {story.summary && !story.body?.startsWith(story.summary) && (
+        <p className="max-w-(--container-prose) text-lead">{story.summary}</p>
+      )}
       {story.body && <p className="max-w-(--container-prose) whitespace-pre-line leading-relaxed">{story.body}</p>}
 
-      {photos.length > 0 && (
+      {story.galleryImageUrls.length > 0 && (
         <ul className="photos">
-          {photos.map((url) => (
+          {story.galleryImageUrls.map((url) => (
             <li key={url}>
               <Image src={url} alt="" fill unoptimized={isExternalImage(url)} sizes="(min-width: 40rem) 30rem, 90vw" />
             </li>

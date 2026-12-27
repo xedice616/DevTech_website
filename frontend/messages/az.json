@@ -421,7 +421,8 @@
     "all": "Hamısı",
     "upcoming": "Qarşıdakı",
     "past": "Keçmiş",
-    "readMore": "Ətraflı oxu",
+    "readMore": "Ətraflı bax",
+    "showAll": "Hamısını göstər ({count})",
     "readStory": "Hekayəni oxu",
     "register": "Ətraflı / qeydiyyat",
     "registerNote": "Qeydiyyat xarici səhifədə aparılır.",
@@ -433,8 +434,7 @@
     "nextAnnounced": "Tədbirlərlə bağlı hər yeniliyi ilk olaraq WhatsApp kanalında paylaşırıq.",
     "followChannel": "Kanalı izlə",
     "certificateNote": "Tədbirdə idin? Kodunu profilində daxil et, sertifikatını yüklə.",
-    "certificateCta": "Sertifikat al",
-    "readMorePhotos": "Ətraflı, {count} şəkil"
+    "certificateCta": "Sertifikat al"
   },
   "partners": {
     "eyebrow": "Birlikdə",

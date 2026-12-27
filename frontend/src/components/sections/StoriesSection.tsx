@@ -15,9 +15,10 @@ const HALL = "/images/stories/techtribe-2026.jpg";
 const isSample = (story: Story) => /^\[placeholder\]/i.test(story.subjectName ?? story.title);
 
 /**
- * #stories: the blue hour, when the lights come together in one hall. Events newest first with real dates and photos,
- * then the two things a visitor can do: follow the channel, or claim a certificate with the event's code. Dates and
- * "upcoming" are computed on the server, so the browser never disagrees with the HTML.
+ * #stories: the blue hour, when the lights come together in one hall. Each event is one short line, so the section stays
+ * small however many there are; the story and the photos open in a dialog. Then the two things a visitor can do: follow
+ * the channel, or claim a certificate with the event's code. Dates and "upcoming" are computed on the server, so the
+ * browser never disagrees with the HTML.
  */
 export function StoriesSection({ result }: { result: ApiResult<Story[]> }) {
   const t = useTranslations("stories");
@@ -30,7 +31,7 @@ export function StoriesSection({ result }: { result: ApiResult<Story[]> }) {
         .map((story) => ({
           ...story,
           dateLabel: formatDate(story.occurredOn, locale),
-          day: dateParts(story.occurredOn, locale)?.day ?? null,
+          date: dateParts(story.occurredOn, locale),
           upcoming: story.category === "ACTIVITY" && isUpcoming(story.occurredOn, today),
         }))
     : [];
@@ -46,7 +47,7 @@ export function StoriesSection({ result }: { result: ApiResult<Story[]> }) {
         </div>
       }
     >
-      <h2 id="stories-heading" className="events__title wide text-huge">
+      <h2 id="stories-heading" className="events__title wide">
         {t.rich("title", { accent: accentRich })}
       </h2>
       {result.ok ? <StoriesExplorer stories={views} pageLocale={locale} /> : <SectionUnavailable />}

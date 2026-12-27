@@ -210,8 +210,9 @@ Lumi gets brighter with each filled field.
 ### 8.3 Sections (`components/sections/`, `styles/landing.css`)
 
 Each section has its own structure: words that widen on scroll (about), an index whose choice reshapes the lights
-(paths), sticky folders (projects), giant day numbers (events), slanted slices (team), a directory (speakers), a ranking
-of places with search and filters, one accordion whose sign is a lamp (FAQ), a ring with one open place (join).
+(paths), sticky folders (projects), one short line per event, five at most until "Show all", with the story and photos
+in a dialog (events), slanted slices (team), a directory (speakers), a ranking of places with search and filters, one
+accordion whose sign is a lamp (FAQ), a ring with one open place (join).
 The slant of buttons, header and slices comes from the logo's "D".
 
 ### 8.4 Account pages (`styles/account.css`)

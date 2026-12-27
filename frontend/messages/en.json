@@ -421,7 +421,8 @@
     "all": "All",
     "upcoming": "Upcoming",
     "past": "Past",
-    "readMore": "Read more",
+    "readMore": "View details",
+    "showAll": "Show all ({count})",
     "readStory": "Read the story",
     "register": "Details / register",
     "registerNote": "Registration takes place on an external page.",
@@ -433,8 +434,7 @@
     "nextAnnounced": "Everything new about our events goes to our WhatsApp channel first.",
     "followChannel": "Follow the channel",
     "certificateNote": "Were you there? Enter the event code in your profile and download your certificate.",
-    "certificateCta": "Get certificate",
-    "readMorePhotos": "Read more, {count} photos"
+    "certificateCta": "Get certificate"
   },
   "partners": {
     "eyebrow": "Together with",

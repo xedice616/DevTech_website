@@ -71,8 +71,6 @@
   --font-display: var(--font-archivo), "Arial Narrow", Arial, ui-sans-serif, sans-serif;
 
   /* Fluid type scale. `huge` is used once per page at most; `h1`/`h2` open sections; `h3` titles items. */
-  --text-huge: clamp(3.1rem, 10.4vw, 11rem);
-  --text-huge--line-height: 0.94;
   --text-display: clamp(2.6rem, 6.8vw, 7rem);
   --text-display--line-height: 0.96;
   --text-h1: clamp(2.35rem, 6.1vw, 6.4rem);
