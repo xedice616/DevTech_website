@@ -9,6 +9,16 @@ import type { Person } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 import { biography, PersonLinks, PersonStory } from "./person";
 
+const words = (person: Person) => person.fullName.trim().split(/\s+/);
+
+/** The first name for a closed slice, with the initial of the surname when two people share it ("Adəm M."). */
+function shortName(person: Person, people: Person[]): string {
+  const [first = "", ...rest] = words(person);
+  const surname = rest.at(-1);
+  const shared = people.some((other) => other.slug !== person.slug && words(other)[0] === first);
+  return shared && surname ? `${first} ${surname[0]}.` : first;
+}
+
 /**
  * Every slice is a real button with the person's name; opening one widens it and shows their role, links and, when they
  * have written one, their story. Stacked rows on a phone.
@@ -33,7 +43,7 @@ export function TeamSlices({ people, pageLocale }: { people: Person[]; pageLocal
                 <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setOpenSlug(person.slug)}>
                   <span className="slice__full wide">{person.fullName}</span>
                   <span className="slice__first" aria-hidden="true">
-                    {person.fullName.trim().split(/\s+/)[0]}
+                    {shortName(person, ordered)}
                   </span>
                 </button>
               </h3>

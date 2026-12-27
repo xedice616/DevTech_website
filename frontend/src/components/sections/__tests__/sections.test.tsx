@@ -107,6 +107,12 @@ describe("TeamSection", () => {
     expect(screen.getByRole("dialog", { name: "Birinci Üzv" })).toHaveTextContent("Uzun mətn");
     await expectNoAxeViolations(container);
   });
+
+  it("adds the surname's initial to a first name that two people share", () => {
+    const people = [person("a", "Adəm Həsənov"), person("b", "Adəm Məmmədov"), person("c", "Emil Alışov")];
+    renderIntl(<TeamSection result={{ ok: true, data: people }} />);
+    for (const short of ["Adəm H.", "Adəm M.", "Emil"]) expect(screen.getByText(short)).toBeInTheDocument();
+  });
 });
 
 describe("Leaderboard", () => {

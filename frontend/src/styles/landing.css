@@ -671,6 +671,10 @@
     background: linear-gradient(transparent 46%, rgb(5 8 15 / 0.9));
     pointer-events: none;
   }
+  /* Dark enough behind the name even when the person wears white. */
+  .slice.is-open::after {
+    background: linear-gradient(transparent 40%, rgb(5 8 15 / 0.62) 61%, rgb(5 8 15 / 0.92));
+  }
   .slice::before {
     content: "";
     position: absolute;
@@ -762,6 +766,11 @@
   .slice__links > .link:first-child {
     margin-left: 0.6rem;
   }
+  @media (max-width: 64rem) {
+    .slice.is-open {
+      flex-grow: 8;
+    }
+  }
   @media (max-width: 47.99rem) {
     .slices {
       flex-direction: column;
@@ -806,7 +815,7 @@
       background: linear-gradient(90deg, rgb(5 8 15 / 0.75), transparent 70%);
     }
     .slice.is-open::after {
-      background: linear-gradient(transparent 38%, rgb(5 8 15 / 0.92));
+      background: linear-gradient(transparent 34%, rgb(5 8 15 / 0.62) 57%, rgb(5 8 15 / 0.94));
     }
     .slice__full {
       left: 1.2rem;
