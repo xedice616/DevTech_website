@@ -47,9 +47,9 @@ const project = (n: number, extra: Partial<Project> = {}): Project => ({
 });
 
 describe("AboutSection", () => {
-  it.each(["az", "en"] as const)("shows both photos and leads to the full text (%s)", (locale) => {
+  it.each(["az", "en"] as const)("shows a photo and leads to the full text (%s)", (locale) => {
     renderIntl(<AboutSection />, { locale });
-    expect(screen.getAllByRole("img")).toHaveLength(2);
+    expect(screen.getByRole("img")).toHaveAccessibleName();
     expect(screen.getByRole("link", { name: locale === "az" ? "DevTech haqqında ətraflı" : "More about DevTech" })).toHaveAttribute("href", `/${locale}/haqqimizda`);
   });
 });

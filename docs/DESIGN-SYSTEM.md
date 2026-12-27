@@ -206,7 +206,7 @@ hero, FAQ, sign-up, log-in, 404. With `lines` it is a button that says the next 
 
 ### 8.3 Sections (`components/sections/`, `styles/landing.css`)
 
-- **About**: photos and four short paragraphs that say what happens here and link to the section about it. The owner's full
+- **About**: a photo and four short paragraphs that say what happens here and link to the section about it. The owner's full
   text (who, mission, vision, fields, values) is its own page, `/haqqimizda` (`styles/about.css`).
 - **Paths**: one row per direction with what it is, its technologies, its mentor and its WhatsApp group. Everything is
   visible without hovering. Links and mentors: `config/directions.ts`; names come from the team list.
@@ -223,9 +223,10 @@ hero, FAQ, sign-up, log-in, 404. With `lines` it is a button that says the next 
 - `AttendanceLine`: the lessons and events a member attended, one row each. Lessons are their positive point awards,
   grouped by day; events are the certificates they claimed with an event code. Built by `lib/members/attendance.ts`.
 - Certificate: `sertifikat/[id]/certificate.ts` builds one SVG string for the page, the PNG and the PDF.
-- Sign-up creates the `members` row in the database trigger `handle_new_user`. A student who is already on the
-  leaderboard keeps their row (number, points, field) when **both** the email and the name match it; letter case, word
-  order and Azerbaijani letters typed on an English keyboard do not matter (`name_words`). Anyone else gets a new row.
+- Sign-up takes any email address. The database trigger `handle_new_user` gives the account its `members` row: a student
+  who is already on the leaderboard keeps their row (number, points, field) when **both** the email and the name match it;
+  letter case, word order and Azerbaijani letters typed on an English keyboard do not matter (`name_words`). Anyone else
+  gets a new row.
 
 ### 8.5 What we do not do
 

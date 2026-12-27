@@ -14,7 +14,7 @@ const to = (id: string) =>
   };
 
 /**
- * #about: photos of the people and, in plain sentences, what you can do here. Each sentence links to its section; the
+ * #about: a photo of the people and, in plain sentences, what you can do here. Each sentence links to its section; the
  * mission, vision and values are on their own page (/haqqimizda).
  */
 export function AboutSection() {
@@ -25,10 +25,10 @@ export function AboutSection() {
       <div className="grid-12">
         <figure className="about__photo">
           <Image
-            src="/images/stories/tech-meetup-2026-g1.jpg"
+            src="/images/stories/techtribe-2026-hall.jpg"
             alt={t("photoAlt")}
-            width={1400}
-            height={1050}
+            width={1600}
+            height={1066}
             sizes="(min-width: 64rem) 55vw, 100vw"
           />
           <figcaption>{t("photoCaption")}</figcaption>
@@ -46,10 +46,6 @@ export function AboutSection() {
           </Link>
         </div>
       </div>
-      <figure className="about__hall">
-        <Image src="/images/stories/techtribe-2026-hall.jpg" alt={t("hallAlt")} width={1600} height={1066} sizes="100vw" />
-        <figcaption>{t("hallCaption")}</figcaption>
-      </figure>
     </Section>
   );
 }

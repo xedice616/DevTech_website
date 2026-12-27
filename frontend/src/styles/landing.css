@@ -163,25 +163,18 @@
   .about__photo {
     grid-column: 1 / 8;
   }
+  /* The whole hall, without some of the ceiling and the empty stage. */
   .about__photo img {
     width: 100%;
     height: auto;
+    aspect-ratio: 1.75;
+    object-fit: cover;
+    object-position: 50% 38%;
   }
   figcaption {
     margin-top: 0.6rem;
     font-size: 0.875rem;
     color: var(--fg-muted);
-  }
-  /* The whole hall, without most of the ceiling and the empty stage. */
-  .about__hall {
-    margin-top: clamp(2.5rem, 4.6vw, 4.75rem);
-  }
-  .about__hall img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2.3;
-    object-fit: cover;
-    object-position: 50% 71%;
   }
   .about__text {
     grid-column: 8 / 13;
@@ -206,16 +199,6 @@
       margin: 2.25rem calc(var(--spacing-gutter) * -1) 0;
     }
     .about__photo figcaption {
-      padding-inline: var(--spacing-gutter);
-    }
-    .about__hall {
-      margin-inline: calc(var(--spacing-gutter) * -1);
-    }
-    .about__hall img {
-      aspect-ratio: 2.1;
-      object-position: 50% 62%;
-    }
-    .about__hall figcaption {
       padding-inline: var(--spacing-gutter);
     }
     .about__text {

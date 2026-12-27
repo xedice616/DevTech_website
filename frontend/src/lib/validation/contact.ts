@@ -1,3 +1,5 @@
+import { isEmail } from "./email";
+
 /**
  * Contact form rules, mirroring the approved server rules (ARCHITECTURE §11, API.md "Contact endpoint"):
  * full name 2–100, email valid and ≤ 254, subject 3–150 (line breaks removed), message 10–5000; all trimmed.
@@ -24,9 +26,6 @@ export function codePointLength(value: string): number {
   return Array.from(value).length;
 }
 
-// Pragmatic shape check (one @, no spaces, a dot in the domain); the server has the final say.
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 /** Trims every field and strips line breaks from the subject, as the server does. */
 export function normalizeContact(values: ContactValues): ContactValues {
   return {
@@ -42,7 +41,7 @@ export function validateContactField(field: ContactField, raw: string): ContactE
   if (!value) return "required";
   const { min, max } = CONTACT_LIMITS[field];
   const length = codePointLength(value);
-  if (field === "email") return length > max || !EMAIL.test(value) ? "invalid" : undefined;
+  if (field === "email") return length > max || !isEmail(value) ? "invalid" : undefined;
   if (length < min) return "tooShort";
   if (length > max) return "tooLong";
   return undefined;

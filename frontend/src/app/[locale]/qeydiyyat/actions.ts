@@ -1,9 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { isStudentEmail } from "@/lib/auth/domain";
 import { isMemberField } from "@/lib/members/fields";
 import { createClient } from "@/lib/supabase/server";
+import { isEmail } from "@/lib/validation/email";
 
 /** Message key under `auth.errors`. */
 export type RegisterError = "name" | "email" | "password" | "field" | "exists" | "generic";
@@ -12,8 +12,8 @@ export type RegisterError = "name" | "email" | "password" | "field" | "exists" |
 export type RegisterState = { error?: RegisterError; values?: { fullName: string; email: string; field: string } };
 
 /**
- * Register a student account. Enforces the university email domain and a valid field server-side
- * (the client form only hints). Email confirmation is off, so a successful sign-up yields a live
+ * Register a student account with any email address (the owner's decision; until December 2026 only the university's).
+ * Everything is checked here again, the form only hints. Email confirmation is off, so a successful sign-up yields a live
  * session immediately. The `handle_new_user` DB trigger gives the account its `members` row: the existing one when the
  * email and the name both match a student already on the leaderboard (they keep their number, points and field), a new
  * one otherwise.
@@ -26,7 +26,7 @@ export async function registerStudent(locale: string, _prev: RegisterState, form
   const fail = (error: RegisterError): RegisterState => ({ error, values: { fullName, email, field } });
 
   if (!fullName) return fail("name");
-  if (!isStudentEmail(email)) return fail("email");
+  if (!isEmail(email)) return fail("email");
   if (!isMemberField(field)) return fail("field");
   if (password.length < 6) return fail("password");
 

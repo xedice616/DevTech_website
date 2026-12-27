@@ -196,11 +196,9 @@
     "events": "We run <stories>events</stories> such as InfoDay, TechTribe and Tech MeetUp. Enter the code you get there in your profile and download your certificate as a PDF or PNG.",
     "projects": "Members build <projects>projects</projects> in teams. Right now they are working on apps that show how full a bus is, find a free parking space and turn course material into audio.",
     "beginners": "You don’t need to know how to code to join.",
-    "photoAlt": "Students taking a selfie together around a table",
-    "photoCaption": "Tech MeetUp, 8 December 2026",
-    "more": "More about DevTech",
-    "hallAlt": "Students and guests seated in the hall, photographed from the stage",
-    "hallCaption": "TechTribe, 27 November 2026"
+    "photoAlt": "Students and guests seated in the hall, photographed from the stage",
+    "photoCaption": "TechTribe, 27 November 2026",
+    "more": "More about DevTech"
   },
   "aboutPage": {
     "metaTitle": "About",
@@ -429,19 +427,19 @@
     "failed": "Something went wrong and your message wasn't sent. Please try again in a little while.",
     "subjectPrefilled": "We filled in the subject. Change it if you like.",
     "joinTitle": "Join DevTech",
-    "joinBody": "Sign up with your university email (@std.beu.edu.az). Your profile shows your points, the lessons and events you came to, and your certificates.",
+    "joinBody": "Sign up and your profile shows your points, the lessons and events you came to, and your certificates.",
     "photoAlt": "Six students standing side by side in the InfoDay hall",
     "photoCaption": "InfoDay, 17 November 2026"
   },
   "auth": {
     "registerTitle": "Sign up",
-    "registerIntro": "Sign up with your university email: your profile, your lessons and events, and your certificates in one place.",
+    "registerIntro": "Your profile, your lessons and events, and your certificates in one place.",
     "loginTitle": "Log in",
     "loginIntro": "See your profile, your attendance and your certificates.",
     "fullName": "Full name",
     "fullNameHint": "If you are on the leaderboard, write your name as it appears there.",
     "email": "Email",
-    "emailHint": "Only @std.beu.edu.az addresses are accepted.",
+    "emailHint": "Any email works. If you joined DevTech before, use the address you gave then.",
     "field": "Field",
     "fieldPlaceholder": "Choose a field",
     "password": "Password",
@@ -459,7 +457,7 @@
     "passwordHint": "At least 6 characters.",
     "errors": {
       "name": "Enter your full name.",
-      "email": "You can only sign up with a university email (@std.beu.edu.az).",
+      "email": "Enter a valid email address.",
       "password": "The password must be at least 6 characters.",
       "field": "Choose a field.",
       "exists": "This email is already registered. Log in instead.",

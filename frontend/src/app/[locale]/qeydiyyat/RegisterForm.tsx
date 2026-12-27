@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { SelectField, TextField } from "@/components/ui/Field";
-import { STUDENT_EMAIL_DOMAIN } from "@/lib/auth/domain";
 import { MEMBER_FIELDS } from "@/lib/members/fields";
 import { registerStudent, type RegisterState } from "./actions";
 
@@ -27,9 +26,6 @@ export function RegisterForm() {
         hint={t("auth.emailHint")}
         required
         autoComplete="username"
-        pattern={`.+@${STUDENT_EMAIL_DOMAIN.replaceAll(".", "[.]")}`}
-        title={t("auth.emailHint")}
-        placeholder={`ad.soyad@${STUDENT_EMAIL_DOMAIN}`}
         defaultValue={values?.email}
         error={errorFor("email")}
       />

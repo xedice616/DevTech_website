@@ -196,11 +196,9 @@
     "events": "InfoDay, TechTribe və Tech MeetUp kimi <stories>tədbirlər</stories> keçiririk. Tədbirdə verilən kodu profilinə yazanda sertifikatını PDF və ya PNG kimi yükləyirsən.",
     "projects": "Üzvlər komandalarda <projects>layihələr</projects> hazırlayır. Hazırda avtobusun doluluğunu göstərən, boş park yeri tapan və dərs materialını səsə çevirən tətbiqlər üzərində işləyirlər.",
     "beginners": "Qoşulmaq üçün proqramlaşdırma bilmək lazım deyil.",
-    "photoAlt": "Tələbələr masa ətrafında birlikdə selfi çəkir",
-    "photoCaption": "Tech MeetUp, 8 dekabr 2026",
-    "more": "DevTech haqqında ətraflı",
-    "hallAlt": "Zalda oturan tələbələr və qonaqlar səhnədən çəkilən ümumi şəkildə",
-    "hallCaption": "TechTribe, 27 noyabr 2026"
+    "photoAlt": "Zalda oturan tələbələr və qonaqlar səhnədən çəkilən ümumi şəkildə",
+    "photoCaption": "TechTribe, 27 noyabr 2026",
+    "more": "DevTech haqqında ətraflı"
   },
   "aboutPage": {
     "metaTitle": "Haqqımızda",
@@ -429,19 +427,19 @@
     "failed": "Xəta baş verdi və mesajın göndərilmədi. Bir az sonra yenidən cəhd et.",
     "subjectPrefilled": "Mövzunu özümüz yazdıq, istəsən dəyiş.",
     "joinTitle": "DevTech-ə qoşul",
-    "joinBody": "Universitet e-poçtunla (@std.beu.edu.az) qeydiyyatdan keç. Ballarını, qatıldığın dərs və tədbirləri, sertifikatlarını öz profilində görəcəksən.",
+    "joinBody": "Qeydiyyatdan keç: ballarını, qatıldığın dərs və tədbirləri, sertifikatlarını öz profilində görəcəksən.",
     "photoAlt": "Altı tələbə InfoDay zalında yan-yana dayanıb",
     "photoCaption": "InfoDay, 17 noyabr 2026"
   },
   "auth": {
     "registerTitle": "Qeydiyyat",
-    "registerIntro": "Universitet e-poçtunla qeydiyyatdan keç: öz profilin, dərs və tədbir tarixçən, sertifikatların bir yerdə.",
+    "registerIntro": "Öz profilin, dərs və tədbir tarixçən, sertifikatların bir yerdə.",
     "loginTitle": "Daxil ol",
     "loginIntro": "Profilinə, iştirak tarixçənə və sertifikatlarına bax.",
     "fullName": "Ad və soyad",
     "fullNameHint": "Reytinqdə varsansa, adını oradakı kimi yaz.",
     "email": "E-poçt",
-    "emailHint": "Yalnız @std.beu.edu.az ünvanı qəbul olunur.",
+    "emailHint": "İstənilən e-poçt olar. Əvvəl DevTech-ə yazılmısansa, onda verdiyin ünvanı yaz.",
     "field": "Sahə",
     "fieldPlaceholder": "Sahə seç",
     "password": "Parol",
@@ -459,7 +457,7 @@
     "passwordHint": "Ən azı 6 simvol.",
     "errors": {
       "name": "Ad və soyadını yaz.",
-      "email": "Yalnız universitet e-poçtu ilə (@std.beu.edu.az) qeydiyyat mümkündür.",
+      "email": "Düzgün e-poçt ünvanı yaz.",
       "password": "Parol ən azı 6 simvol olmalıdır.",
       "field": "Sahəni seç.",
       "exists": "Bu e-poçt artıq qeydiyyatdan keçib. Daxil ol.",
