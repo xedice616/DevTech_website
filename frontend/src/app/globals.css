@@ -2,6 +2,7 @@
 @import "../styles/tokens.css";
 @import "../styles/shell.css";
 @import "../styles/landing.css";
+@import "../styles/about.css";
 @import "../styles/account.css";
 
 @layer base {

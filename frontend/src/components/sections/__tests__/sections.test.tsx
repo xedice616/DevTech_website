@@ -5,6 +5,7 @@ import { DIRECTIONS } from "@/config/directions";
 import type { LeaderboardEntry, Person, PointLogEntry, Project } from "@/lib/api/types";
 import { expectNoAxeViolations } from "@/test/axe";
 import { renderIntl } from "@/test/render";
+import { AboutSection } from "../AboutSection";
 import { Leaderboard } from "../Leaderboard";
 import { PathsSection } from "../PathsSection";
 import { ProjectsSection } from "../ProjectsSection";
@@ -43,6 +44,14 @@ const project = (n: number, extra: Partial<Project> = {}): Project => ({
   liveUrl: null,
   year: 2026,
   ...extra,
+});
+
+describe("AboutSection", () => {
+  it.each(["az", "en"] as const)("shows both photos and leads to the full text (%s)", (locale) => {
+    renderIntl(<AboutSection />, { locale });
+    expect(screen.getAllByRole("img")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: locale === "az" ? "DevTech haqqında ətraflı" : "More about DevTech" })).toHaveAttribute("href", `/${locale}/haqqimizda`);
+  });
 });
 
 describe("PathsSection", () => {
@@ -86,13 +95,16 @@ describe("ProjectsSection", () => {
 });
 
 describe("TeamSection", () => {
-  it("shows everyone's name and role at once, the lead first", async () => {
-    const people = [person("a", "Birinci Üzv"), person("b", "Rəhbər Şəxs", { featured: true, bio: "Uzun mətn" })];
+  it("opens the lead first, one person at a time, and their story in a dialog", async () => {
+    const user = userEvent.setup();
+    const people = [person("a", "Birinci Üzv", { bio: "Uzun mətn" }), person("b", "Rəhbər Şəxs", { featured: true })];
     const { container } = renderIntl(<TeamSection result={{ ok: true, data: people }} />);
-    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Rəhbər Şəxs", "Birinci Üzv"]);
-    for (const { roleTitle } of people) expect(screen.getByText(roleTitle)).toBeVisible();
-    await userEvent.setup().click(screen.getByRole("button", { name: "Rəhbər Şəxs" }));
-    expect(screen.getByRole("dialog", { name: "Rəhbər Şəxs" })).toHaveTextContent("Uzun mətn");
+    expect(screen.getByRole("button", { expanded: true })).toHaveAccessibleName("Rəhbər Şəxs");
+    await user.click(screen.getByRole("button", { name: "Birinci Üzv" }));
+    expect(screen.getByRole("button", { name: "Birinci Üzv" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Rəhbər Şəxs" })).toHaveAttribute("aria-expanded", "false");
+    await user.click(screen.getByRole("button", { name: /Davamını oxu/ }));
+    expect(screen.getByRole("dialog", { name: "Birinci Üzv" })).toHaveTextContent("Uzun mətn");
     await expectNoAxeViolations(container);
   });
 });

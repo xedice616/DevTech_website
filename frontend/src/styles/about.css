@@ -1,0 +1,186 @@
+/* The about page (/haqqimizda): long text, so plain columns, generous lines and few sizes. */
+
+@layer components {
+  .who {
+    padding-block: clamp(2.5rem, 6vw, 6.5rem) var(--spacing-section);
+  }
+  .who h1 {
+    max-width: 13ch;
+  }
+  .who__tagline {
+    margin-top: clamp(1rem, 1.8vw, 1.75rem);
+    font-size: var(--text-lead);
+    color: var(--fg-muted);
+  }
+  .who__main {
+    align-items: start;
+    margin-top: clamp(3rem, 6.5vw, 7rem);
+  }
+  .who__text {
+    grid-column: 1 / 7;
+  }
+  .who__photo {
+    grid-column: 7 / 13;
+    padding-left: clamp(0rem, 2.4vw, 2.5rem);
+  }
+  .who__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+  .who__text p,
+  .aims p,
+  .closing__text p {
+    margin-top: 1.15rem;
+    max-width: 38rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .who__text h2 + p,
+  .aims h2 + p {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  .aims {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6.5rem);
+  }
+
+  .doings {
+    margin-top: clamp(2rem, 3.4vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .doings li {
+    display: grid;
+    grid-template-columns: 4.5rem 4fr 7fr;
+    align-items: baseline;
+    gap: 0.4rem clamp(1rem, 2.2vw, 2.25rem);
+    border-top: 1px solid var(--line);
+    padding-block: 1.4rem;
+  }
+  .doings__no {
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .doings h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+    font-stretch: 108%;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .doings p {
+    max-width: 42rem;
+    line-height: 1.6;
+  }
+
+  .fields {
+    margin-top: var(--spacing-section);
+    row-gap: 1.75rem;
+  }
+  .fields__side {
+    grid-column: 1 / 6;
+  }
+  .fields__side p {
+    margin-top: 1rem;
+    max-width: 26rem;
+    color: var(--fg-muted);
+  }
+  .fields__main {
+    grid-column: 6 / 13;
+  }
+  .fields__main li {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .fields__main p {
+    margin-block: 1.4rem 0.6rem;
+    max-width: 38rem;
+    line-height: 1.6;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem);
+    margin-top: clamp(2rem, 3.4vw, 3.25rem);
+  }
+  .values dt {
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .values dd {
+    margin-top: 0.2rem;
+    color: var(--fg-muted);
+  }
+
+  .closing {
+    row-gap: 2.5rem;
+    align-items: end;
+  }
+  .closing__text {
+    grid-column: 1 / 8;
+  }
+  .closing__join {
+    grid-column: 9 / 13;
+  }
+  .closing__join p {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+    color: var(--fg-muted);
+  }
+  .closing__join strong {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  @media (max-width: 63.99rem) {
+    .who__text,
+    .who__photo,
+    .fields__side,
+    .fields__main,
+    .closing__text,
+    .closing__join {
+      grid-column: 1 / -1;
+    }
+    .who__photo {
+      margin: 2.25rem calc(var(--spacing-gutter) * -1) 0;
+      padding-left: 0;
+    }
+    .who__photo img {
+      aspect-ratio: 16 / 10;
+    }
+    .who__photo figcaption {
+      padding-inline: var(--spacing-gutter);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .aims {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .doings li {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      padding-block: 1.15rem;
+    }
+    .doings__no {
+      font-size: 1.375rem;
+    }
+    .doings p {
+      grid-column: 2;
+    }
+    .values {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+}

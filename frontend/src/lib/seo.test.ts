@@ -50,11 +50,17 @@ describe("with SITE_URL", () => {
     expect(languageAlternates("/x")).toEqual({ az: "/az/x", en: "/en/x", "x-default": "/az/x" });
   });
 
-  it("sitemap lists /az and /en with absolute hreflang alternates", () => {
+  it("sitemap lists the landing and about pages with absolute hreflang alternates", () => {
     vi.stubEnv("SITE_URL", "https://example.test");
     const entries = sitemap();
-    expect(entries.map((entry) => entry.url)).toEqual(["https://example.test/az", "https://example.test/en"]);
-    for (const entry of entries) {
+    expect(entries.map((entry) => entry.url)).toEqual([
+      "https://example.test/az",
+      "https://example.test/en",
+      "https://example.test/az/haqqimizda",
+      "https://example.test/en/haqqimizda",
+    ]);
+    expect(entries[2]!.alternates?.languages).toMatchObject({ en: "https://example.test/en/haqqimizda" });
+    for (const entry of entries.slice(0, 2)) {
       expect(entry.alternates?.languages).toEqual({
         az: "https://example.test/az",
         en: "https://example.test/en",

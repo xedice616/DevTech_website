@@ -197,7 +197,91 @@
     "projects": "Üzvlər komandalarda <projects>layihələr</projects> hazırlayır. Hazırda avtobusun doluluğunu göstərən, boş park yeri tapan və dərs materialını səsə çevirən tətbiqlər üzərində işləyirlər.",
     "beginners": "Qoşulmaq üçün proqramlaşdırma bilmək lazım deyil.",
     "photoAlt": "Tələbələr masa ətrafında birlikdə selfi çəkir",
-    "photoCaption": "Tech MeetUp, 8 dekabr 2026"
+    "photoCaption": "Tech MeetUp, 8 dekabr 2026",
+    "more": "DevTech haqqında ətraflı",
+    "hallAlt": "Zalda oturan tələbələr və qonaqlar səhnədən çəkilən ümumi şəkildə",
+    "hallCaption": "TechTribe, 27 noyabr 2026"
+  },
+  "aboutPage": {
+    "metaTitle": "Haqqımızda",
+    "metaDescription": "DevTech kimdir, missiyası, vizyonu, nə etdiyi və dəyərləri.",
+    "headline": "We Build More Than Developers.",
+    "tagline": "Discover. Learn. Earn. Grow.",
+    "whoTitle": "Biz kimik?",
+    "who1": "DevTech — texnologiyaya marağı olan tələbələri bir araya gətirən, onların bilik və bacarıqlarını inkişaf etdirməyi, real təcrübə qazanmalarını və gələcəyin texnologiya mütəxəssislərinə çevrilmələrini dəstəkləyən tələbə texnologiya icmasıdır.",
+    "who2": "Biz inanırıq ki, texnologiya sahəsində inkişaf etmək yalnız kod yazmağı öyrənməkdən ibarət deyil. Bu yol araşdırmaq, öyrənmək, səhvlərdən nəticə çıxarmaq, komanda ilə işləmək, ideyalar yaratmaq və onları real məhsullara çevirməkdən keçir.",
+    "who3": "DevTech bu inkişaf yolunda tələbələrə istiqamət göstərən, onları təcrübəli mentorlarla birləşdirən və öz potensiallarını reallaşdırmaları üçün imkanlar yaradan bir platformadır.",
+    "who4": "Biz müxtəlif universitetlərdən olan tələbələri ortaq məqsəd ətrafında birləşdiririk: birlikdə öyrənmək, birlikdə yaratmaq və birlikdə inkişaf etmək.",
+    "photoAlt": "Tələbələr zalda çıxışa qulaq asır",
+    "photoCaption": "InfoDay, 17 noyabr 2026",
+    "missionTitle": "Missiyamız",
+    "mission1": "Missiyamız tələbələrin texnologiya sahəsində nəzəri biliklərini praktiki bacarıqlara çevirmələrinə şərait yaratmaq, onlara düzgün inkişaf istiqaməti göstərmək və real texnologiya ekosisteminə inteqrasiyalarını dəstəkləməkdir.",
+    "mission2": "Biz hər bir tələbənin potensialına inanır və onun bu potensialı reallaşdırması üçün öyrənmə, əməkdaşlıq və təcrübə mühiti formalaşdırırıq.",
+    "visionTitle": "Vizyonumuz",
+    "vision1": "Azərbaycanda tələbələrin yalnız öyrənən deyil, eyni zamanda yaradan, araşdıran, innovasiya edən və texnologiya ekosisteminə töhfə verən fərdlərə çevrildiyi güclü və davamlı bir texnologiya icması yaratmaq.",
+    "vision2": "Uzunmüddətli hədəfimiz universitetlər, texnologiya şirkətləri, mütəxəssislər və tələbələr arasında körpü rolunu oynayan, yeni ideyaların və innovativ layihələrin formalaşmasına töhfə verən ekosistem qurmaqdır.",
+    "workTitle": "Nə edirik?",
+    "work": {
+      "training": {
+        "name": "Technical Development",
+        "text": "Tələbələrin seçdikləri texnologiya istiqamətləri üzrə sistemli şəkildə inkişaf etmələri üçün tədris prosesləri, tapşırıqlar və praktiki çalışmalar təşkil edirik."
+      },
+      "mentorship": {
+        "name": "Mentorship",
+        "text": "Təcrübəli mentorları tələbələrlə bir araya gətirərək onların öyrənmə prosesinə istiqamət, texniki dəstək və peşəkar təcrübə qazandırırıq."
+      },
+      "projects": {
+        "name": "Real Projects",
+        "text": "Tələbələri fərdi və komanda layihələrində iştirak etməyə təşviq edir, öyrəndiklərini real problemlərin həllinə tətbiq etmələrinə şərait yaradırıq."
+      },
+      "events": {
+        "name": "Events & Hackathons",
+        "text": "Hackathonlar, workshoplar, texniki görüşlər, panel müzakirələri və networking tədbirləri vasitəsilə tələbələrin texnologiya dünyası ilə əlaqələrini gücləndiririk."
+      },
+      "career": {
+        "name": "Career & Networking",
+        "text": "Senior developerlər, şirkət nümayəndələri, startap təsisçiləri və digər mütəxəssislərlə görüşlər təşkil edərək tələbələrin peşəkar əlaqələrini genişləndirmələrinə kömək edirik."
+      },
+      "community": {
+        "name": "Community & Collaboration",
+        "text": "Fikir mübadiləsinin, qarşılıqlı dəstəyin və komanda ruhunun ön planda olduğu mühit formalaşdırırıq. Burada hər kəs həm öyrənə, həm də öz biliklərini başqaları ilə bölüşə bilər."
+      }
+    },
+    "fieldsTitle": "Fəaliyyət istiqamətlərimiz",
+    "fieldsIntro": "DevTech müxtəlif texnologiya istiqamətləri üzrə inkişaf imkanları təqdim edir:",
+    "fieldsNote": "Hər bir istiqamət üzrə tələbələr mentor dəstəyi, praktiki tapşırıqlar və layihələr vasitəsilə öz biliklərini inkişaf etdirirlər.",
+    "valuesTitle": "Dəyərlərimiz",
+    "values": {
+      "learning": {
+        "name": "Continuous Learning",
+        "text": "Öyrənmək heç vaxt bitmir."
+      },
+      "collaboration": {
+        "name": "Collaboration",
+        "text": "Birlikdə daha güclüyük."
+      },
+      "responsibility": {
+        "name": "Responsibility",
+        "text": "İnkişaf məsuliyyət tələb edir."
+      },
+      "innovation": {
+        "name": "Innovation",
+        "text": "Yeni ideyalar dəyişimin başlanğıcıdır."
+      },
+      "sharing": {
+        "name": "Knowledge Sharing",
+        "text": "Bilik paylaşdıqca dəyər qazanır."
+      },
+      "community": {
+        "name": "Community First",
+        "text": "Bir-birimizin inkişafına dəstək oluruq."
+      }
+    },
+    "closingTitle": "DevTech sadəcə bir icma deyil.",
+    "closing1": "Biz inanırıq ki, hər bir böyük layihə kiçik bir ideya ilə başlayır. Hər bir güclü mütəxəssis isə bir zamanlar öyrənməyə qərar vermiş tələbə olub.",
+    "closing2": "DevTech-də məqsədimiz yalnız bugünkü bilikləri öyrətmək deyil, sabahın texnologiyasını yaradacaq insanları bir araya gətirməkdir.",
+    "start": "Your journey starts here.",
+    "join": "Become part of DevTech."
   },
   "paths": {
     "title": "İstiqamətlər",
@@ -250,7 +334,8 @@
     "comingSoonName": "Yeni üzv"
   },
   "team": {
-    "title": "Komanda",
+    "title": "DevTech-in arxasındakı komanda",
+    "intro": "İcmanı təşkil edən və onu irəli aparan insanlar.",
     "empty": "Komanda tezliklə burada təqdim olunacaq."
   },
   "leaderboard": {

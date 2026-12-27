@@ -197,7 +197,91 @@
     "projects": "Members build <projects>projects</projects> in teams. Right now they are working on apps that show how full a bus is, find a free parking space and turn course material into audio.",
     "beginners": "You don’t need to know how to code to join.",
     "photoAlt": "Students taking a selfie together around a table",
-    "photoCaption": "Tech MeetUp, 8 December 2026"
+    "photoCaption": "Tech MeetUp, 8 December 2026",
+    "more": "More about DevTech",
+    "hallAlt": "Students and guests seated in the hall, photographed from the stage",
+    "hallCaption": "TechTribe, 27 November 2026"
+  },
+  "aboutPage": {
+    "metaTitle": "About",
+    "metaDescription": "Who DevTech is: our mission, vision, what we do and our values.",
+    "headline": "We Build More Than Developers.",
+    "tagline": "Discover. Learn. Earn. Grow.",
+    "whoTitle": "Who are we?",
+    "who1": "DevTech is a student technology community. It brings together students who are interested in technology and supports them as they build knowledge and skills, gain real experience and become the technology professionals of the future.",
+    "who2": "We believe that growing in technology is about more than learning to write code. The way there is to research, learn, draw lessons from mistakes, work in a team, come up with ideas and turn them into real products.",
+    "who3": "On that way DevTech is a platform that shows students a direction, connects them with experienced mentors and creates opportunities for them to realise their potential.",
+    "who4": "We unite students from different universities around a shared goal: to learn together, create together and grow together.",
+    "photoAlt": "Students in a hall listening to a talk",
+    "photoCaption": "InfoDay, 17 November 2026",
+    "missionTitle": "Our mission",
+    "mission1": "Our mission is to help students turn theoretical knowledge of technology into practical skills, to show them the right direction to grow in and to support their way into the real technology ecosystem.",
+    "mission2": "We believe in the potential of every student and build an environment of learning, collaboration and experience in which they can realise it.",
+    "visionTitle": "Our vision",
+    "vision1": "To create a strong and lasting technology community in Azerbaijan where students do not only learn, but also create, research, innovate and contribute to the technology ecosystem.",
+    "vision2": "Our long-term goal is to build an ecosystem that acts as a bridge between universities, technology companies, professionals and students, and helps new ideas and innovative projects take shape.",
+    "workTitle": "What do we do?",
+    "work": {
+      "training": {
+        "name": "Technical Development",
+        "text": "We organise lessons, assignments and practical work so that students can grow step by step in the technology track they choose."
+      },
+      "mentorship": {
+        "name": "Mentorship",
+        "text": "We bring experienced mentors and students together, so that learning comes with direction, technical support and professional experience."
+      },
+      "projects": {
+        "name": "Real Projects",
+        "text": "We encourage students to take part in individual and team projects and to apply what they have learned to real problems."
+      },
+      "events": {
+        "name": "Events & Hackathons",
+        "text": "Hackathons, workshops, technical meetups, panel discussions and networking events strengthen students’ ties with the world of technology."
+      },
+      "career": {
+        "name": "Career & Networking",
+        "text": "We organise meetings with senior developers, company representatives, startup founders and other professionals to help students widen their professional network."
+      },
+      "community": {
+        "name": "Community & Collaboration",
+        "text": "We build an environment where exchanging ideas, supporting each other and team spirit come first. Here everyone can both learn and share what they know with others."
+      }
+    },
+    "fieldsTitle": "Our tracks",
+    "fieldsIntro": "DevTech offers opportunities to grow in different areas of technology:",
+    "fieldsNote": "In every track, students develop their knowledge with the support of mentors, practical assignments and projects.",
+    "valuesTitle": "Our values",
+    "values": {
+      "learning": {
+        "name": "Continuous Learning",
+        "text": "Learning never ends."
+      },
+      "collaboration": {
+        "name": "Collaboration",
+        "text": "We are stronger together."
+      },
+      "responsibility": {
+        "name": "Responsibility",
+        "text": "Growth takes responsibility."
+      },
+      "innovation": {
+        "name": "Innovation",
+        "text": "New ideas are where change begins."
+      },
+      "sharing": {
+        "name": "Knowledge Sharing",
+        "text": "Knowledge gains value when it is shared."
+      },
+      "community": {
+        "name": "Community First",
+        "text": "We support each other’s growth."
+      }
+    },
+    "closingTitle": "DevTech is not just a community.",
+    "closing1": "We believe that every big project starts with a small idea, and that every strong professional was once a student who decided to learn.",
+    "closing2": "Our goal at DevTech is not only to teach what is known today, but to bring together the people who will create the technology of tomorrow.",
+    "start": "Your journey starts here.",
+    "join": "Become part of DevTech."
   },
   "paths": {
     "title": "Tracks",
@@ -250,7 +334,8 @@
     "comingSoonName": "New member"
   },
   "team": {
-    "title": "Team",
+    "title": "The team behind DevTech",
+    "intro": "The people who organise the community and keep it moving.",
     "empty": "The team will be introduced here soon."
   },
   "leaderboard": {

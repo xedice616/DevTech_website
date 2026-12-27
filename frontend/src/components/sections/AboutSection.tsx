@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Section } from "@/components/ui/Section";
 
 const to = (id: string) =>
@@ -12,9 +13,13 @@ const to = (id: string) =>
     );
   };
 
-/** #about: a photo of the people and, in plain sentences, what you can do here. Each sentence links to its section. */
+/**
+ * #about: photos of the people and, in plain sentences, what you can do here. Each sentence links to its section; the
+ * mission, vision and values are on their own page (/haqqimizda).
+ */
 export function AboutSection() {
   const t = useTranslations("about");
+  const locale = useLocale();
   return (
     <Section id="about" surface="night" className="about">
       <div className="grid-12">
@@ -36,8 +41,15 @@ export function AboutSection() {
           <p>{t.rich("events", { stories: to("stories") })}</p>
           <p>{t.rich("projects", { projects: to("projects") })}</p>
           <p>{t("beginners")}</p>
+          <Link href={`/${locale}/haqqimizda`} className="link justify-self-start">
+            {t("more")}
+          </Link>
         </div>
       </div>
+      <figure className="about__hall">
+        <Image src="/images/stories/techtribe-2026-hall.jpg" alt={t("hallAlt")} width={1600} height={1066} sizes="100vw" />
+        <figcaption>{t("hallCaption")}</figcaption>
+      </figure>
     </Section>
   );
 }

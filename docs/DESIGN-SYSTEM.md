@@ -206,12 +206,14 @@ hero, FAQ, sign-up, log-in, 404. With `lines` it is a button that says the next 
 
 ### 8.3 Sections (`components/sections/`, `styles/landing.css`)
 
-- **About**: a photo and four short paragraphs that say what happens here and link to the section about it.
+- **About**: photos and four short paragraphs that say what happens here and link to the section about it. The owner's full
+  text (who, mission, vision, fields, values) is its own page, `/haqqimizda` (`styles/about.css`).
 - **Paths**: one row per direction with what it is, its technologies, its mentor and its WhatsApp group. Everything is
   visible without hovering. Links and mentors: `config/directions.ts`; names come from the team list.
 - **Projects**: names on the left, the chosen project on the right (`Tabs`), so the section keeps its size.
 - **Events**: one short line per event, five at most until "Show all"; the story and photos open in a dialog.
-- **Team**: every face, name and role at once, the lead first and larger. **Speakers**: a directory.
+- **Team** (`TeamSlices`): slanted slices, one person open at a time, the lead first; stacked rows on a phone. The owner
+  chose this over a plain portrait grid (December 2026), so keep it. **Speakers**: a directory.
 - **Ranking**: places with search; a field gets its own board once somebody has earned points in it.
 - **FAQ**: an accordion. **Contact**: how to join, a photo, and the form.
 
