@@ -21,7 +21,8 @@
     "opensInNewTab": "(yeni pəncərədə açılır)",
     "required": "məcburi",
     "close": "Bağla",
-    "loading": "Yüklənir…"
+    "loading": "Yüklənir…",
+    "languageSwitcherMenu": "Dil seçimi (menyu)"
   },
   "nav": {
     "home": "Ana səhifə",
@@ -31,7 +32,7 @@
     "mentors": "Mentorlar və spikerlər",
     "leaderboard": "Reytinq",
     "projects": "Layihələr",
-    "stories": "Hekayələr",
+    "stories": "Tədbirlər",
     "partners": "Tərəfdaşlar",
     "faq": "Sual-cavab",
     "contact": "Əlaqə"
@@ -43,7 +44,7 @@
     "mentors": "Mentorlar",
     "leaderboard": "Reytinq",
     "projects": "Layihələr",
-    "stories": "Hekayələr",
+    "stories": "Tədbirlər",
     "faq": "Sual-cavab"
   },
   "header": {
@@ -131,20 +132,19 @@
     }
   },
   "hero": {
-    "eyebrow": "DevTech · Texnologiya icması",
-    "title": "Texnologiyada öz yolunu <accent>birlikdə</accent> qur.",
-    "lead": "Texnologiyaya həvəsli tələbələrin icması — birlikdə öyrənir, real layihələr qurur və bir-birimizin yolunu işıqlandırırıq.",
-    "primaryCta": "Yolunu tap",
-    "secondaryCta": "Bizə qoşul",
-    "scrollCue": "Daxil ol",
-    "scrollCueLabel": "Növbəti bölməyə keç: Haqqımızda",
-    "skipIntro": "Keç",
-    "guideNote": "kiçik bələdçin",
-    "lightNote": "işığını tap"
+    "title": "Birlikdə öyrən, qur, parla.",
+    "together": "Birlikdə",
+    "words": {
+      "learn": "ÖYRƏN",
+      "build": "QUR",
+      "shine": "PARLA"
+    },
+    "lead": "DevTech texnologiyaya həvəsli tələbələrin icmasıdır: birlikdə <learn>öyrənir</learn>, real layihələr <build>qurur</build> və bir-birimizin yolunu <shine>işıqlandırırıq</shine>.",
+    "secondaryCta": "Yolunu tap"
   },
   "notFound": {
     "title": "Səhifə tapılmadı",
-    "body": "Axtardığınız səhifə mövcud deyil.",
+    "body": "Bu ünvanda işıq yanmır. Gəl, evə qayıdaq.",
     "back": "Ana səhifəyə qayıt"
   },
   "styleguide": {
@@ -188,37 +188,6 @@
       "curious": "Maraqlı",
       "excited": "Həyəcanlı",
       "sleepy": "Yuxulu"
-    }
-  },
-  "mascot": {
-    "label": "Bələdçi",
-    "showTip": "Bələdçinin ipucunu göstər",
-    "hideTip": "Bələdçinin ipucunu gizlət",
-    "closeTip": "İpucunu bağla",
-    "say": {
-      "home": "Salam! Mən DevTech-in kiçik bələdçisiyəm. Gəl, yolunu birlikdə tapaq.",
-      "about": "Bu, bizim hekayəmizdir. Qısa oxu, sonra davam edək.",
-      "paths": "Hansı istiqamət sənə yaxındır? Birini seç.",
-      "team": "DevTech-i quran insanlarla tanış ol.",
-      "mentors": "Sual verməkdən çəkinmə — mentorlar elə bunun üçündür.",
-      "leaderboard": "Dərslərdə fəal ol — ballar burada toplanır!",
-      "projects": "Burada nələr qurulduğuna bax.",
-      "stories": "Tədbirlər və hekayələr buradadır — qarşıdakılar əvvəldə.",
-      "partners": "Bizimlə yol gedənlər.",
-      "faq": "Sualın var? Cavabı çox güman ki, buradadır.",
-      "contact": "Bizə yazmaq istəyirsən? Doğru yerdəsən.",
-      "styleguide": "Burada dizayn sistemimizin hər parçası sərgilənir.",
-      "notFound": "Bu səhifə qaranlıqda itib. Gəl, evə yolu işıqlandırım.",
-      "cta": "Ora! Yollar o tərəfdədir.",
-      "contactCta": "Yazmaq? Əla fikirdir!",
-      "star": "Tapdın! Hər kiçik işıq vacibdir.",
-      "trackOpen": "Yaxşı seçim! Əvvəlcə bacarıqlara bax.",
-      "mentorCta": "Mentorlara burada həmişə yer var!",
-      "partnerCta": "Tərəfdaşlar çoxlarının yolunu işıqlandırır.",
-      "upcoming": "Qarşıda maraqlı bir şey var — bax!",
-      "sent": "Mesaj getdi. Tezliklə danışarıq!",
-      "pathPassion": "Sevdiyin yolu tap!",
-      "pathStart": "Səyahətin buradan başlayır!"
     }
   },
   "about": {
@@ -313,6 +282,11 @@
       "roleDescription": "karusel",
       "label": "DevTech haqqında kartlar",
       "hint": "Sürüşdür, kliklə və ya ox düymələrindən istifadə et"
+    },
+    "words": {
+      "learn": "Öyrənirik.",
+      "hack": "Sınayırıq.",
+      "projects": "Yaradırıq."
     }
   },
   "paths": {
@@ -362,7 +336,6 @@
     "empty": "İstiqamətlər tezliklə burada olacaq."
   },
   "people": {
-    "bio": "{name} haqqında",
     "linkedin": "{name} LinkedIn-də",
     "github": "{name} GitHub-da",
     "instagram": "{name} Instagram-da",
@@ -408,7 +381,11 @@
       "backendJava": "Backend Java",
       "frontend": "Frontend",
       "embedded": "Embedded"
-    }
+    },
+    "dots": "{members} üzv, {points} bal. Hər nöqtə bir üzvdür, bal yığdıqca işığı yanır.",
+    "waiting": "Hələ bal toplamayanlar",
+    "showEveryone": "Bütün {count} üzvü göstər",
+    "profile": "Profilə bax"
   },
   "mentors": {
     "eyebrow": "Təcrübədən öyrən",
@@ -446,13 +423,18 @@
     "past": "Keçmiş",
     "readMore": "Ətraflı oxu",
     "readStory": "Hekayəni oxu",
-    "readMoreFor": "Ətraflı oxu: {title}",
     "register": "Ətraflı / qeydiyyat",
     "registerNote": "Qeydiyyat xarici səhifədə aparılır.",
     "ask": "Bu tədbir haqqında soruş",
     "askSubject": "Sual: {title}",
     "emptyActivities": "Bu kateqoriyada hələ fəaliyyət yoxdur.",
-    "emptyMembers": "Hələ üzv hekayəsi yoxdur."
+    "emptyMembers": "Hələ üzv hekayəsi yoxdur.",
+    "nextNone": "Hazırda elan olunmuş tədbir yoxdur. Yenisini ilk olaraq WhatsApp kanalında paylaşırıq.",
+    "nextAnnounced": "Tədbirlərlə bağlı hər yeniliyi ilk olaraq WhatsApp kanalında paylaşırıq.",
+    "followChannel": "Kanalı izlə",
+    "certificateNote": "Tədbirdə idin? Kodunu profilində daxil et, sertifikatını yüklə.",
+    "certificateCta": "Sertifikat al",
+    "readMorePhotos": "Ətraflı, {count} şəkil"
   },
   "partners": {
     "eyebrow": "Birlikdə",
@@ -488,7 +470,7 @@
       "team": "Mesaj DevTech komandasına çatır.",
       "reply": "Sənin e-poçt ünvanına cavab yazırıq."
     },
-    "formTitle": "Bizə yaz",
+    "formTitle": "Əvvəlcə soruşmaq istəyirsən?",
     "requiredNote": "* ilə işarələnmiş xanalar mütləqdir.",
     "honeypot": "Bu xananı boş saxla",
     "submit": "Mesajı göndər",
@@ -498,13 +480,16 @@
     "sendAnother": "Yeni mesaj göndər",
     "rateLimited": "Çox sayda mesaj göndərildi. Bir az sonra yenidən cəhd et.",
     "failed": "Xəta baş verdi və mesajın göndərilmədi. Bir az sonra yenidən cəhd et.",
-    "subjectPrefilled": "Mövzunu sənin üçün doldurduq — istəsən dəyişə bilərsən."
+    "subjectPrefilled": "Mövzunu sənin üçün doldurduq — istəsən dəyişə bilərsən.",
+    "joinTitle": "Növbəti işıq sənsən.",
+    "joinBody": "Universitet e-poçtunla qeydiyyatdan keç və öz profilini yarat.",
+    "yourPlace": "sənin yerin"
   },
   "auth": {
     "registerTitle": "Qeydiyyat",
-    "registerIntro": "Universitet e-poçtunla qeydiyyatdan keç və öz profil hesabını yarat.",
+    "registerIntro": "Universitet e-poçtunla qeydiyyatdan keç: öz profilin, dərs və tədbir tarixçən, sertifikatların bir yerdə.",
     "loginTitle": "Daxil ol",
-    "loginIntro": "Hesabına daxil ol.",
+    "loginIntro": "Profilinə, iştirak tarixçənə və sertifikatlarına bax.",
     "fullName": "Ad və soyad",
     "email": "E-poçt",
     "emailHint": "Yalnız @std.beu.edu.az ünvanı qəbul olunur.",
@@ -519,7 +504,20 @@
     "haveAccount": "Artıq hesabın var?",
     "noAccount": "Hesabın yoxdur?",
     "navLogin": "Giriş",
-    "navProfile": "Profil"
+    "navProfile": "Profil",
+    "openProfile": "Profilini aç",
+    "navRegister": "Qeydiyyat",
+    "registerNote": "Hər dolu xana Lumini bir az da işıqlandırır.",
+    "loginNote": "Lumi işığını sənin üçün yanılı saxlayıb.",
+    "passwordHint": "Ən azı 6 simvol.",
+    "errors": {
+      "name": "Ad və soyadını yaz.",
+      "email": "Yalnız universitet e-poçtu ilə (@std.beu.edu.az) qeydiyyat mümkündür.",
+      "password": "Parol ən azı 6 simvol olmalıdır.",
+      "field": "Sahəni seç.",
+      "exists": "Bu e-poçt artıq qeydiyyatdan keçib. Daxil ol.",
+      "generic": "Qeydiyyat alınmadı. Bir az sonra yenidən cəhd et."
+    }
   },
   "profile": {
     "title": "Profilim",
@@ -539,11 +537,20 @@
     "saving": "Saxlanılır…",
     "saved": "Dəyişikliklər yadda saxlandı.",
     "signOut": "Çıxış",
-    "noProfile": "Bu hesaba bağlı üzv profili tapılmadı."
+    "noProfile": "Bu hesaba bağlı üzv profili tapılmadı.",
+    "memberNo": "Üzv №{no}",
+    "statPoints": "bal",
+    "statAttended": "iştirak",
+    "statPlace": "yer",
+    "backToRanking": "Reytinqə qayıt",
+    "errors": {
+      "session": "Sessiya bitib. Yenidən daxil ol.",
+      "generic": "Dəyişikliklər saxlanmadı. Yenidən cəhd et."
+    }
   },
   "certificates": {
     "sectionTitle": "Sertifikatlar",
-    "sectionIntro": "Tədbirin kodunu daxil edib sertifikatını al və yüklə.",
+    "sectionIntro": "Tədbirdə verilən kodu yaz. Sertifikatın PDF və PNG kimi hazır olacaq.",
     "codeLabel": "Tədbir kodu",
     "codePlaceholder": "məs. DEVTECH-AI-07",
     "claimCta": "Sertifikat al",
@@ -566,6 +573,41 @@
     "issued": "Verilmə tarixi",
     "downloadPdf": "PDF yüklə",
     "downloadPng": "PNG yüklə",
-    "verifyLine": "Həqiqiliyini yoxla:"
+    "verifyLine": "Həqiqiliyini yoxla:",
+    "claimTitle": "Kodun var? Sertifikatını al.",
+    "mine": "{count, plural, one {# sertifikatın var} other {# sertifikatın var}}",
+    "preparing": "Hazırlanır…",
+    "downloadFailed": "Yükləmə alınmadı. Yenidən cəhd et.",
+    "toProfile": "{name} profilinə bax"
+  },
+  "lights": {
+    "pause": "İşıqları dayandır",
+    "play": "İşıqları oynat"
+  },
+  "mascot": {
+    "speak": "Lumi ilə danış",
+    "say": {
+      "home": "Salam! Mən Lumiyəm. Buradakı hər işıq bir tələbədir.",
+      "paths": "İstiqamətini hələ seçməmisən? Aşağıda yeddisi var.",
+      "stories": "Tədbirdə olmusansa, kodunla sertifikatını al.",
+      "leaderboard": "Dərslərə gəl: hər bal işığını bir az da parladır.",
+      "faq": "Cavabı tapmadın? Bizə yaz, komanda cavab verəcək.",
+      "notFound": "Bu səhifə qaranlıqda itib. Gəl, evə yolu işıqlandırım."
+    }
+  },
+  "attendance": {
+    "title": "İştirak etdiklərin",
+    "publicTitle": "Dərslər və tədbirlər",
+    "intro": "Dərs mentor bal verəndə, tədbir isə sən kodu daxil edəndə buraya düşür.",
+    "kind": {
+      "LESSON": "Dərs",
+      "EVENT": "Tədbir"
+    },
+    "points": "+{points} bal",
+    "certificate": "Sertifikata bax",
+    "certificateFor": "Sertifikata bax: {title}",
+    "emptyOwn": "Hələ qeyd yoxdur. Qatıldığın ilk dərs və ya tədbir burada yanacaq.",
+    "emptyPublic": "Hələ qeydə alınmış dərs və ya tədbir yoxdur.",
+    "unavailable": "İştirak tarixçəsini yükləmək alınmadı. Səhifəni yenilə."
   }
 }

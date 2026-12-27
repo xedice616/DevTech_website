@@ -2,13 +2,11 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
+import { Alert } from "@/components/ui/Alert";
 import { buttonClasses } from "@/components/ui/buttonStyles";
+import { TextArea, TextField } from "@/components/ui/Field";
 import { AvatarField } from "./AvatarField";
 import { updateProfile, type ProfileState } from "./actions";
-
-const LABEL = "block text-sm font-medium text-fg";
-const INPUT =
-  "mt-1.5 w-full rounded-xl border border-line bg-transparent px-4 py-2.5 text-fg outline-none transition-colors focus:border-accent";
 
 export interface ProfileFormValues {
   major: string | null;
@@ -19,90 +17,21 @@ export interface ProfileFormValues {
   websiteUrl: string | null;
 }
 
-export function ProfileForm({ userId, initial }: { userId: string; initial: ProfileFormValues }) {
+export function ProfileForm({ userId, name, initial }: { userId: string; name: string; initial: ProfileFormValues }) {
   const t = useTranslations("profile");
   const [state, formAction, pending] = useActionState<ProfileState, FormData>(updateProfile, {});
 
   return (
     <form action={formAction} className="flex flex-col gap-5">
-      {state.error && (
-        <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600">
-          {state.error}
-        </p>
-      )}
-      {state.ok && (
-        <p role="status" className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-fg">
-          {t("saved")}
-        </p>
-      )}
-
-      <div>
-        <span className={LABEL}>{t("avatar")}</span>
-        <div className="mt-1.5">
-          <AvatarField userId={userId} initial={initial.avatarUrl} />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="major" className={LABEL}>
-          {t("major")}
-        </label>
-        <input id="major" name="major" type="text" defaultValue={initial.major ?? ""} className={INPUT} />
-      </div>
-
-      <div>
-        <label htmlFor="bio" className={LABEL}>
-          {t("bio")}
-        </label>
-        <textarea id="bio" name="bio" rows={4} defaultValue={initial.bio ?? ""} className={INPUT} />
-      </div>
-
-      <div>
-        <label htmlFor="linkedin_url" className={LABEL}>
-          LinkedIn
-        </label>
-        <input
-          id="linkedin_url"
-          name="linkedin_url"
-          type="text"
-          inputMode="url"
-          defaultValue={initial.linkedinUrl ?? ""}
-          placeholder="linkedin.com/in/…"
-          className={INPUT}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="github_url" className={LABEL}>
-          GitHub
-        </label>
-        <input
-          id="github_url"
-          name="github_url"
-          type="text"
-          inputMode="url"
-          defaultValue={initial.githubUrl ?? ""}
-          placeholder="github.com/…"
-          className={INPUT}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="website_url" className={LABEL}>
-          {t("website")}
-        </label>
-        <input
-          id="website_url"
-          name="website_url"
-          type="text"
-          inputMode="url"
-          defaultValue={initial.websiteUrl ?? ""}
-          placeholder="https://…"
-          className={INPUT}
-        />
-      </div>
-
-      <button type="submit" disabled={pending} className={buttonClasses({ className: "self-start" })}>
+      {state.error && <Alert tone="error">{t(`errors.${state.error}`)}</Alert>}
+      {state.ok && <Alert tone="success">{t("saved")}</Alert>}
+      <AvatarField userId={userId} name={name} initial={initial.avatarUrl} />
+      <TextField name="major" label={t("major")} defaultValue={initial.major ?? ""} />
+      <TextArea name="bio" label={t("bio")} rows={4} defaultValue={initial.bio ?? ""} />
+      <TextField name="linkedin_url" label="LinkedIn" inputMode="url" placeholder="linkedin.com/in/…" defaultValue={initial.linkedinUrl ?? ""} />
+      <TextField name="github_url" label="GitHub" inputMode="url" placeholder="github.com/…" defaultValue={initial.githubUrl ?? ""} />
+      <TextField name="website_url" label={t("website")} inputMode="url" placeholder="https://…" defaultValue={initial.websiteUrl ?? ""} />
+      <button type="submit" disabled={pending} className={buttonClasses({ className: "mt-1 self-start" })}>
         {pending ? t("saving") : t("save")}
       </button>
     </form>

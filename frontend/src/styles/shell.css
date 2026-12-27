@@ -1,0 +1,665 @@
+/*
+ * What every page shares: type, buttons and links, the lights, header, menu, footer and Lumi.
+ * The one shape is the logo's slant (--slant). It is always a skewed layer behind upright text.
+ */
+
+@layer components {
+  /* ---------------------------------------------------------------- type: one family, three widths */
+  .wide {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .narrow {
+    font-family: var(--font-display);
+    font-stretch: 62%;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .accent-word {
+    font-style: normal;
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 1.8vw, 2rem);
+  }
+  .sec {
+    position: relative;
+    padding-block: var(--spacing-section);
+  }
+  .lead {
+    max-width: 36rem;
+    color: var(--fg-muted);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  /* ---------------------------------------------------------------- buttons and links */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-inline: 0.35rem; /* room for the slanted corners */
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--btn-fg);
+    transition: transform var(--duration-fast) var(--ease-out-soft);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 5px;
+    transform: skewX(var(--slant));
+    background: var(--btn-bg);
+    box-shadow: inset 0 0 0 1.5px var(--btn-line, transparent);
+    transition:
+      background-color var(--duration-fast),
+      box-shadow var(--duration-fast);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .btn[aria-busy="true"] {
+    cursor: progress;
+  }
+  .btn > svg:last-child {
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .btn:hover > svg:last-child {
+    transform: translateX(3px);
+  }
+  .btn--primary {
+    --btn-bg: var(--primary);
+    --btn-fg: var(--on-primary);
+  }
+  .btn--primary:hover {
+    --btn-bg: var(--primary-hover);
+  }
+  .btn--secondary {
+    --btn-bg: transparent;
+    --btn-fg: var(--fg);
+    --btn-line: var(--line-strong);
+  }
+  .btn--secondary:hover {
+    --btn-line: var(--fg);
+    --btn-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--fg);
+  }
+  .btn--ghost:hover {
+    --btn-bg: var(--surface-muted);
+  }
+  .btn.w-full {
+    width: calc(100% - 0.7rem);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1.5px no-repeat;
+    transition: background-size 300ms var(--ease-out-soft);
+  }
+  .link:hover {
+    background-size: 0 1.5px;
+    background-position: 100% calc(50% + 0.85em);
+  }
+  .link svg {
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .link:hover svg {
+    transform: translateX(3px);
+  }
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: inherit;
+    transition: color var(--duration-fast);
+  }
+  .icon-link:hover {
+    color: var(--accent);
+  }
+
+  /* A small live signal: something on, new or in progress. */
+  .lit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+  }
+  .lit::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 12px 2px rgb(100 192 255 / 0.75);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+  }
+  .chip {
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 transparent;
+    transition:
+      color var(--duration-fast),
+      box-shadow var(--duration-fast);
+  }
+  .chip:hover {
+    color: var(--fg);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"] {
+    color: var(--accent);
+    box-shadow: inset 0 -3px var(--accent);
+  }
+  .chip small {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* ---------------------------------------------------------------- the lights */
+  .light-world {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .lights-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+  }
+  .lights-toggle:hover {
+    color: var(--fg);
+  }
+
+  /* ---------------------------------------------------------------- header: two slabs, cut on the logo's slant */
+  /* Pages other than the landing page start below the header, on the same night, so its gap never shows bare paper. */
+  .below-header {
+    padding-top: var(--header-h);
+    background: linear-gradient(var(--color-forest-950), var(--color-forest-950)) top / 100% var(--header-h) no-repeat;
+  }
+  .hd {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    background: none;
+    pointer-events: none;
+  }
+  .hd__logo,
+  .hd__bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    height: var(--header-h);
+    pointer-events: auto;
+  }
+  .hd__logo::before,
+  .hd__bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--canvas);
+    transform: skewX(var(--slant));
+  }
+  /* Never shrinks: a narrow screen takes space from the bar, not from the logo's proportions. */
+  .hd__logo {
+    flex: none;
+    padding-left: var(--spacing-gutter);
+    padding-right: 2.4rem;
+  }
+  .hd__logo::before {
+    left: -3rem;
+    transform-origin: 0 0;
+    border-bottom-right-radius: 6px;
+  }
+  .hd__logo img {
+    flex: none;
+    height: 2.15rem;
+  }
+  /* The logo file has its own near-black field. Lightening it over near-black hides the box and leaves the artwork
+     exactly as supplied. */
+  .logo {
+    mix-blend-mode: lighten;
+  }
+  .hd__bar {
+    gap: clamp(0.6rem, 1.2vw, 1.4rem);
+    padding-left: 2.2rem;
+    padding-right: var(--spacing-gutter);
+  }
+  .hd__bar::before {
+    right: -3rem;
+    transform-origin: 100% 100%;
+    border-bottom-left-radius: 6px;
+  }
+  .hd__nav ul {
+    display: flex;
+    gap: clamp(0.1rem, 0.5vw, 0.7rem);
+  }
+  .hd__nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--fg-muted);
+    transition: color var(--duration-fast);
+  }
+  .hd__nav a:hover,
+  .hd__nav a[aria-current] {
+    color: var(--fg);
+  }
+  .hd__nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: 0.15rem;
+    left: 50%;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: -0.2rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 10px 2px rgb(100 192 255 / 0.8);
+  }
+  .hd__account {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 1.2vw, 1.2rem);
+  }
+  .hd__login {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hd__login:hover {
+    color: var(--accent);
+  }
+  .hd__menu {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+  }
+  .hd__menu > span:first-child {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: end;
+  }
+  .hd__menu i {
+    display: block;
+    width: 1.6rem;
+    height: 2px;
+    background: currentColor;
+    transition: width 200ms var(--ease-out-soft);
+  }
+  .hd__menu i + i {
+    width: 1.05rem;
+  }
+  .hd__menu:hover i + i {
+    width: 1.6rem;
+  }
+  .lang {
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .lang__item {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+  }
+  .lang__item[aria-current] {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  a.lang__item:hover {
+    color: var(--fg);
+  }
+
+  /* How far down the page you are: a hairline of light along the bar's lower edge. */
+  .hd__progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hd__progress {
+      position: absolute;
+      inset: auto 0 0;
+      display: block;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      background: var(--color-signal);
+      animation: page-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes page-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .hd__nav {
+      display: none;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .hd__logo {
+      padding-right: 0.7rem;
+    }
+    .hd__logo img {
+      height: 1.75rem;
+    }
+    .hd__bar {
+      gap: 0.1rem;
+      padding-left: 0.4rem;
+    }
+    .hd__menu {
+      margin-right: -0.55rem;
+    }
+    .hd__account:not([data-signed-in]) .hd__login {
+      display: none;
+    }
+    .hd .lang__item[aria-current] {
+      display: none;
+    }
+  }
+  /* The smallest phones: the language switch is in the menu. */
+  @media (max-width: 22.4rem) {
+    .hd__bar > nav {
+      display: none;
+    }
+  }
+  /* Where the slabs nearly touch, one solid bar: a sliver of moving text between them would look like a glitch. */
+  @media (max-width: 39.99rem), (min-width: 64rem) and (max-width: 79.99rem) {
+    .hd {
+      background: var(--canvas);
+    }
+  }
+
+  /* ---------------------------------------------------------------- full-screen menu */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--fg);
+  }
+  .menu[open] {
+    animation: menu-in 320ms var(--ease-out-soft);
+  }
+  @keyframes menu-in {
+    from {
+      clip-path: polygon(100% 0, 100% 0, 100% 0, 130% 0);
+    }
+    to {
+      clip-path: polygon(-30% 0, 100% 0, 100% 130%, -30% 130%);
+    }
+  }
+  .menu__in {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.25rem;
+    min-height: 100%;
+    padding: 0 var(--spacing-gutter) 1.5rem;
+  }
+  .menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+  }
+  .menu__top img {
+    height: 2.15rem;
+  }
+  .menu__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .menu__list {
+    align-self: center;
+    columns: 2;
+    column-gap: 4rem;
+  }
+  .menu__list li {
+    break-inside: avoid;
+  }
+  .menu__list a {
+    display: block;
+    padding: 0.28em 0;
+    font-size: clamp(1.5rem, 6.2vh, 3.75rem);
+    line-height: 1.1;
+    color: var(--fg-muted);
+    transition:
+      color var(--duration-fast),
+      font-stretch 350ms var(--ease-out-soft);
+  }
+  .menu__list a:hover,
+  .menu__list a:focus-visible,
+  .menu__list a[aria-current] {
+    color: var(--fg);
+    font-stretch: 125%;
+  }
+  .menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .menu__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+  }
+  .menu__social a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+  }
+  .menu__social a:hover {
+    color: var(--fg);
+  }
+  @media (max-width: 39.99rem) {
+    .menu__list {
+      columns: 1;
+    }
+    .menu__list a {
+      padding: 0.24em 0;
+      font-size: clamp(1.35rem, 4vh, 2rem);
+    }
+    .menu__social {
+      display: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------- footer */
+  .ft {
+    padding-bottom: 1.5rem;
+  }
+  .ft__top {
+    display: grid;
+    grid-template-columns: 1.3fr 1.6fr 1.1fr;
+    gap: 2.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  .ft__brand img {
+    height: 2.9rem;
+  }
+  .ft__two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.5rem;
+  }
+  .ft__top ul a,
+  .ft__mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+    transition: color var(--duration-fast);
+  }
+  .ft__top ul a:hover,
+  .ft__mail:hover {
+    color: var(--fg);
+  }
+  .ft__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 2.5rem;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 63.99rem) {
+    .ft__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ft__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .ft__top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Lumi */
+  .lumi {
+    position: relative;
+    display: block;
+  }
+  .lumi__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: lumi-float 5s ease-in-out infinite;
+  }
+  .lumi__button {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 400ms var(--ease-out-soft);
+  }
+  .lumi__button:hover {
+    transform: translateY(-1.5%) rotate(1.5deg);
+  }
+  @keyframes lumi-float {
+    50% {
+      transform: translateY(-2.2%) rotate(-1.2deg);
+    }
+  }
+  .lumi__bubble {
+    position: absolute;
+    right: 82%;
+    bottom: 46%;
+    z-index: 6;
+    width: max-content;
+    max-width: 17rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 5px;
+    background: var(--color-white);
+    color: var(--color-ink-900);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    animation: bubble-in 260ms var(--ease-out-soft);
+  }
+  .lumi__bubble::after {
+    content: "";
+    position: absolute;
+    right: -0.85rem;
+    bottom: 0.9rem;
+    width: 1.4rem;
+    height: 1rem;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+  @keyframes bubble-in {
+    from {
+      transform: translate(0.75rem, 0.4rem);
+      opacity: 0;
+    }
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -200vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+/* The visitor paused the lights (or asked for reduced motion): nothing moves by itself. */
+[data-still] .lumi__art {
+  animation: none;
+}

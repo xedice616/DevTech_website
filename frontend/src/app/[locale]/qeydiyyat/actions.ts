@@ -5,7 +5,11 @@ import { isStudentEmail } from "@/lib/auth/domain";
 import { isMemberField } from "@/lib/members/fields";
 import { createClient } from "@/lib/supabase/server";
 
-export type RegisterState = { error?: string };
+/** Message key under `auth.errors`. */
+export type RegisterError = "name" | "email" | "password" | "field" | "exists" | "generic";
+
+/** On an error the form gets back what was typed (never the password), so nothing has to be typed twice. */
+export type RegisterState = { error?: RegisterError; values?: { fullName: string; email: string; field: string } };
 
 /**
  * Register a student account. Enforces the university email domain and a valid field server-side
@@ -17,11 +21,12 @@ export async function registerStudent(locale: string, _prev: RegisterState, form
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const field = String(formData.get("field") ?? "").trim();
+  const fail = (error: RegisterError): RegisterState => ({ error, values: { fullName, email, field } });
 
-  if (!fullName) return { error: "Ad və soyad mütləqdir." };
-  if (!isStudentEmail(email)) return { error: "Yalnız universitet e-poçtu ilə (@std.beu.edu.az) qeydiyyat mümkündür." };
-  if (password.length < 6) return { error: "Parol ən azı 6 simvol olmalıdır." };
-  if (!isMemberField(field)) return { error: "Sahə seçilməlidir." };
+  if (!fullName) return fail("name");
+  if (!isStudentEmail(email)) return fail("email");
+  if (!isMemberField(field)) return fail("field");
+  if (password.length < 6) return fail("password");
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({
@@ -31,10 +36,10 @@ export async function registerStudent(locale: string, _prev: RegisterState, form
   });
 
   if (error) {
-    if (error.code === "user_already_exists" || /already registered/i.test(error.message)) {
-      return { error: "Bu e-poçt artıq qeydiyyatdan keçib. Daxil ol." };
-    }
-    return { error: error.message };
+    if (error.code === "user_already_exists" || /already registered/i.test(error.message)) return fail("exists");
+    if (error.code === "weak_password") return fail("password");
+    console.error("Sign-up failed:", error.code ?? error.message);
+    return fail("generic");
   }
 
   redirect(`/${locale === "en" ? "en" : "az"}/profil`);

@@ -1,22 +1,27 @@
 import { useLocale, useTranslations } from "next-intl";
-import { Sticker } from "@/components/stickers/Sticker";
+import { Lumi } from "@/components/mascot/Lumi";
 import { Accordion } from "@/components/ui/Accordion";
 import { Section } from "@/components/ui/Section";
 import type { ApiResult, Faq } from "@/lib/api/types";
 import { ContactLink, SectionEmpty, SectionUnavailable } from "./shared";
 
-/**
- * #faq (UX-WIREFRAMES §10): an accordion (several panels may be open) beside a "didn't find your answer?" note
- * that leads to the contact form. Answers keep the API's line breaks.
- */
-export function FaqSection({ result, index }: { result: ApiResult<Faq[]>; index: number }) {
+/** #faq: Lumi keeps the heading company while the answers open beside it. */
+export function FaqSection({ result }: { result: ApiResult<Faq[]> }) {
   const t = useTranslations("faq");
   const pageLocale = useLocale();
   return (
-    <Section id="faq" eyebrow={t("eyebrow")} title={t("title")} surface="light" index={index} sticker="question">
-      <div className="faq">
-        {/* The firefly grows curious while the visitor browses the questions. */}
-        <div className="faq__list" data-mascot-react="curious">
+    <Section id="faq" surface="day" className="faq">
+      <div className="grid-12">
+        <div className="faq__side">
+          <div>
+            <h2 id="faq-heading" className="wide text-h1">
+              {t("title")}
+            </h2>
+            <Lumi className="faq__lumi" lines={["faq"]} sizes="14rem" />
+            <ContactLink>{t("cta")}</ContactLink>
+          </div>
+        </div>
+        <div className="faq__list">
           {!result.ok ? (
             <SectionUnavailable />
           ) : result.data.length === 0 ? (
@@ -24,23 +29,21 @@ export function FaqSection({ result, index }: { result: ApiResult<Faq[]>; index:
           ) : (
             <Accordion
               defaultOpenIds={result.data[0] ? [result.data[0].slug] : undefined}
-              items={result.data.map((item) => ({
-                id: item.slug,
-                title: <span lang={item.locale !== pageLocale ? item.locale : undefined}>{item.question}</span>,
-                content: (
-                  <p className="whitespace-pre-line" lang={item.locale !== pageLocale ? item.locale : undefined}>
-                    {item.answer}
-                  </p>
-                ),
-              }))}
+              items={result.data.map((item) => {
+                const lang = item.locale !== pageLocale ? item.locale : undefined;
+                return {
+                  id: item.slug,
+                  title: <span lang={lang}>{item.question}</span>,
+                  content: (
+                    <p className="whitespace-pre-line" lang={lang}>
+                      {item.answer}
+                    </p>
+                  ),
+                };
+              })}
             />
           )}
         </div>
-        <aside className="faq__aside">
-          <Sticker name="question" tone="ink" className="faq__sticker" />
-          <p className="faq__aside-note">{t("ctaNote")}</p>
-          <ContactLink>{t("cta")}</ContactLink>
-        </aside>
       </div>
     </Section>
   );

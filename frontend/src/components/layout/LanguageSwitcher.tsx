@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
-import { cn } from "@/lib/cn";
 import { useActiveSection } from "./ActiveSection";
 
 /** Replaces the leading locale segment: "/az/styleguide" → "/en/styleguide". */
@@ -37,16 +36,15 @@ export function LanguageSwitcher({ className, label }: {
 
   return (
     <nav aria-label={label ?? t("a11y.languageSwitcher")} className={className}>
-      <ul className="flex items-center rounded-full border border-line p-0.5 text-[0.8125rem] font-semibold tracking-wide">
+      <ul className="lang">
         {routing.locales.map((code) => {
           const current = code === locale;
           const name = t(`language.${code}`);
           const short = t(code === "az" ? "language.azShort" : "language.enShort");
-          const itemClasses = "grid min-h-11 min-w-11 place-items-center rounded-full px-2.5";
           return (
             <li key={code}>
               {current ? (
-                <span aria-current="true" className={cn(itemClasses, "bg-accent-soft text-on-accent-soft")}>
+                <span aria-current="true" className="lang__item">
                   <span aria-hidden="true">{short}</span>
                   <span className="sr-only">{t("a11y.currentLanguage", { language: name })}</span>
                 </span>
@@ -58,7 +56,7 @@ export function LanguageSwitcher({ className, label }: {
                     // The hash may have changed since render (scrolling); use the freshest value.
                     event.currentTarget.href = localizedPath(pathname, code) + clickHash();
                   }}
-                  className={cn(itemClasses, "text-fg-muted transition-colors hover:text-fg")}
+                  className="lang__item"
                 >
                   <span aria-hidden="true">{short}</span>
                   {/* The phrase is in the page language; hrefLang already tells assistive tech the target language. */}

@@ -1,14 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Alert } from "@/components/ui/Alert";
 import { buttonClasses } from "@/components/ui/buttonStyles";
+import { TextField } from "@/components/ui/Field";
 import { createClient } from "@/lib/supabase/client";
-
-const LABEL = "block text-sm font-medium text-fg";
-const INPUT =
-  "mt-1.5 w-full rounded-xl border border-line bg-transparent px-4 py-2.5 text-fg outline-none transition-colors focus:border-accent";
 
 export function LoginForm() {
   const t = useTranslations();
@@ -19,7 +17,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     setLoading(true);
@@ -37,40 +35,18 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5">
-      {error && (
-        <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-600">
-          {error}
-        </p>
-      )}
-      <div>
-        <label htmlFor="email" className={LABEL}>
-          {t("auth.email")}
-        </label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="username"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={INPUT}
-        />
-      </div>
-      <div>
-        <label htmlFor="password" className={LABEL}>
-          {t("auth.password")}
-        </label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={INPUT}
-        />
-      </div>
-      <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", fullWidth: true })}>
+      {error && <Alert tone="error">{error}</Alert>}
+      <TextField type="email" name="email" label={t("auth.email")} autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+      <TextField
+        type="password"
+        name="password"
+        label={t("auth.password")}
+        autoComplete="current-password"
+        required
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button type="submit" disabled={loading} className={buttonClasses({ size: "lg", className: "mt-2 self-start" })}>
         {loading ? t("auth.loggingIn") : t("auth.loginCta")}
       </button>
     </form>

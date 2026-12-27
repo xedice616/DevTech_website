@@ -2,7 +2,6 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Icon } from "./Icon";
 
 export interface AccordionItem {
   id: string;
@@ -14,9 +13,7 @@ export interface AccordionItem {
  * Disclosure list (FAQ). Each header is a real <button> inside a heading, with aria-expanded/aria-controls;
  * several items may be open at once. Collapsed panels stay in the DOM but `hidden`, so find-in-page still
  * works after expanding and nothing is read out while closed. `defaultOpenIds` opens some panels on first
- * render (e.g. the first FAQ). Opening a panel plays a soft entrance animation (sections.css), skipped under
- * `prefers-reduced-motion`; the `hidden` attribute still governs visibility, so closing is immediate and a11y
- * stays correct.
+ * render (e.g. the first FAQ). An open question shows a lit lamp.
  */
 export function Accordion({ items, headingLevel = 3, className, defaultOpenIds }: {
   items: AccordionItem[];
@@ -54,18 +51,10 @@ export function Accordion({ items, headingLevel = 3, className, defaultOpenIds }
                 className="group flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left text-h4 font-semibold text-fg"
               >
                 <span>{item.title}</span>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:bg-surface-muted">
-                  <Icon
-                    name="chevronDown"
-                    className={cn(
-                      "size-4.5 transition-transform duration-(--duration-base) ease-(--ease-out-soft)",
-                      expanded && "rotate-180",
-                    )}
-                  />
-                </span>
+                <span className="lamp" data-on={expanded} aria-hidden="true" />
               </button>
             </Heading>
-            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!expanded} className="accordion__panel pb-6 pr-12 text-fg-muted">
+            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!expanded} className="pb-6 pr-12 text-fg-muted">
               {item.content}
             </div>
           </div>

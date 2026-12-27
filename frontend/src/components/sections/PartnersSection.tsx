@@ -1,40 +1,28 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Section } from "@/components/ui/Section";
 import type { ApiResult, Partner, PartnerTier } from "@/lib/api/types";
-import { ContactLink, SectionEmpty, SectionUnavailable } from "./shared";
-import { PartnerMarquee } from "./PartnerMarquee";
+import { isExternalImage } from "@/lib/images";
+import { ContactLink, ExternalLink, SectionEmpty, SectionUnavailable } from "./shared";
 
 const TIERS: PartnerTier[] = ["STRATEGIC", "PARTNER", "SUPPORTER"];
 
-/**
- * #partners (UX-WIREFRAMES §9): each tier (sponsors, collaborators, supporters) is shown as a continuously
- * scrolling logo marquee — the sponsors and collaborators glide together through the section, with the strategic
- * tier on a larger row. A tier without partners is not shown; with no partners at all the section shows an
- * invitation instead. Logos link to the partner's site in a new tab when a URL is set.
- */
-export function PartnersSection({ result, index }: { result: ApiResult<Partner[]>; index: number }) {
+/** #partners: every logo as its owner made it, standing still so it can be read. Sponsors are larger. */
+export function PartnersSection({ result }: { result: ApiResult<Partner[]> }) {
   const t = useTranslations("partners");
+  const partners = result.ok ? result.data : [];
   return (
-    <Section
-      id="partners"
-      eyebrow={t("eyebrow")}
-      title={t("title")}
-      intro={t("intro")}
-      surface="subtle"
-      index={index}
-      sticker="rays"
-      action={
-        result.ok && result.data.length > 0 ? (
-          <ContactLink subject={t("subject")} mascotSay="partnerCta">
-            {t("cta")}
-          </ContactLink>
-        ) : undefined
-      }
-    >
+    <Section id="partners" surface="day" className="partners">
+      <div className="partners__top">
+        <h2 id="partners-heading" className="wide text-h2">
+          {t("title")}
+        </h2>
+        {partners.length > 0 && <ContactLink subject={t("subject")}>{t("cta")}</ContactLink>}
+      </div>
       {!result.ok ? (
         <SectionUnavailable />
-      ) : result.data.length === 0 ? (
+      ) : partners.length === 0 ? (
         <SectionEmpty
           message={t("empty")}
           action={
@@ -44,19 +32,38 @@ export function PartnersSection({ result, index }: { result: ApiResult<Partner[]
           }
         />
       ) : (
-        <div className="flex flex-col gap-12">
-          {TIERS.map((tier) => {
-            const partners = result.data.filter((p) => p.tier === tier);
-            if (partners.length === 0) return null;
-            return (
-              <div key={tier}>
-                <h3 className="tier__title">{t(`tiers.${tier}`)}</h3>
-                <PartnerMarquee partners={partners} strategic={tier === "STRATEGIC"} />
-              </div>
-            );
-          })}
-        </div>
+        TIERS.map((tier) => {
+          const list = partners.filter((partner) => partner.tier === tier);
+          if (list.length === 0) return null;
+          return (
+            <div key={tier} className="tier" data-tier={tier}>
+              <h3>{t(`tiers.${tier}`)}</h3>
+              <ul>
+                {list.map((partner) => (
+                  <li key={partner.slug}>
+                    <PartnerLogo partner={partner} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
       )}
     </Section>
+  );
+}
+
+function PartnerLogo({ partner }: { partner: Partner }) {
+  const t = useTranslations("partners");
+  const face = partner.logoUrl ? (
+    <Image src={partner.logoUrl} alt={partner.name} fill sizes="240px" unoptimized={isExternalImage(partner.logoUrl)} />
+  ) : (
+    <span className="wide text-h3">{partner.name}</span>
+  );
+  if (!partner.websiteUrl) return <span className="partner">{face}</span>;
+  return (
+    <ExternalLink href={partner.websiteUrl} label={t("visit", { name: partner.name })} className="partner">
+      {face}
+    </ExternalLink>
   );
 }

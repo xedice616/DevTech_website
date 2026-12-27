@@ -3,10 +3,15 @@ import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageShell } from "@/components/layout/PageShell";
+import { AttendanceLine } from "@/components/members/AttendanceLine";
+import { MemberPass } from "@/components/members/MemberPass";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import type { MemberField } from "@/lib/api/types";
 import { routing } from "@/i18n/routing";
+import { getAttendance, getLeaderboard } from "@/lib/content";
+import { rank } from "@/lib/members/ranking";
 import { createClient } from "@/lib/supabase/server";
 import type { MemberRow } from "@/lib/supabase/types";
 import { CertificateClaim } from "./CertificateClaim";
@@ -24,8 +29,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   if (hasLocale(routing.locales, locale)) setRequestLocale(locale);
   const t = await getTranslations("profile");
-  const tf = await getTranslations("leaderboard");
   const tc = await getTranslations("certificates");
+  const ta = await getTranslations("attendance");
 
   const supabase = await createClient();
   const {
@@ -59,76 +64,101 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   if (!user || !member) {
     return (
       <PageShell homeHref={`/${locale}`}>
-        <Container width="narrow" className="py-(--spacing-section)">
-          <div className="mx-auto max-w-md rounded-2xl border border-line bg-surface-muted p-6 sm:p-8 text-center">
-            <h1 className="font-display text-h2 font-medium">{t("title")}</h1>
-            <p className="mt-3 text-fg-muted">{t("noProfile")}</p>
-            <form action={signOutStudent.bind(null, locale)} className="mt-6">
+        <div className="surface-dark">
+          <Container className="grid min-h-[70svh] content-center justify-items-start py-(--spacing-section)">
+            <h1 className="wide text-h1">{t("title")}</h1>
+            <p className="lead mt-4">{t("noProfile")}</p>
+            <form action={signOutStudent.bind(null, locale)} className="mt-8">
               <button type="submit" className={buttonClasses({ variant: "secondary" })}>
+                {t("signOut")}
+              </button>
+            </form>
+          </Container>
+        </div>
+      </PageShell>
+    );
+  }
+
+  const [attendance, leaderboard] = await Promise.all([getAttendance(member.id, member.member_no, locale), getLeaderboard()]);
+  const community = leaderboard.ok ? leaderboard.data : [];
+  const totalPoints = community.find((m) => m.memberNo === member.member_no)?.totalPoints ?? 0;
+  const place = rank(community, [], "all").places.find((p) => p.members.some((m) => m.memberNo === member.member_no))?.place ?? null;
+  const joined = attendance.ok ? attendance.data : [];
+  const certificates = joined.filter((item) => item.certificateId);
+
+  return (
+    <PageShell homeHref={`/${locale}`}>
+      <div className="surface-dark profile">
+        <Container>
+          <div className="profile__top">
+            <MemberPass
+              member={{
+                memberNo: member.member_no,
+                fullName: member.full_name,
+                field: member.field as MemberField,
+                major: member.major,
+                avatarUrl: member.avatar_url,
+                totalPoints,
+              }}
+              attended={joined.length}
+              place={place}
+              community={community}
+            />
+            <section id="sertifikat" aria-labelledby="certificate-heading" className="claim">
+              <h2 id="certificate-heading" className="wide text-h2">
+                {tc("claimTitle")}
+              </h2>
+              <p className="mt-3 text-fg-muted">{tc("sectionIntro")}</p>
+              <CertificateClaim locale={locale} />
+              {certificates.length > 0 && (
+                <>
+                  <h3 className="mt-8 font-semibold">{tc("mine", { count: certificates.length })}</h3>
+                  <ul className="claim__mine">
+                    {certificates.map((item) => (
+                      <li key={item.id}>
+                        <Link href={`/${locale}/sertifikat/${item.certificateId}`}>
+                          <span>{item.title}</span>
+                          <Icon name="arrowRight" className="size-4.5" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+          </div>
+          <div className="profile__bar">
+            <Link href={`/${locale}/uzv/${member.member_no}`} className="link">
+              {t("viewPublic")}
+              <Icon name="arrowRight" className="size-4" />
+            </Link>
+            <form action={signOutStudent.bind(null, locale)}>
+              <button type="submit" className="link">
                 {t("signOut")}
               </button>
             </form>
           </div>
         </Container>
-      </PageShell>
-    );
-  }
+      </div>
 
-  const { data: lb } = await supabase
-    .from("leaderboard")
-    .select("total_points")
-    .eq("member_no", member.member_no)
-    .maybeSingle<{ total_points: number }>();
-  const totalPoints = lb?.total_points ?? 0;
-
-  const { data: certificates } = await supabase.rpc("get_my_certificates");
-  const dateFmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "az-Latn-AZ", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const fmtDate = (d: string | null) => (d ? dateFmt.format(new Date(d)) : "");
-
-  return (
-    <PageShell homeHref={`/${locale}`}>
-      <Container width="narrow" className="py-(--spacing-section)">
-        <div className="mx-auto max-w-xl">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h1 className="font-display text-h2 font-medium">{member.full_name}</h1>
-              <p className="mt-1 flex items-center gap-3 text-fg-muted">
-                <span>#{member.member_no}</span>
-                <span aria-hidden>·</span>
-                <span>{tf(`fields.${member.field as MemberField}`)}</span>
-              </p>
-            </div>
-            <form action={signOutStudent.bind(null, locale)}>
-              <button type="submit" className={buttonClasses({ variant: "secondary", size: "md" })}>
-                {t("signOut")}
-              </button>
-            </form>
-          </header>
-
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-line bg-surface-muted p-5">
-              <p className="font-display text-display font-medium text-accent">{totalPoints}</p>
-              <p className="mt-1 text-sm text-fg-muted">{t("totalPoints")}</p>
-            </div>
-            <Link
-              href={`/${locale}/uzv/${member.member_no}`}
-              className="flex flex-col justify-center rounded-2xl border border-line bg-surface-muted p-5 transition-colors hover:border-accent"
-            >
-              <span className="font-medium text-fg">{t("viewPublic")}</span>
-              <span className="mt-1 text-sm text-fg-muted">/uzv/{member.member_no}</span>
-            </Link>
-          </div>
-
-          <section className="mt-8 rounded-2xl border border-line bg-surface-muted p-6 sm:p-8">
-            <h2 className="font-display text-h3 font-medium">{t("editTitle")}</h2>
-            <p className="mt-1 text-sm text-fg-muted">{t("editIntro")}</p>
+      <div className="surface-light sec">
+        <Container className="grid-12 profile__main">
+          <section aria-labelledby="attendance-heading" className="profile__line">
+            <h2 id="attendance-heading" className="wide text-h1">
+              {ta("title")}
+            </h2>
+            <p className="lead mt-4">{ta("intro")}</p>
+            <AttendanceLine items={joined} empty={attendance.ok ? ta("emptyOwn") : ta("unavailable")} />
+          </section>
+          <section aria-labelledby="edit-heading" className="profile__edit surface-ice">
+            <h2 id="edit-heading" className="wide text-h3">
+              {t("editTitle")}
+            </h2>
+            <p className="mt-2 text-fg-muted">{t("editIntro")}</p>
             <div className="mt-6">
               <ProfileForm
                 userId={user.id}
+                name={member.full_name}
                 initial={{
                   major: member.major,
                   bio: member.bio,
@@ -140,41 +170,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
               />
             </div>
           </section>
-
-          <section className="mt-8 rounded-2xl border border-line bg-surface-muted p-6 sm:p-8">
-            <h2 className="font-display text-h3 font-medium">{tc("sectionTitle")}</h2>
-            <p className="mt-1 text-sm text-fg-muted">{tc("sectionIntro")}</p>
-
-            <div className="mt-6">
-              <CertificateClaim locale={locale} />
-            </div>
-
-            {certificates && certificates.length > 0 ? (
-              <ul className="mt-6 flex flex-col gap-3">
-                {certificates.map((c) => {
-                  const title =
-                    (locale === "en" ? c.title_en ?? c.title_az : c.title_az ?? c.title_en) ?? "";
-                  return (
-                    <li key={c.id}>
-                      <Link
-                        href={`/${locale}/sertifikat/${c.id}`}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent"
-                      >
-                        <span className="font-medium text-fg">{title}</span>
-                        <span className="text-sm text-fg-muted">
-                          {fmtDate(c.event_date)} · {tc("number", { no: c.cert_no })}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="mt-6 text-sm text-fg-muted">{tc("empty")}</p>
-            )}
-          </section>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </PageShell>
   );
 }

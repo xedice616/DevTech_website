@@ -1,11 +1,12 @@
 /* =====================================================================================
    DevTech design tokens (Tailwind CSS v4, CSS-first). Documented in docs/DESIGN-SYSTEM.md.
 
-   Layer 1 — palette (@theme): raw brand colours derived from the official logo
-             (near-black green background, cream "Dev", mint "Tech") plus a warm-green neutral ramp.
-   Layer 2 — semantic roles (:root / .surface-dark): what a colour is FOR (canvas, text, primary…).
-             Components use only semantic utilities (bg-canvas, text-fg, bg-primary…), so a whole
-             block switches to the dark brand surface by adding the class `surface-dark`.
+   Layer 1 — palette (@theme): raw brand colours derived from the official logo (near-black field, white "Dev",
+             blue "Tech") plus cool neutrals. The ramp names (forest, mint, cream) are historical; trust the values.
+   Layer 2 — semantic roles: what a colour is FOR (canvas, text, primary…). Components use only semantic utilities
+             (bg-canvas, text-fg, bg-primary…), so a block changes surface by adding one class. The page moves from
+             night to day and back: `surface-dark` (night) → `surface-hour` (blue hour) → `surface-ice` (dawn) →
+             `surface-light` (day) → `surface-dark`.
    Contrast of every text/background role pair is asserted in src/styles/tokens.test.ts (WCAG AA).
    ===================================================================================== */
 
@@ -43,6 +44,13 @@
   --color-cream-ink: #eaf3ff; /* text on dark surfaces */
   --color-cream-ink-muted: #a7c2e2; /* secondary text on dark surfaces */
 
+  /* The blue hour, dawn, and the small live signal. */
+  --color-hour: #0f52ba;
+  --color-hour-deep: #0b3f92;
+  --color-hour-muted: #cfe4ff;
+  --color-ice: #dfeafa;
+  --color-signal: #abe5fd;
+
   /* Ink — cool blue-grey neutrals for text and lines on light surfaces. */
   --color-ink-200: #d8e2f0;
   --color-ink-300: #b4c4da;
@@ -60,47 +68,47 @@
 
   /* ---------------------------------------------------------------- typography */
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, ui-sans-serif, sans-serif;
 
-  /* Fluid type scale: mobile (360px) → wide (1280px). */
-  --text-display: clamp(2.625rem, 1.55rem + 4.4vw, 5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.025em;
-  --text-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
-  --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
-  --text-h2--line-height: 1.14;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h3: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);
-  --text-h3--line-height: 1.25;
+  /* Fluid type scale. `huge` is used once per page at most; `h1`/`h2` open sections; `h3` titles items. */
+  --text-huge: clamp(3.1rem, 10.4vw, 11rem);
+  --text-huge--line-height: 0.94;
+  --text-display: clamp(2.6rem, 6.8vw, 7rem);
+  --text-display--line-height: 0.96;
+  --text-h1: clamp(2.35rem, 6.1vw, 6.4rem);
+  --text-h1--line-height: 0.98;
+  --text-h2: clamp(1.9rem, 3.7vw, 3.75rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: clamp(1.45rem, 2.3vw, 2.25rem);
+  --text-h3--line-height: 1.08;
   --text-h4: 1.125rem;
   --text-h4--line-height: 1.4;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.6;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.3;
   --text-eyebrow--letter-spacing: 0.14em;
 
   /* ---------------------------------------------------------------- shape & depth */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
+  /* Small radii: the shape language is the logo's slant (--slant), not the rounded box. */
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
 
-  /* Shadows are tinted with forest-950 instead of black, so they read warm on cream. */
-  --shadow-xs: 0 1px 2px rgb(5 18 12 / 0.06);
-  --shadow-sm: 0 1px 3px rgb(5 18 12 / 0.08), 0 1px 2px rgb(5 18 12 / 0.04);
-  --shadow-md: 0 10px 28px -12px rgb(5 18 12 / 0.18), 0 2px 6px -2px rgb(5 18 12 / 0.06);
-  --shadow-lg: 0 28px 56px -20px rgb(5 18 12 / 0.28), 0 6px 14px -6px rgb(5 18 12 / 0.08);
+  /* Shadows carry the brand blue; used only for things that really float. */
+  --shadow-xs: 0 1px 2px rgb(9 34 78 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(9 34 78 / 0.08), 0 1px 2px rgb(9 34 78 / 0.04);
+  --shadow-md: 0 10px 28px -12px rgb(9 34 78 / 0.18), 0 2px 6px -2px rgb(9 34 78 / 0.06);
+  --shadow-lg: 0 28px 56px -20px rgb(9 34 78 / 0.28), 0 6px 14px -6px rgb(9 34 78 / 0.08);
 
   /* ---------------------------------------------------------------- layout */
-  --container-content: 75rem; /* 1200px — page content width */
+  --container-content: 96rem; /* page content width */
   --container-prose: 45rem; /* 720px — FAQ, dialogs, long text */
   --container-narrow: 40rem; /* 640px */
-  --spacing-section: clamp(4.5rem, 2.9rem + 6.5vw, 8rem); /* vertical rhythm between sections */
-  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); /* horizontal page padding */
+  --spacing-section: clamp(4.25rem, 7.6vw, 8rem); /* vertical rhythm between sections */
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 4.5rem); /* horizontal page padding */
 
   /* ---------------------------------------------------------------- motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -108,15 +116,16 @@
 
 /* Not Tailwind namespaces — plain custom properties used by components and globals.css. */
 :root {
-  --header-h: 4rem; /* ≤ 64px on mobile (UX-WIREFRAMES §14.3) */
+  --header-h: 3.75rem;
+  --slant: -14deg; /* the logo's own angle: buttons, header slabs, plates */
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 450ms;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 40rem) {
   :root {
-    --header-h: 4.5rem;
+    --header-h: 4.25rem;
   }
 }
 
@@ -165,6 +174,52 @@
   --danger: var(--color-red-300);
   --danger-soft: var(--color-red-950);
   color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- semantic roles: the blue hour (events) */
+.surface-hour {
+  --canvas: var(--color-hour);
+  --canvas-subtle: var(--color-hour);
+  --surface: var(--color-hour-deep);
+  --surface-muted: var(--color-hour-deep);
+  --fg: var(--color-white);
+  --fg-muted: var(--color-hour-muted);
+  --fg-subtle: var(--color-hour-muted);
+  --line: rgb(255 255 255 / 0.32);
+  --line-strong: var(--color-hour-muted);
+  --primary: var(--color-white);
+  --primary-hover: var(--color-hour-muted);
+  --on-primary: var(--color-hour-deep);
+  --accent: var(--color-white);
+  --accent-soft: var(--color-hour-deep);
+  --on-accent-soft: var(--color-white);
+  --focus: var(--color-white);
+  --danger: var(--color-white);
+  --danger-soft: var(--color-hour-deep);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- semantic roles: dawn (people) */
+.surface-ice {
+  --canvas: var(--color-ice);
+  --canvas-subtle: var(--color-ice);
+  --surface: var(--color-white);
+  --surface-muted: var(--color-cream-100);
+  --fg: var(--color-ink-900);
+  --fg-muted: var(--color-ink-600);
+  --fg-subtle: var(--color-ink-600);
+  --line: rgb(16 80 159 / 0.26);
+  --line-strong: var(--color-ink-500);
+  --primary: var(--color-forest-700);
+  --primary-hover: var(--color-forest-800);
+  --on-primary: var(--color-white);
+  --accent: var(--color-forest-700);
+  --accent-soft: var(--color-white);
+  --on-accent-soft: var(--color-forest-700);
+  --focus: var(--color-forest-700);
+  --danger: var(--color-red-700);
+  --danger-soft: var(--color-red-50);
+  color-scheme: light;
 }
 
 /* Semantic utilities: bg-canvas, text-fg, border-line, bg-primary, text-on-primary, ring-focus … */

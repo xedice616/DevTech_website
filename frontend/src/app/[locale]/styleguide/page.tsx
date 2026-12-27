@@ -3,12 +3,11 @@ import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Logo } from "@/components/layout/Logo";
 import { PageShell } from "@/components/layout/PageShell";
-import { Firefly } from "@/components/mascot/Firefly";
-import { Sticker, StickerNote } from "@/components/stickers/Sticker";
+import { Lumi } from "@/components/mascot/Lumi";
 import { DialogDemo, DisclosureDemo, FormDemo } from "@/components/styleguide/Demos";
 import {
   Alert, Avatar, Badge, Button, buttonClasses, Card, CardBody, CardFooter, CardMedia, CardTitle,
-  Container, EmptyState, Eyebrow, Icon,
+  Container, EmptyState, Icon,
 } from "@/components/ui";
 import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
@@ -21,14 +20,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t("title"), robots: { index: false, follow: false } };
 }
 
-const STICKERS = ["sparkle", "arrow", "loop", "code", "cursor", "rays", "question", "underline"] as const;
-
-const GROUPS = ["brand", "colors", "typography", "spacing", "buttons", "badges", "cards", "forms", "feedback", "disclosure", "dialog", "avatars", "mascot", "stickers"] as const;
+const GROUPS = ["brand", "colors", "typography", "spacing", "buttons", "badges", "cards", "forms", "feedback", "disclosure", "dialog", "avatars", "mascot"] as const;
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-line py-14">
-      <h2 id={`${id}-title`} className="font-display text-h2 font-medium">
+      <h2 id={`${id}-title`} className="wide text-h2">
         {title}
       </h2>
       <div className="mt-8">{children}</div>
@@ -59,11 +56,10 @@ export default async function StyleGuidePage({ params }: { params: Promise<{ loc
     });
 
   return (
-    <PageShell homeHref={`/${locale}`} mascot="styleguide">
+    <PageShell homeHref={`/${locale}`}>
       <div className="surface-dark">
         <Container className="py-16 md:py-24">
-          <Eyebrow>DevTech UI</Eyebrow>
-          <h1 className="mt-4 font-display text-display font-medium">{t("styleguide.title")}</h1>
+          <h1 className="wide text-display">{t("styleguide.title")}</h1>
           <p className="mt-6 max-w-2xl text-lead text-fg-muted">{t("styleguide.intro")}</p>
           <p className="mt-4 text-sm text-fg-subtle">{t("styleguide.sampleNotice")}</p>
         </Container>
@@ -146,10 +142,10 @@ export default async function StyleGuidePage({ params }: { params: Promise<{ loc
           <Block id="typography" title={t("styleguide.sections.typography")}>
             <div className="grid gap-8">
               {[
-                ["text-display · Fraunces", "font-display text-display font-medium"],
-                ["text-h1 · Fraunces", "font-display text-h1 font-medium"],
-                ["text-h2 · Fraunces", "font-display text-h2 font-medium"],
-                ["text-h3 · Fraunces", "font-display text-h3 font-medium"],
+                ["text-display · Archivo", "wide text-display"],
+                ["text-h1 · Archivo", "wide text-h1"],
+                ["text-h2 · Archivo", "wide text-h2"],
+                ["text-h3 · Archivo", "wide text-h3"],
                 ["text-h4 · Onest 600", "text-h4 font-semibold"],
               ].map(([label, classes]) => (
                 <div key={label}>
@@ -166,8 +162,12 @@ export default async function StyleGuidePage({ params }: { params: Promise<{ loc
                 <p className="max-w-2xl">{t("styleguide.sampleLongText")}</p>
               </div>
               <div>
-                <Label>text-eyebrow</Label>
-                <Eyebrow>{t("nav.paths")}</Eyebrow>
+                <Label>62% → 92% → 125%</Label>
+                {[["learn", "62%"], ["hack", "92%"], ["projects", "125%"]].map(([word, width]) => (
+                  <p key={word} className="font-display text-h2 font-semibold tracking-tight" style={{ fontStretch: width }}>
+                    {t(`about.words.${word as "learn" | "hack" | "projects"}`)}
+                  </p>
+                ))}
               </div>
             </div>
           </Block>
@@ -337,27 +337,8 @@ export default async function StyleGuidePage({ params }: { params: Promise<{ loc
 
           {/* ------------------------------------------------------------ mascot */}
           <Block id="mascot" title={t("styleguide.sections.mascot")}>
-            <div className="surface-dark grid grid-cols-2 gap-6 rounded-xl p-6 md:grid-cols-4">
-              {(["happy", "curious", "excited", "sleepy"] as const).map((expression) => (
-                <figure key={expression} className="text-center">
-                  <Firefly expression={expression} className="mx-auto size-32" />
-                  <figcaption className="mt-2 text-sm text-fg-muted">{t(`styleguide.expressions.${expression}`)}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </Block>
-
-          {/* ------------------------------------------------------------ stickers */}
-          <Block id="stickers" title={t("styleguide.sections.stickers")}>
-            <div className="grid gap-6 md:grid-cols-2">
-              {(["dark", "light"] as const).map((surface) => (
-                <div key={surface} className={`${surface === "dark" ? "surface-dark" : "surface-light"} flex flex-wrap items-center gap-5 rounded-xl border border-line p-6`}>
-                  {STICKERS.map((name) => (
-                    <Sticker key={name} name={name} tone={surface === "dark" ? "lime" : "ink"} className="size-8" />
-                  ))}
-                  <StickerNote>{t("hero.lightNote")}</StickerNote>
-                </div>
-              ))}
+            <div className="surface-dark flex justify-center rounded-xl p-6">
+              <Lumi lines={["home", "paths", "stories", "leaderboard", "faq"]} sizes="16rem" className="mt-24 w-64" />
             </div>
           </Block>
         </div>

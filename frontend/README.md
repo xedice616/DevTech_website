@@ -21,7 +21,7 @@ npm run dev            # http://localhost:3000 → redirects to /az or /en
 | `/az`, `/en` | Landing page (skeleton) |
 | `/az/styleguide`, `/en/styleguide` | Component preview / style guide (noindex, not linked) |
 
-`npm run build` downloads the Fraunces and Onest fonts from Google Fonts **at build time** (they are then served
+`npm run build` downloads the Archivo and Onest fonts from Google Fonts **at build time** (they are then served
 from this site), so the build needs network access. There is no backend or database.
 
 ## Quality checks
@@ -61,10 +61,12 @@ frontend/
     ├── config/          sections.ts — section ids, order, nav placement
     ├── components/
     │   ├── ui/          design-system primitives (see docs/DESIGN-SYSTEM.md §5)
-    │   ├── layout/      PageShell, Header, MobileMenu, LanguageSwitcher, Footer, SkipLink, Logo, ActiveSection
-    │   ├── hero/        Hero (#home), HeroStage, scene/ (WebGL light field) — see docs/DESIGN-SYSTEM.md §8
-    │   ├── mascot/      Firefly (SVG character), MascotGuide (global guide), mascot-logic
-    │   ├── stickers/    Sticker + StickerNote (hand-drawn sticker language)
+    │   ├── layout/      PageShell, Header, SiteMenu, AccountLink, JoinLink, LanguageSwitcher, Footer, SkipLink, Logo, ActiveSection
+    │   ├── hero/        Hero (#home): words written by the members' lights — see docs/DESIGN-SYSTEM.md §8
+    │   ├── lights/      LightWorld (the canvas) and LightsToggle (pause button)
+    │   ├── mascot/      Lumi
+    │   ├── members/     MemberPass, AttendanceLine
+    │   ├── account/     AuthLayout (sign-up and log-in)
     │   ├── styleguide/  interactive demos for the style guide
     │   └── sections/    the nine content sections (About … Contact), their client parts and shared.tsx
     ├── app/api/v1/contact/  route.ts — contact form endpoint (validates, rate-limits, emails via Resend)
@@ -72,7 +74,7 @@ frontend/
     │   ├── content/     static typed bilingual site content (replaces the former content API)
     │   ├── api/         types.ts (content shapes), contact.ts (browser client for POST /api/v1/contact)
     │   └── validation/  contact.ts — contact form rules (shared by the client and the route)
-    ├── styles/          tokens.css; motion.css; mascot.css; stickers.css; sections.css
+    ├── styles/          tokens.css; shell.css (header, menu, footer, controls); landing.css; account.css
     └── test/            Vitest setup, renderIntl, axe helper
 ```
 

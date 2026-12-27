@@ -6,7 +6,7 @@ import { expectNoAxeViolations } from "@/test/axe";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { LanguageSwitcher, localizedPath } from "../LanguageSwitcher";
-import { MobileMenu } from "../MobileMenu";
+import { SiteMenu } from "../SiteMenu";
 
 const setPathname = (p: string) => ((globalThis as { __pathname?: string }).__pathname = p);
 
@@ -56,20 +56,21 @@ describe("LanguageSwitcher", () => {
 });
 
 describe("Header", () => {
-  it("landing page: in-page links, contact CTA, switcher, menu button", () => {
+  it("landing page: four in-page links, login, sign-up, menu button", () => {
     renderIntl(<Header homeHref="/az" />);
     const nav = screen.getByRole("navigation", { name: "Əsas naviqasiya" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#about", "#paths", "#team", "#mentors", "#leaderboard", "#projects", "#stories", "#faq"]);
-    expect(links.map((a) => a.textContent)).toContain("Mentorlar");
-    expect(screen.getByRole("link", { name: "Bizə yaz" })).toHaveAttribute("href", "#contact");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["#paths", "#projects", "#stories", "#leaderboard"]);
+    expect(links.map((a) => a.textContent)).toContain("Tədbirlər");
+    expect(screen.getByRole("link", { name: "Qeydiyyat" })).toHaveAttribute("href", "/az/qeydiyyat");
+    expect(screen.getByRole("link", { name: "Giriş" })).toHaveAttribute("href", "/az/giris");
     expect(screen.getByRole("link", { name: "DevTech — səhifənin əvvəlinə" })).toHaveAttribute("href", "#home");
     expect(screen.getByRole("button", { name: "Menyunu aç" })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("other pages: links point back to the landing page", () => {
     renderIntl(<Header homeHref="/en" sectionLinks={false} />, { locale: "en" });
-    expect(screen.getByRole("link", { name: "Team" })).toHaveAttribute("href", "/en#team");
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/en#projects");
     expect(screen.getByRole("link", { name: "DevTech — back to top" })).toHaveAttribute("href", "/en");
   });
 
@@ -79,10 +80,10 @@ describe("Header", () => {
   });
 });
 
-describe("MobileMenu", () => {
+describe("SiteMenu", () => {
   it("opens a modal with all sections and closes when a link is chosen", async () => {
     const user = userEvent.setup();
-    renderIntl(<MobileMenu homeHref="/az" />);
+    renderIntl(<SiteMenu homeHref="/az" />);
     const toggle = screen.getByRole("button", { name: "Menyunu aç" });
     await user.click(toggle);
 
@@ -101,7 +102,7 @@ describe("MobileMenu", () => {
 
   it("closes with the close button", async () => {
     const user = userEvent.setup();
-    renderIntl(<MobileMenu homeHref="/en" />, { locale: "en" });
+    renderIntl(<SiteMenu homeHref="/en" />, { locale: "en" });
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     await user.click(screen.getByRole("button", { name: "Close menu" }));
     expect(screen.getByRole("dialog", { hidden: true })).not.toHaveAttribute("open");

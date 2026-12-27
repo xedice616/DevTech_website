@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PageShell } from "@/components/layout/PageShell";
-import { Container } from "@/components/ui/Container";
+import { AuthLayout } from "@/components/account/AuthLayout";
 import { routing } from "@/i18n/routing";
 import { RegisterForm } from "./RegisterForm";
 
@@ -20,20 +19,21 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
   const t = await getTranslations("auth");
 
   return (
-    <PageShell homeHref={`/${locale}`}>
-      <Container width="narrow" className="py-(--spacing-section)">
-        <div className="mx-auto max-w-md rounded-2xl border border-line bg-surface-muted p-6 sm:p-8">
-          <h1 className="font-display text-h2 font-medium">{t("registerTitle")}</h1>
-          <p className="mt-2 text-fg-muted">{t("registerIntro")}</p>
-          <RegisterForm />
-          <p className="mt-6 text-center text-sm text-fg-muted">
-            {t("haveAccount")}{" "}
-            <Link href={`/${locale}/giris`} className="font-medium text-accent hover:underline">
-              {t("loginCta")}
-            </Link>
-          </p>
-        </div>
-      </Container>
-    </PageShell>
+    <AuthLayout
+      locale={locale}
+      title={t("registerTitle")}
+      intro={t("registerIntro")}
+      note={t("registerNote")}
+      footer={
+        <>
+          {t("haveAccount")}{" "}
+          <Link href={`/${locale}/giris`} className="font-semibold text-accent underline underline-offset-4">
+            {t("loginCta")}
+          </Link>
+        </>
+      }
+    >
+      <RegisterForm />
+    </AuthLayout>
   );
 }

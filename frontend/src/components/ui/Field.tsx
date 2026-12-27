@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 import { Icon } from "./Icon";
 
@@ -15,7 +15,7 @@ interface FieldFrameProps {
 }
 
 const controlClasses = cn(
-  "block w-full rounded-md border bg-surface px-4 text-base text-fg placeholder:text-fg-subtle",
+  "block w-full rounded-t-md border-0 border-b-2 bg-canvas px-4 text-base text-fg placeholder:text-fg-subtle",
   "transition-[border-color,box-shadow] duration-(--duration-fast)",
   "focus:outline-none focus-visible:outline-none focus:border-focus focus:ring-3 focus:ring-focus/25",
   "disabled:cursor-not-allowed disabled:opacity-60",
@@ -45,7 +45,7 @@ function FieldFrame({
   children,
 }: FieldFrameProps & { id: string; hintId: string; errorId: string; children: ReactNode }) {
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="text-[0.9375rem] font-semibold text-fg">
         {label}
         {required ? (
@@ -87,6 +87,30 @@ export function TextField({ id: idProp, label, hint, error, optionalLabel, requi
         className={cn(controlClasses, "min-h-12", error ? "border-danger" : "border-line-strong")}
         {...input}
       />
+    </FieldFrame>
+  );
+}
+
+export type SelectFieldProps = FieldFrameProps & Omit<SelectHTMLAttributes<HTMLSelectElement>, "className">;
+
+/** Labelled native select; options are passed as children. */
+export function SelectField({ id: idProp, label, hint, error, optionalLabel, required, className, children, ...select }: SelectFieldProps) {
+  const { id, hintId, errorId } = useFieldIds(idProp);
+  return (
+    <FieldFrame {...{ id, hintId, errorId, label, hint, error, optionalLabel, required, className }}>
+      <span className="relative block">
+        <select
+          id={id}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(hint ? hintId : undefined, error ? errorId : undefined)}
+          className={cn(controlClasses, "min-h-12 appearance-none pr-11", error ? "border-danger" : "border-line-strong")}
+          {...select}
+        >
+          {children}
+        </select>
+        <Icon name="chevronDown" className="pointer-events-none absolute right-3.5 top-1/2 size-5 -translate-y-1/2 text-fg-muted" />
+      </span>
     </FieldFrame>
   );
 }

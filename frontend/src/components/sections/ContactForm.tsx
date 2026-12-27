@@ -7,7 +7,7 @@ import { buttonClasses } from "@/components/ui/buttonStyles";
 import { TextArea, TextField } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
-import { mascotSay } from "@/components/mascot/mascot-events";
+import { Lumi } from "@/components/mascot/Lumi";
 import { sendContactMessage } from "@/lib/api/contact";
 import {
   CONTACT_FIELDS,
@@ -117,7 +117,6 @@ export function ContactForm() {
       setValues(EMPTY);
       prefilledRef.current = null;
       setPrefilled(null);
-      mascotSay("sent", "excited");
       return;
     }
     setPhase("idle");
@@ -134,17 +133,15 @@ export function ContactForm() {
   const submitting = phase === "submitting";
 
   return (
-    <div className="contact-card">
+    <div>
       <p className="sr-only" role="status" aria-live="polite">
         {announcement}
       </p>
 
       {phase === "success" ? (
-        <div className="contact-success">
-          <span className="contact-success__icon" aria-hidden="true">
-            <Icon name="check" className="size-7" />
-          </span>
-          <h3 ref={successRef} tabIndex={-1} className="font-display text-h3 font-medium outline-none">
+        <div className="flex flex-col items-start gap-4">
+          <Lumi className="w-40" sizes="10rem" />
+          <h3 ref={successRef} tabIndex={-1} className="wide text-h2 outline-none">
             {t("contact.successTitle")}
           </h3>
           <p className="text-fg-muted">{t("contact.successBody")}</p>
@@ -153,19 +150,20 @@ export function ContactForm() {
           </button>
         </div>
       ) : (
-        <form ref={formRef} noValidate onSubmit={onSubmit} className="flex flex-col gap-6" aria-labelledby="contact-form-title">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 id="contact-form-title" className="font-display text-h3 font-medium">
+        <form ref={formRef} noValidate onSubmit={onSubmit} className="flex flex-col gap-5" aria-labelledby="contact-form-title">
+          <div>
+            <h3 id="contact-form-title" className="wide text-h3">
               {t("contact.formTitle")}
             </h3>
-            <p className="text-sm text-fg-subtle">{t("contact.requiredNote")}</p>
+            <p className="mt-2.5 text-fg-muted">{t("contact.intro")}</p>
+            <p className="mt-1 text-sm text-fg-subtle">{t("contact.requiredNote")}</p>
           </div>
 
           {banner && (
             <Alert tone="error">{banner === "rateLimited" ? t("contact.rateLimited") : t("contact.failed")}</Alert>
           )}
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             <TextField
               name="fullName"
               label={t("form.fullName")}
@@ -209,7 +207,7 @@ export function ContactForm() {
             name="message"
             label={t("form.message")}
             required
-            rows={6}
+            rows={4}
             showCount
             maxLength={CONTACT_LIMITS.message.max}
             value={values.message}
@@ -229,10 +227,9 @@ export function ContactForm() {
 
           <button
             type="submit"
-            className={buttonClasses({ size: "lg", className: "w-full sm:w-auto sm:self-start" })}
+            className={buttonClasses({ size: "lg", className: "self-start" })}
             disabled={submitting}
             aria-busy={submitting || undefined}
-            data-mascot-react="excited"
           >
             {submitting ? (
               <>

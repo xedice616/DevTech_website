@@ -80,7 +80,7 @@ Verified for compatibility on 2026-12-04.
 | vitest / vite / @vitejs/plugin-react | **5.1.2** / **8.4.1** / **6.3.1** | Unit + component tests (jsdom **31.0.1**) |
 | @testing-library/react / user-event / jest-dom | **16.3.3** / **14.6.14** / **8.0.0** | |
 | axe-core | **4.14.1** | Automated accessibility checks in tests |
-| Fonts | Fraunces + Onest via `next/font/google` | Chosen for full Azerbaijani glyph coverage; see `docs/DESIGN-SYSTEM.md` §3 |
+| Fonts | Archivo + Onest via `next/font/google` | Chosen for full Azerbaijani glyph coverage; see `docs/DESIGN-SYSTEM.md` §3 |
 
 **TypeScript decision.** npm's `latest` tag is TypeScript **7.0** (the native Go compiler). Its package no
 longer exposes the classic compiler API (`exports["."]` resolves to `lib/version.cjs` only; the JS API is
@@ -394,7 +394,7 @@ Design-system phase notes (requested as "Phase 3" on 2026-12-05; it is roadmap p
 - The logo is used only on the dark brand surface (its background is baked in); an official vector/transparent variant would allow light-surface use.
 
 Hero phase notes (requested as "Phase 4" on 2026-12-05):
-- `#home` is the "Find your light" hero (`components/hero/`): a WebGL field of firefly lights with the DevTech firefly guide as its main character. Two earlier versions, the CSS-only "Orbit" and the voxel "Assembly", were rejected in review and replaced. The firefly guide (`components/mascot/`) is global: it is mounted once in `PageShell` and follows the route and section context. Sticker language: `components/stickers/`. See DESIGN-SYSTEM §8. The other nine sections are still skeletons (now numbered; #about uses the dark surface so the hero's scroll dive lands in it).
+- **Replaced in December 2026 by the "Sinxron" redesign, see DESIGN-SYSTEM §8.** `#home` was the "Find your light" hero (`components/hero/`): a WebGL field of firefly lights with the DevTech firefly guide as its main character. Two earlier versions, the CSS-only "Orbit" and the voxel "Assembly", were rejected in review and replaced. The firefly guide (`components/mascot/`) is global: it is mounted once in `PageShell` and follows the route and section context. Sticker language: `components/stickers/`. See DESIGN-SYSTEM §8. The other nine sections are still skeletons (now numbered; #about uses the dark surface so the hero's scroll dive lands in it).
 - Hero copy (`hero.*` messages) is a **draft** pending DevTech approval (PRODUCT-STRATEGY §10 Q1). No figures row — it needs verified numbers.
 - One new dependency, `three` (+ `@types/three`), justified by the WebGL scene; it is code-split and only fetched by devices that get the 3D experience. No React Three Fiber (unneeded for one draw call). Fraunces italic is now also loaded (accent phrase).
 

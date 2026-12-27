@@ -74,15 +74,14 @@ describe("Avatar", () => {
 
 describe("Section", () => {
   it("is a region named by its heading and carries the anchor id", () => {
-    render(<Section id="team" eyebrow="DevTech" title="Komanda" intro="Giriş" />);
+    render(
+      <Section id="team" surface="ice">
+        <h2 id="team-heading">Komanda</h2>
+      </Section>,
+    );
     const region = screen.getByRole("region", { name: "Komanda" });
     expect(region).toHaveAttribute("id", "team");
     expect(screen.getByRole("heading", { level: 2, name: "Komanda" })).toBeInTheDocument();
-  });
-
-  it("can render the page h1", () => {
-    render(<Section id="home" title="DevTech" headingLevel={1} />);
-    expect(screen.getByRole("heading", { level: 1, name: "DevTech" })).toBeInTheDocument();
   });
 });
 
@@ -90,7 +89,8 @@ describe("static primitives are accessible", () => {
   it("has no axe violations", async () => {
     const { container } = render(
       <main>
-        <Section id="demo" eyebrow="Eyebrow" title="Başlıq" intro="Giriş">
+        <Section id="demo" surface="day">
+          <h2 id="demo-heading">Başlıq</h2>
           <Card>
             <CardMedia />
             <CardBody>

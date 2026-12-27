@@ -1,13 +1,13 @@
 /* Admin panel — self-contained, functional styling (independent of the public site theme). */
 .adm {
-  --adm-bg: #0f1216;
-  --adm-panel: #171b21;
-  --adm-panel-2: #1e242c;
-  --adm-border: #2a323c;
-  --adm-text: #e7ecf2;
-  --adm-muted: #9aa6b2;
-  --adm-accent: #3ddc84;
-  --adm-accent-ink: #06130c;
+  --adm-bg: #05080f;
+  --adm-panel: #0a1226;
+  --adm-panel-2: #0e2142;
+  --adm-border: #1f3357;
+  --adm-text: #eaf3ff;
+  --adm-muted: #a7c2e2;
+  --adm-accent: #64c0ff;
+  --adm-accent-ink: #05080f;
   --adm-danger: #ff6b6b;
   --adm-radius: 12px;
   min-height: 100vh;

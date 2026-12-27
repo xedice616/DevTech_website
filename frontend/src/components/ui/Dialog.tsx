@@ -50,26 +50,26 @@ export function Dialog({ open, onClose, title, closeLabel, children, className }
       }}
       className={cn(
         "surface-light m-0 h-dvh max-h-none w-full max-w-none bg-surface p-0 text-fg",
-        "sm:m-auto sm:h-auto sm:max-h-[min(85dvh,52rem)] sm:w-[90vw] sm:max-w-(--container-prose) sm:rounded-2xl sm:shadow-lg",
-        "backdrop:bg-forest-950/60 backdrop:backdrop-blur-[2px]",
+        "dialog overflow-hidden open:flex sm:m-auto sm:h-fit sm:max-h-[min(88dvh,56rem)] sm:w-[92vw] sm:max-w-(--container-prose)",
+        "backdrop:bg-forest-950/75",
         className,
       )}
     >
-      <div className="flex h-full flex-col">
-        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5 sm:px-8">
-          <h2 id={titleId} className="font-display text-h3 font-medium">
+      <div className="flex min-h-0 w-full flex-1 flex-col">
+        <div className="flex items-start justify-between gap-6 px-6 pb-1 pt-6 sm:px-10 sm:pt-9">
+          <h2 id={titleId} className="wide text-h2">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-fg-muted hover:bg-surface-muted hover:text-fg"
+            className="-mr-2 grid size-11 shrink-0 place-items-center text-fg-muted hover:text-fg"
           >
             <Icon name="close" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-10 sm:pb-10">{children}</div>
       </div>
     </dialog>
   );

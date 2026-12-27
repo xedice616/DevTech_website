@@ -21,7 +21,8 @@
     "opensInNewTab": "(opens in a new tab)",
     "required": "required",
     "close": "Close",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "languageSwitcherMenu": "Language (menu)"
   },
   "nav": {
     "home": "Home",
@@ -31,7 +32,7 @@
     "mentors": "Mentors & Speakers",
     "leaderboard": "Leaderboard",
     "projects": "Projects",
-    "stories": "Stories",
+    "stories": "Events",
     "partners": "Partners",
     "faq": "FAQ",
     "contact": "Contact"
@@ -43,7 +44,7 @@
     "mentors": "Mentors",
     "leaderboard": "Leaderboard",
     "projects": "Projects",
-    "stories": "Stories",
+    "stories": "Events",
     "faq": "FAQ"
   },
   "header": {
@@ -131,20 +132,19 @@
     }
   },
   "hero": {
-    "eyebrow": "DevTech · Technology community",
-    "title": "Build your path in tech, <accent>together</accent>.",
-    "lead": "A community of students who love tech — learning together, building real projects and lighting each other's way.",
-    "primaryCta": "Find your path",
-    "secondaryCta": "Join us",
-    "scrollCue": "Enter",
-    "scrollCueLabel": "Go to the next section: About",
-    "skipIntro": "Skip",
-    "guideNote": "your little guide",
-    "lightNote": "find your light"
+    "title": "Together we learn, build and shine.",
+    "together": "Together we",
+    "words": {
+      "learn": "LEARN",
+      "build": "BUILD",
+      "shine": "SHINE"
+    },
+    "lead": "DevTech is a community of students who love tech. We <learn>learn together</learn>, <build>build real projects</build> and <shine>light the way</shine> for each other.",
+    "secondaryCta": "Find your path"
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page you're looking for doesn't exist.",
+    "body": "No light is on at this address. Let’s go home.",
     "back": "Back to home"
   },
   "styleguide": {
@@ -188,37 +188,6 @@
       "curious": "Curious",
       "excited": "Excited",
       "sleepy": "Sleepy"
-    }
-  },
-  "mascot": {
-    "label": "Guide",
-    "showTip": "Show the guide's tip",
-    "hideTip": "Hide the guide's tip",
-    "closeTip": "Close tip",
-    "say": {
-      "home": "Hi! I'm DevTech's little guide. Let's find your path together.",
-      "about": "This is our story. A quick read, then onward.",
-      "paths": "Which direction feels like you? Pick one.",
-      "team": "Meet the people building DevTech.",
-      "mentors": "Don't be shy — that's what mentors are for.",
-      "leaderboard": "Show up and shine — points add up here!",
-      "projects": "Take a look at what gets built here.",
-      "stories": "Events and stories live here — upcoming ones come first.",
-      "partners": "Those who walk the path with us.",
-      "faq": "Got a question? The answer is probably here.",
-      "contact": "Want to reach us? You're in the right place.",
-      "styleguide": "Every piece of our design system, on display.",
-      "notFound": "This page got lost in the dark. Let me light the way home.",
-      "cta": "That way! The paths are over there.",
-      "contactCta": "Writing to us? Great idea!",
-      "star": "You found it! Every little light matters.",
-      "trackOpen": "Good pick! Look at the skills first.",
-      "mentorCta": "Mentors are always welcome here!",
-      "partnerCta": "Partners light the way for many.",
-      "upcoming": "Something's coming up — take a look!",
-      "sent": "Message sent. Talk soon!",
-      "pathPassion": "Find your passion!",
-      "pathStart": "Your journey starts here!"
     }
   },
   "about": {
@@ -313,6 +282,11 @@
       "roleDescription": "carousel",
       "label": "About DevTech cards",
       "hint": "Drag, click or use the arrow keys"
+    },
+    "words": {
+      "learn": "We learn.",
+      "hack": "We experiment.",
+      "projects": "We build."
     }
   },
   "paths": {
@@ -362,7 +336,6 @@
     "empty": "Tracks will appear here soon."
   },
   "people": {
-    "bio": "About {name}",
     "linkedin": "{name} on LinkedIn",
     "github": "{name} on GitHub",
     "instagram": "{name} on Instagram",
@@ -408,7 +381,11 @@
       "backendJava": "Backend Java",
       "frontend": "Frontend",
       "embedded": "Embedded"
-    }
+    },
+    "dots": "{members} members, {points} points. Each dot is a member, and it lights up as they earn points.",
+    "waiting": "No points yet",
+    "showEveryone": "Show all {count} members",
+    "profile": "View profile"
   },
   "mentors": {
     "eyebrow": "Learn from experience",
@@ -446,13 +423,18 @@
     "past": "Past",
     "readMore": "Read more",
     "readStory": "Read the story",
-    "readMoreFor": "Read more: {title}",
     "register": "Details / register",
     "registerNote": "Registration takes place on an external page.",
     "ask": "Ask about this event",
     "askSubject": "Question about: {title}",
     "emptyActivities": "No activities in this category yet.",
-    "emptyMembers": "No member stories yet."
+    "emptyMembers": "No member stories yet.",
+    "nextNone": "No event is announced right now. The next one goes to our WhatsApp channel first.",
+    "nextAnnounced": "Everything new about our events goes to our WhatsApp channel first.",
+    "followChannel": "Follow the channel",
+    "certificateNote": "Were you there? Enter the event code in your profile and download your certificate.",
+    "certificateCta": "Get certificate",
+    "readMorePhotos": "Read more, {count} photos"
   },
   "partners": {
     "eyebrow": "Together with",
@@ -488,7 +470,7 @@
       "team": "It reaches the DevTech team.",
       "reply": "We reply to your email address."
     },
-    "formTitle": "Write to us",
+    "formTitle": "Want to ask first?",
     "requiredNote": "Fields marked * are required.",
     "honeypot": "Leave this field empty",
     "submit": "Send message",
@@ -498,13 +480,16 @@
     "sendAnother": "Send another message",
     "rateLimited": "Too many messages. Please try again later.",
     "failed": "Something went wrong and your message wasn't sent. Please try again in a little while.",
-    "subjectPrefilled": "We've filled in the subject for you — feel free to change it."
+    "subjectPrefilled": "We've filled in the subject for you — feel free to change it.",
+    "joinTitle": "The next light is you.",
+    "joinBody": "Sign up with your university email and create your profile.",
+    "yourPlace": "your place"
   },
   "auth": {
     "registerTitle": "Sign up",
-    "registerIntro": "Register with your university email and create your profile.",
+    "registerIntro": "Sign up with your university email: your profile, your lessons and events, and your certificates in one place.",
     "loginTitle": "Log in",
-    "loginIntro": "Log in to your account.",
+    "loginIntro": "See your profile, your attendance and your certificates.",
     "fullName": "Full name",
     "email": "Email",
     "emailHint": "Only @std.beu.edu.az addresses are accepted.",
@@ -519,7 +504,20 @@
     "haveAccount": "Already have an account?",
     "noAccount": "Don’t have an account?",
     "navLogin": "Log in",
-    "navProfile": "Profile"
+    "navProfile": "Profile",
+    "openProfile": "Open your profile",
+    "navRegister": "Sign up",
+    "registerNote": "Each field you fill makes Lumi brighter.",
+    "loginNote": "Lumi kept a light on for you.",
+    "passwordHint": "At least 6 characters.",
+    "errors": {
+      "name": "Enter your full name.",
+      "email": "You can only sign up with a university email (@std.beu.edu.az).",
+      "password": "The password must be at least 6 characters.",
+      "field": "Choose a field.",
+      "exists": "This email is already registered. Log in instead.",
+      "generic": "Sign-up didn’t work. Please try again in a little while."
+    }
   },
   "profile": {
     "title": "My profile",
@@ -539,11 +537,20 @@
     "saving": "Saving…",
     "saved": "Your changes have been saved.",
     "signOut": "Sign out",
-    "noProfile": "No member profile is linked to this account."
+    "noProfile": "No member profile is linked to this account.",
+    "memberNo": "Member №{no}",
+    "statPoints": "points",
+    "statAttended": "attended",
+    "statPlace": "place",
+    "backToRanking": "Back to the leaderboard",
+    "errors": {
+      "session": "Your session has ended. Log in again.",
+      "generic": "Your changes weren’t saved. Please try again."
+    }
   },
   "certificates": {
     "sectionTitle": "Certificates",
-    "sectionIntro": "Enter an event code to claim and download your certificate.",
+    "sectionIntro": "Enter the code you were given at the event. Your certificate will be ready as a PDF and a PNG.",
     "codeLabel": "Event code",
     "codePlaceholder": "e.g. DEVTECH-AI-07",
     "claimCta": "Get certificate",
@@ -566,6 +573,41 @@
     "issued": "Issued on",
     "downloadPdf": "Download PDF",
     "downloadPng": "Download PNG",
-    "verifyLine": "Verify authenticity:"
+    "verifyLine": "Verify authenticity:",
+    "claimTitle": "Have a code? Get your certificate.",
+    "mine": "{count, plural, one {# certificate} other {# certificates}}",
+    "preparing": "Preparing…",
+    "downloadFailed": "The download didn’t work. Please try again.",
+    "toProfile": "See {name}’s profile"
+  },
+  "lights": {
+    "pause": "Pause the lights",
+    "play": "Play the lights"
+  },
+  "mascot": {
+    "speak": "Talk to Lumi",
+    "say": {
+      "home": "Hi! I’m Lumi. Every light here is a student.",
+      "paths": "Haven’t picked a direction yet? There are seven below.",
+      "stories": "If you were at an event, use its code to get your certificate.",
+      "leaderboard": "Come to the lessons: every point makes your light brighter.",
+      "faq": "Didn’t find the answer? Write to us and the team will reply.",
+      "notFound": "This page got lost in the dark. Let me light the way home."
+    }
+  },
+  "attendance": {
+    "title": "What you’ve been to",
+    "publicTitle": "Lessons and events",
+    "intro": "A lesson appears here when a mentor awards points, an event when you enter its code.",
+    "kind": {
+      "LESSON": "Lesson",
+      "EVENT": "Event"
+    },
+    "points": "+{points} points",
+    "certificate": "View certificate",
+    "certificateFor": "View certificate: {title}",
+    "emptyOwn": "Nothing here yet. Your first lesson or event will light up here.",
+    "emptyPublic": "No lessons or events recorded yet.",
+    "unavailable": "The attendance history didn’t load. Refresh the page."
   }
 }

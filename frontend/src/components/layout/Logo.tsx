@@ -5,7 +5,8 @@ import { cn } from "@/lib/cn";
  * The official DevTech logo lockup (frontend/public/brand/devtech-logo-blue.png): the "D" mark + "DevTech"
  * wordmark (white + blue), used unmodified. The artwork is composited on the dark brand surface colour
  * (deep black, #05080f), so it belongs on dark brand surfaces (header, hero, footer) and is shown as a
- * flat rectangle — never circle-cropped. The file itself is never recoloured or redrawn (ARCHITECTURE §15).
+ * flat rectangle — never circle-cropped. The file itself is never recoloured or redrawn; `.logo` (shell.css) only
+ * hides the box edge against the header by blending.
  */
 const LOGO_WIDTH = 999;
 const LOGO_HEIGHT = 263;
@@ -28,7 +29,7 @@ export function Logo({ size = 40, alt, priority = false, className }: {
       height={size}
       priority={priority}
       sizes={`${width}px`}
-      className={cn("w-auto", className)}
+      className={cn("logo w-auto", className)}
     />
   );
 }

@@ -82,7 +82,7 @@ forest-900 ≈ 4.7. Changing a token that breaks a pair fails the test suite.
 
 | Family | Use | Why |
 |---|---|---|
-| **Fraunces** (variable, `opsz` + `SOFT` axes) | Headings, display, large numbers | Soft editorial serif; gives the "premium, not generic" character |
+| **Archivo** (variable, `wdth` axis 62–125%) | Headings, display, large numbers | One family with a very wide and a very narrow cut (`.wide`, `.narrow`); the change of width is the site's typographic gesture |
 | **Onest** (variable) | Body, UI, labels | Neutral, very legible grotesk |
 
 Both were chosen **after checking glyph coverage for every Azerbaijani letter** (ə Ə ğ Ğ ı İ ş Ş ç Ç ö Ö ü Ü).
@@ -180,115 +180,52 @@ Under `prefers-reduced-motion: reduce` every transition, animation and smooth sc
   and footer. Colour contrast is excluded in jsdom (no CSS engine) and covered by the token tests instead. A
   full in-browser audit (axe + Lighthouse) is Phase 6.
 
-## 8. "Find your light": hero, firefly guide, sections and stickers (Phases 4–5)
+## 8. "Sinxron" (redesign, December 2026)
 
-**Concept.** A night garden of firefly lights, and the DevTech firefly (`docs/brand/mascot-reference.png`) as a little
-guide who helps each visitor find their own light, their path in tech. The guide is the hero's main character and
-then stays with the visitor across the whole site. We chose this over two alternatives, an abstract "digital
-dimension" environment and a code/terminal lab, because it gives the brand a warm, friendly personality and one
-idea that the hero, the navigation help and the micro-interactions all share. (Two earlier hero versions were
-rejected in review: the CSS "Orbit" and the voxel "Assembly".)
+**Idea.** Every member is one real light. Alone they blink at their own pace; together they fall into step, the way
+fireflies do. The page moves through one night: night (home, about, paths, projects) → the blue hour (`surface-hour`,
+events) → dawn (`surface-ice`, team and speakers) → day (`surface-light`, ranking, partners, FAQ) → night again (join,
+footer).
 
-### 8.1 Hero (`components/hero/`)
+### 8.1 The lights (`lib/lights/`, `components/lights/`)
 
-A full-bleed WebGL light field (`scene/createLightField.ts`) has the headline set over it like a poster. The firefly
-sits large on the right on wide screens and above the copy on portrait screens (`.hero__guide`, `motion.css`), with
-hand-drawn stickers around it: a note saying "your little guide" with an arrow, sparkles, `</>` and rays. The full
-headline is in an `sr-only` span; the animated words are `aria-hidden`. A scrim keeps the copy legible.
+- One canvas (`LightWorld`) covers the viewport and ignores the pointer. `engine.ts` draws one light per member.
+- An element with `data-lights="<scene>"` is a place where the lights gather: `words` (the hero), shapes of the chosen
+  path, the dots of the ranking, the ring in the join section. `data-glyph` and `data-word` say what to show there.
+- In the hero the lights write what the community does, one word after another (`HeroWords`): ÖYRƏN, QUR, PARLA. The
+  words live in the message files (`hero.words`) and can be changed freely: the engine finds the places for the lights
+  inside the letters itself, and `stretchFor` picks a wide or narrow cut so every word fills the same width. The verb in
+  the lead that belongs to the word lights up with it.
+- The number of lights is the real member count, but no text states it, so nothing has to be edited as DevTech grows.
+  If the member list cannot be loaded, the letters are simply bright.
+- `LightsToggle` ("İşıqları dayandır") and `prefers-reduced-motion` both set `data-still` on `<html>`: lights stand in
+  place and nothing moves by itself. The engine loads after the page is usable, and everything it draws is decoration.
 
-| Input | Effect |
-|---|---|
-| Guide | Lights near the firefly brighten and swirl around it (the field reads the anchor's position) |
-| Pointer (fine) | Lights gather toward the cursor |
-| Click / tap | A ripple travels through the lights |
-| CTA hover / focus | The field gets brighter ("energy"); the guide reacts too (see 8.2) |
-| Scroll | The stage stays pinned for one screen: the copy exits, the camera dives through the field and the firefly flies forward with it (`--p`), then a veil closes onto the dark #about |
+### 8.2 Lumi (`components/mascot/Lumi.tsx`)
 
-**Quality levels** (`scene/quality.ts`, unit-tested):
+`public/mascot/lumi.png`, vector master in `docs/brand/`. Lumi only stands where a layout keeps room, never on content:
+hero, FAQ, sign-up, log-in, certificate, 404. With `lines` it is a button that says the next line. On the sign-up page
+Lumi gets brighter with each filled field.
 
-| Level | Who | What |
-|---|---|---|
-| full | precise pointer, ≥ 768px | 2,600 lights, DPR ≤ 1.75, pointer field |
-| lite | touch or < 768px | 1,100 lights, DPR ≤ 1.5, tap ripple, no hover field |
-| still | prefers-reduced-motion | field rendered once; no loop, no pinning, no scroll effects |
-| none | no WebGL, Save-Data, < 3 cores or < 2 GB memory | static night-sky composition; three.js is never downloaded |
+### 8.3 Sections (`components/sections/`, `styles/landing.css`)
 
-**Performance.** three.js (0.187) is a separate chunk, imported only after the quality check. One instanced
-billboard draw call with additive blending; all per-light motion runs in the vertex shader from a few uniforms.
-Rendering stops off-screen and in hidden tabs. Everything (including the WebGL context) is disposed on unmount. If
-the context is lost, the page falls back to the static composition.
+Each section has its own structure: words that widen on scroll (about), an index whose choice reshapes the lights
+(paths), sticky folders (projects), giant day numbers (events), slanted slices (team), a directory (speakers), a ranking
+of places with search and filters, one accordion whose sign is a lamp (FAQ), a ring with one open place (join).
+The slant of buttons, header and slices comes from the logo's "D".
 
-### 8.2 The firefly guide (`components/mascot/`)
+### 8.4 Account pages (`styles/account.css`)
 
-- **Drawing** (`Firefly.tsx`): a layered 2.5D SVG modelled on the reference, not a 3D model and not a raster in a
-  circle. It has bloom, four translucent veined wings, antennae with glowing tips, a glossy head with rim light, big
-  glassy green eyes (iris, pupil, sparkle, reflection), brows, cheeks, arms and a glowing abdomen. Gradient ids are
-  unique per instance (`useId`). It is always `aria-hidden`.
-- **Life** (`styles/mascot.css`, transform/opacity only): the wings flap (faster while flying), it breathes, the glow
-  pulses, the antennae sway, it blinks, the eyes wander, the head sways and the hands wave.
-- **Expressions:** `happy` (default), `curious` (head tilt, one brow up, "o" mouth), `excited` (fast wings, lifted
-  brows, cheering arms, big smile) and `sleepy` (half-closed lids, slow wings, after 30 s with no input).
-- **Global behaviour** (`MascotGuide.tsx`, mounted once in `PageShell`): the context is the route scene (home,
-  styleguide, notFound) plus the active section.
-  - **Position** (priority order, `MascotGuide.tsx` `target()`):
-    1. `[data-mascot-anchor="<context>"]` while that anchor's centre is on screen (the hero stage, the 404 panel,
-       the contact section's guide spot on desktop).
-    2. The footer resting spot (`[data-mascot-anchor="footer"]`, beside the logo) once it is in view, so at the end
-       of the page the guide sits in the footer instead of floating over the footer links. No tip is shown there.
-    3. An anchor that is still partly visible.
-    4. The dock: on desktop (≥1024px) the right margin at a height set per section; below 1024px (tablet and phone)
-       the bottom-right corner, like a small floating button (`mascot-logic.ts`, unit-tested).
-  - **Form tuck:** below 1024px, while an input, textarea or select has focus, the guide slides mostly off the right
-    edge (a small peek of light stays) and its tip hides, so it never covers a field or the on-screen keyboard area.
-  - **Lines from components:** `mascotSay(key, mood)` (`mascot-events.ts`) lets a section ask for a line, for
-    example when a track opens, an upcoming event is shown or the contact form is sent. Each line appears at most
-    once per session and never in quiet mode.
-  - **Motion:** a spring follows the cursor a little, and the pupils look at it.
-  - **Reactions:** add `data-mascot-react="excited|curious"` to any element to change the expression on
-    hover/focus. Add `data-mascot-say="<key>"` to show a short line (`mascot.say.*` messages).
-  - **Tips:** one short tip per context, once per session. It hides itself after 7 s and has a close button. After
-    two closes the guide stays quiet (this is remembered); clicking the firefly brings the tip back.
-- **Accessibility:** it never covers the header (z-index below it). The only controls are the firefly button
-  (labelled, `aria-pressed`) and the tip's close button. Tips are not live regions, so they never interrupt a
-  screen reader. Under reduced motion the guide does not travel, follow or animate; it simply sits in its spot.
-- **Never blocking:** the speech bubble has `pointer-events: none`, so clicks pass through it; only its close button
-  (44px hit area) is interactive. **Known limit:** while docked, a tip can briefly cover the edge of content for up
-  to 7 s; it cannot block a click.
+- `MemberPass`: the member's card, with one dot per member and theirs lit. Used on `/profil` and `/uzv/[no]`.
+- `AttendanceLine`: the lessons and events a member attended. Lessons are their positive point awards, grouped by day;
+  events are the certificates they claimed with an event code. Built by `lib/members/attendance.ts`.
+- Certificate: `sertifikat/[id]/certificate.ts` builds one SVG string for the page, the PNG and the PDF.
 
-### 8.3 Section language (`components/sections/`, `styles/sections.css`, Phase 5)
+### 8.5 Rules worth remembering
 
-The nine content sections share one editorial vocabulary instead of a uniform card grid:
-
-- **Surfaces alternate** light (cream) and dark (forest): About, Projects and Contact sit on the dark surface.
-- **About:** a display-size lead paragraph with a hand-written annotation, a numbered "learn / build / grow" list
-  and an audience ribbon.
-- **Paths:** expandable track cards (one open at a time; the open card spans the row) with a three-dot level meter
-  that always has a text label.
-- **People:** portrait cards with initials when there is no photo; link icons only for links that exist.
-- **Projects:** "specimen plates": a monogram plate when there is no cover image, status dot, year and up to three
-  technologies; details open in a dialog.
-- **Stories:** activities and member stories in tabs; activities get a calendar date block, type filter chips
-  (`aria-pressed`) and are split into Upcoming (computed from the date on the server) and Past.
-- **Partners:** grouped by tier, strategic tiles larger; a name plate when there is no logo.
-- **FAQ:** accordion with a sticky "didn't find your answer?" note.
-- **Contact:** three "what happens next" steps beside a paper card form with a tape strip.
-- **States:** every data section has an empty state and a "temporarily unavailable" state; one failed endpoint
-  only affects its own section.
-- **Contact links** (`ContactLink`) jump to `#contact` and can pre-fill the subject (`data-contact-subject`); a
-  subject the visitor already typed is never overwritten.
-
-### 8.4 Sticker language (`components/stickers/`, `styles/stickers.css`)
-
-Hand-drawn marks on a 32×32 grid, all with the same stroke: `sparkle`, `arrow`, `loop`, `code`, `cursor`, `rays`,
-`question` and `underline`. They come in four tones (lime, mint, ink, cream). `StickerNote` is a tilted Fraunces
-italic annotation. Stickers are decoration only (`aria-hidden`). Each section heading carries one sticker
-(`Section sticker`) that wiggles when the section is hovered. The footer hides a small star easter egg that the
-guide reacts to.
-
-**Page motion** (`styles/motion.css`, transform/opacity only): staggered headline entrance (masked word rise),
-section headings reveal on scroll, large outlined section numerals (`Section index`) drift with scroll — the page
-reads as a sequence of layers. Scroll-linked CSS uses `animation-timeline: view()` inside `@supports`. Resting styles
-are always the final visible state; under `prefers-reduced-motion: reduce` every effect is off.
+- Format dates with `lib/format.ts` and sort names with `lib/az-sort.ts`. Some browsers have no Azerbaijani date or
+  alphabet data, so `Intl` and `localeCompare(…, "az")` give different results on the server and in the browser.
+- `<html data-scroll-behavior="smooth">` must stay: without it a change of page scrolls to the bottom.
 
 ## 9. Style guide page
 

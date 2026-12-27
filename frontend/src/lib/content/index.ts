@@ -1,3 +1,4 @@
+import { type Attendance, buildAttendance } from "@/lib/members/attendance";
 import type {
   ActivityType,
   ApiResult,
@@ -291,6 +292,34 @@ export async function getPublicProfile(memberNo: number): Promise<ApiResult<Publ
       websiteUrl: data.website_url,
       totalPoints: data.total_points ?? 0,
     },
+  };
+}
+
+// ---------------------------------------------------------------------------- Attendance
+
+/**
+ * The lessons and events a member took part in, for their profile. Read from the public views only: lessons from the
+ * points history, events from claimed certificates (never the events table, whose codes stay secret).
+ */
+export async function getAttendance(memberId: string, memberNo: number, lang: string): Promise<ApiResult<Attendance[]>> {
+  const locale = toLocale(lang);
+  const supabase = await createClient();
+  const [awards, certificates] = await Promise.all([
+    supabase.from("point_log").select("id, points, reason, awarded_at, field").eq("member_id", memberId),
+    supabase.from("certificate_public").select("id, title_az, title_en, event_date, issued_at").eq("member_no", memberNo),
+  ]);
+  if (awards.error || certificates.error) return { ok: false };
+  return {
+    ok: true,
+    data: buildAttendance(
+      awards.data.map((r) => ({ id: r.id, points: r.points, reason: r.reason, awardedAt: r.awarded_at, field: r.field as MemberField | null })),
+      certificates.data.map((c) => ({
+        id: c.id,
+        eventTitle: pick(locale, c.title_az, c.title_en) ?? c.title_az ?? c.title_en ?? "",
+        eventDate: c.event_date,
+        issuedAt: c.issued_at,
+      })),
+    ),
   };
 }
 

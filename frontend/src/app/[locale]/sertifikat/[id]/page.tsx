@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import { routing } from "@/i18n/routing";
 import { getCertificate } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 import { CertificateView } from "./CertificateView";
 
 type Params = { locale: string; id: string };
@@ -30,12 +33,8 @@ export default async function CertificatePage({ params }: { params: Promise<Para
 
   const t = await getTranslations("certificates");
 
-  const dateFmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "az-Latn-AZ", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  const dateText = dateFmt.format(new Date(c.eventDate ?? c.issuedAt));
+  const issued = formatDate(c.issuedAt.slice(0, 10), locale) ?? "";
+  const dateText = formatDate(c.eventDate, locale) ?? issued;
 
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
@@ -43,26 +42,21 @@ export default async function CertificatePage({ params }: { params: Promise<Para
 
   return (
     <PageShell homeHref={`/${locale}`}>
-      <Container width="narrow" className="py-(--spacing-section)">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-5 flex items-center gap-2 text-sm font-medium text-accent">
-            <span aria-hidden>✓</span>
-            <span>{t("verifiedTitle")}</span>
+      <div className="surface-dark certificate">
+        <Container>
+          <div className="certificate__head">
+            <h1 className="wide text-h2">{t("verifiedTitle")}</h1>
+            <p className="text-fg-muted">
+              {t("number", { no: c.certNo })}. {t("issued")}: {issued}
+            </p>
           </div>
-          <CertificateView
-            data={{
-              fullName: c.fullName,
-              eventTitle: c.eventTitle,
-              dateText,
-              certNo: c.certNo,
-              verifyUrl,
-            }}
-          />
-          <p className="mt-4 text-sm text-fg-muted">
-            {t("issued")}: {dateFmt.format(new Date(c.issuedAt))} · {t("number", { no: c.certNo })}
-          </p>
-        </div>
-      </Container>
+          <CertificateView data={{ fullName: c.fullName, eventTitle: c.eventTitle, dateText, certNo: c.certNo, verifyUrl }} />
+          <Link href={`/${locale}/uzv/${c.memberNo}`} className="link mt-8">
+            {t("toProfile", { name: c.fullName })}
+            <Icon name="arrowRight" className="size-4" />
+          </Link>
+        </Container>
+      </div>
     </PageShell>
   );
 }

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type ProfileState = { error?: string; ok?: boolean };
+/** `error` is a message key under `profile.errors`. */
+export type ProfileState = { error?: "session" | "generic"; ok?: boolean };
 
 /** Normalize an optional URL field: trim, drop if empty, prefix https:// when a scheme is missing. */
 function normalizeUrl(raw: FormDataEntryValue | null): string | null {
@@ -23,7 +24,7 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessiya bitib. Yenidən daxil ol." };
+  if (!user) return { error: "session" };
 
   const bio = String(formData.get("bio") ?? "").trim() || null;
   const major = String(formData.get("major") ?? "").trim() || null;
@@ -40,7 +41,10 @@ export async function updateProfile(_prev: ProfileState, formData: FormData): Pr
     })
     .eq("user_id", user.id);
 
-  if (error) return { error: error.message };
+  if (error) {
+    console.error("Profile update failed:", error.code ?? error.message);
+    return { error: "generic" };
+  }
 
   revalidatePath("/az/profil");
   revalidatePath("/en/profil");

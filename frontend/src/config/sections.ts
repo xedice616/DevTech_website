@@ -1,19 +1,22 @@
 /**
- * The single source of truth for the ten landing-page sections: order, anchor ids and navigation placement
- * (INFORMATION-ARCHITECTURE §3). Anchors are language-independent. Labels live in messages under `nav.<id>`.
+ * The single source of truth for the landing-page sections: order, anchor ids and navigation placement. Anchors are
+ * language-independent. Labels live in messages under `nav.<id>`.
+ *
+ * The order tells one story, from night to day and back: who we are, what you can learn, what gets built, what happens,
+ * who is here, who supports it, and the open place at the end.
  */
 export const SECTIONS = [
   { id: "home", inHeader: false },
-  { id: "about", inHeader: true },
+  { id: "about", inHeader: false },
   { id: "paths", inHeader: true },
-  { id: "team", inHeader: true },
-  { id: "mentors", inHeader: true },
-  { id: "leaderboard", inHeader: true },
   { id: "projects", inHeader: true },
   { id: "stories", inHeader: true },
-  { id: "partners", inHeader: false }, // reachable by scroll, mobile menu and footer
-  { id: "faq", inHeader: true },
-  { id: "contact", inHeader: false }, // header shows it as the Contact button instead
+  { id: "team", inHeader: false },
+  { id: "mentors", inHeader: false },
+  { id: "leaderboard", inHeader: true },
+  { id: "partners", inHeader: false },
+  { id: "faq", inHeader: false },
+  { id: "contact", inHeader: false },
 ] as const;
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
