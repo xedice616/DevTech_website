@@ -44,7 +44,7 @@
   --color-cream-ink: #eaf3ff; /* text on dark surfaces */
   --color-cream-ink-muted: #a7c2e2; /* secondary text on dark surfaces */
 
-  /* The blue hour, dawn, and the small live signal. */
+  /* The events' blue, the people's light blue, and the highlight on dark surfaces. */
   --color-hour: #0f52ba;
   --color-hour-deep: #0b3f92;
   --color-hour-muted: #cfe4ff;
@@ -88,7 +88,7 @@
   --text-eyebrow--letter-spacing: 0.14em;
 
   /* ---------------------------------------------------------------- shape & depth */
-  /* Small radii: the shape language is the logo's slant (--slant), not the rounded box. */
+  /* Small radii: corners are nearly square; only buttons are slanted (--slant). */
   --radius-sm: 0.1875rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.375rem;
@@ -105,7 +105,7 @@
   --container-content: 96rem; /* page content width */
   --container-prose: 45rem; /* 720px — FAQ, dialogs, long text */
   --container-narrow: 40rem; /* 640px */
-  --spacing-section: clamp(4.25rem, 7.6vw, 8rem); /* vertical rhythm between sections */
+  --spacing-section: clamp(3.75rem, 6.2vw, 6.5rem); /* vertical rhythm between sections */
   --spacing-gutter: clamp(1.25rem, 4.4vw, 4.5rem); /* horizontal page padding */
 
   /* ---------------------------------------------------------------- motion */
@@ -115,7 +115,7 @@
 /* Not Tailwind namespaces — plain custom properties used by components and globals.css. */
 :root {
   --header-h: 3.75rem;
-  --slant: -14deg; /* the logo's own angle: buttons, header slabs, plates */
+  --slant: -14deg; /* the logo's own angle: buttons */
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 450ms;

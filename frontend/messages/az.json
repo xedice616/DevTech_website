@@ -1,12 +1,12 @@
 {
   "metadata": {
     "siteName": "DevTech",
-    "title": "DevTech — Texnologiya icması",
-    "description": "Öyrənmək, layihələr qurmaq və mentorlarla birlikdə inkişaf etmək üçün bir araya gələn icma."
+    "title": "DevTech | Tələbə texnologiya icması",
+    "description": "Bakı Mühəndislik Universitetində tələbə texnologiya icması: mentorlarla dərslər, komanda layihələri, tədbirlər və sertifikatlar."
   },
   "a11y": {
     "skipToContent": "Əsas məzmuna keç",
-    "homeLink": "DevTech — səhifənin əvvəlinə",
+    "homeLink": "DevTech, səhifənin əvvəlinə",
     "logoAlt": "DevTech loqosu",
     "mainNavigation": "Əsas naviqasiya",
     "mobileNavigation": "Mobil naviqasiya",
@@ -27,7 +27,7 @@
   "nav": {
     "home": "Ana səhifə",
     "about": "Haqqımızda",
-    "paths": "Yolunu tap",
+    "paths": "İstiqamətlər",
     "team": "Komanda",
     "mentors": "Mentorlar və spikerlər",
     "leaderboard": "Reytinq",
@@ -39,7 +39,7 @@
   },
   "navShort": {
     "about": "Haqqımızda",
-    "paths": "Yolunu tap",
+    "paths": "İstiqamətlər",
     "team": "Komanda",
     "mentors": "Mentorlar",
     "leaderboard": "Reytinq",
@@ -139,12 +139,12 @@
       "build": "QUR",
       "shine": "PARLA"
     },
-    "lead": "DevTech texnologiyaya həvəsli tələbələrin icmasıdır: birlikdə <learn>öyrənir</learn>, real layihələr <build>qurur</build> və bir-birimizin yolunu <shine>işıqlandırırıq</shine>.",
-    "secondaryCta": "Yolunu tap"
+    "lead": "Bakı Mühəndislik Universitetində tələbə texnologiya icması. Burada mentorların dərslərinə gəlir, komanda ilə layihə qurur və tədbirlərdə iştirak edirsən.",
+    "secondaryCta": "İstiqamətlərə bax"
   },
   "notFound": {
     "title": "Səhifə tapılmadı",
-    "body": "Bu ünvanda işıq yanmır. Gəl, evə qayıdaq.",
+    "body": "Ünvan səhv yazılıb və ya səhifə silinib.",
     "back": "Ana səhifəyə qayıt"
   },
   "styleguide": {
@@ -191,111 +191,19 @@
     }
   },
   "about": {
-    "eyebrow": "DevTech haqqında",
-    "title": "Biz sadəcə öyrənmirik. Birlikdə <accent>yaradırıq</accent>.",
-    "intro": "DevTech texnologiyaya maraq göstərən tələbələri bir araya gətirən, ideyaların layihələrə, öyrənməyin isə real təcrübəyə çevrildiyi tələbə icmasıdır.",
-    "who": {
-      "kicker": "Kimik biz",
-      "title": "Bir icmadan daha artığı.",
-      "body": "DevTech müxtəlif bilik və təcrübə səviyyəsinə malik tələbələrin bir-birindən öyrəndiyi, öz ideyalarını sınadığı və birlikdə inkişaf etdiyi bir mühit yaradır.",
-      "body2": "Burada əsas məqsəd yalnız proqramlaşdırma öyrənmək deyil. Biz komanda ilə işləməyi, problemlərə yaradıcı yanaşmağı, ideyaları həyata keçirməyi və bilikləri paylaşmağı təşviq edirik.",
-      "body3": "İnanırıq ki, hər kəsin paylaşacağı bir təcrübəsi, öyrənəcəyi yeni bir bacarığı və inkişaf etdirə biləcəyi bir ideyası var.",
-      "principle": "Uğur vəd etmirik — inkişaf üçün mühit təqdim edirik."
-    },
-    "do": {
-      "kicker": "Nə edirik",
-      "title": "Öyrənirik. Sınayırıq. Yaradırıq.",
-      "items": {
-        "learn": {
-          "title": "Texniki öyrənmə",
-          "body": "Üzvlər müxtəlif texnologiya istiqamətlərini kəşf edir, bilik mübadiləsi aparır və praktiki təcrübə ilə öyrənir."
-        },
-        "hack": {
-          "title": "Hackathon və Ideathon-lar",
-          "body": "Komandalar ideyalar üzərində işləyir, problemləri həll edir və konsepsiyaları prototip və layihələrə çevirir."
-        },
-        "workshops": {
-          "title": "Seminarlar",
-          "body": "Texnologiyaların, alətlərin və real tətbiqlərin birlikdə araşdırıldığı praktiki sessiyalar."
-        },
-        "mentorship": {
-          "title": "Mentorluq və spiker görüşləri",
-          "body": "Sahə mütəxəssisləri ilə tanış olmaq, sual vermək, istiqamət almaq və real təcrübədən öyrənmək imkanı."
-        },
-        "projects": {
-          "title": "Birgə layihələr",
-          "body": "Fərqli texniki sahələrdən tələbələr birlikdə işləyir, məsuliyyəti bölüşür və ideyalarını inkişaf etdirir."
-        },
-        "community": {
-          "title": "İcma və networking",
-          "body": "Üzvlərin resurs və imkanları bölüşdüyü, bir-birinə dəstək olduğu, daim əlaqədə olan bir mühit."
-        }
-      }
-    },
-    "values": {
-      "kicker": "Dəyərlər",
-      "title": "Bizi birləşdirən dəyərlər.",
-      "items": {
-        "together": "Birlikdə inkişaf",
-        "openKnowledge": "Açıq bilik paylaşımı",
-        "practical": "Praktiki öyrənmə",
-        "team": "Komanda ruhu",
-        "initiative": "Yaradıcılıq və təşəbbüs",
-        "learnFromMistakes": "Səhvlərdən öyrənmək"
-      }
-    },
-    "cards": {
-      "who": {
-        "title": "Kimik biz",
-        "body": "Fərqli bilik və təcrübə səviyyəsindən tələbələrin bir-birindən öyrənib birlikdə inkişaf etdiyi icma."
-      },
-      "mission": {
-        "title": "Missiyamız",
-        "body": "Yalnız kod yazmaq deyil — komanda işi, yaradıcı həll, ideyaları reallaşdırmaq və bilik paylaşımı."
-      },
-      "do": {
-        "title": "Nə edirik",
-        "body": "Öyrənirik, sınayırıq, yaradırıq: texnologiya istiqamətlərini praktiki təcrübə ilə kəşf edirik."
-      },
-      "learn": {
-        "title": "Birlikdə öyrənirik",
-        "body": "Seminarlar, mentorluq və spiker görüşlərində sahə mütəxəssislərindən öyrənir, istiqamət alırıq."
-      },
-      "build": {
-        "title": "Real layihələr qururuq",
-        "body": "Hackathon və birgə layihələrdə ideyalar prototiplərə və real məhsullara çevrilir."
-      },
-      "values": {
-        "title": "Dəyərlərimiz",
-        "body": "Birlikdə inkişaf, açıq bilik, praktiki öyrənmə, komanda ruhu, təşəbbüs və səhvlərdən öyrənmək."
-      },
-      "vision": {
-        "title": "Vizyonumuz",
-        "body": "Uğur vəd etmirik — inkişaf üçün mühit təqdim edirik. Hər kəsin bölüşəcək təcrübəsi var."
-      }
-    },
-    "carousel": {
-      "prev": "Əvvəlki kart",
-      "next": "Növbəti kart",
-      "goTo": "{title} kartına keç",
-      "status": "{current} / {total}",
-      "roleDescription": "karusel",
-      "label": "DevTech haqqında kartlar",
-      "hint": "Sürüşdür, kliklə və ya ox düymələrindən istifadə et"
-    },
-    "words": {
-      "learn": "Öyrənirik.",
-      "hack": "Sınayırıq.",
-      "projects": "Yaradırıq."
-    }
+    "title": "Nə edirik",
+    "lessons": "Bir <paths>istiqamət</paths> seçir və onun WhatsApp qrupuna qoşulursan. Dərslərdə fəal iştiraka görə mentorlar bal verir, ballar <ranking>reytinqdə</ranking> görünür.",
+    "events": "InfoDay, TechTribe və Tech MeetUp kimi <stories>tədbirlər</stories> keçiririk. Tədbirdə verilən kodu profilinə yazanda sertifikatını PDF və ya PNG kimi yükləyirsən.",
+    "projects": "Üzvlər komandalarda <projects>layihələr</projects> hazırlayır. Hazırda avtobusun doluluğunu göstərən, boş park yeri tapan və dərs materialını səsə çevirən tətbiqlər üzərində işləyirlər.",
+    "beginners": "Qoşulmaq üçün proqramlaşdırma bilmək lazım deyil.",
+    "photoAlt": "Tələbələr masa ətrafında birlikdə selfi çəkir",
+    "photoCaption": "Tech MeetUp, 8 dekabr 2026"
   },
   "paths": {
-    "eyebrow": "Yolunu tap",
-    "title": "Hansı istiqamət <accent>sənindir</accent>?",
-    "intro": "Maraqlandığın istiqaməti seç və onun WhatsApp qrupuna qoşularaq icmaya qatıl.",
+    "title": "İstiqamətlər",
+    "intro": "Birini seç və onun WhatsApp qrupuna qoşul.",
     "join": "Qoşul",
     "comingSoon": "Tezliklə",
-    "openGroup": "{title} — WhatsApp qrupuna qoşul",
     "directions": {
       "backendPython": {
         "title": "Backend Python",
@@ -303,15 +211,15 @@
       },
       "backendJava": {
         "title": "Backend Java",
-        "description": "Java və Spring Boot ilə etibarlı backend sistemləri."
+        "description": "Java və Spring Boot ilə server tərəfi."
       },
       "frontend": {
         "title": "Frontend",
-        "description": "Müasir, responsiv veb interfeyslər qur."
+        "description": "Telefonda və kompüterdə işləyən veb interfeyslər."
       },
       "embedded": {
         "title": "Embedded Systems",
-        "description": "Mikrokontrollerlər və aparat-proqram həlləri."
+        "description": "Mikrokontrollerlər və onları idarə edən proqramlar."
       },
       "aiml": {
         "title": "AI / ML",
@@ -322,24 +230,17 @@
         "description": "iOS və Android üçün mobil tətbiqlər."
       },
       "uxui": {
-        "title": "UX / UI Designer",
+        "title": "UX / UI Dizayn",
         "description": "İstifadəçi təcrübəsi və interfeys dizaynı."
       }
     },
-    "levelLabel": "Səviyyə",
-    "show": "Ətraflı göstər",
-    "hide": "Gizlət",
-    "skillsTitle": "Qazanacağın bacarıqlar",
-    "techTitle": "Texnologiyalar",
-    "askCta": "Bu istiqamətlə bağlı sualın var?",
-    "askSubject": "İstiqamətlə bağlı sual: {title}",
-    "empty": "İstiqamətlər tezliklə burada olacaq."
+    "mentor": "Mentor: {names}"
   },
   "people": {
     "linkedin": "{name} LinkedIn-də",
     "github": "{name} GitHub-da",
     "instagram": "{name} Instagram-da",
-    "website": "{name} — veb sayt",
+    "website": "{name}, veb sayt",
     "details": "Ətraflı",
     "detailsFor": "Ətraflı: {name}",
     "showMore": "Davamını oxu",
@@ -349,31 +250,21 @@
     "comingSoonName": "Yeni üzv"
   },
   "team": {
-    "eyebrow": "İnsanlar",
-    "title": "DevTech-in arxasındakı komanda",
-    "intro": "İcmanı təşkil edən və onu irəli aparan insanlar.",
+    "title": "Komanda",
     "empty": "Komanda tezliklə burada təqdim olunacaq."
   },
   "leaderboard": {
-    "eyebrow": "Reytinq",
     "title": "Üzvlərin reytinqi",
-    "intro": "Mentorlarımız dərslərdə fəal iştiraka görə ballar verir. Həm ümumi, həm də sahələr üzrə sıralama.",
+    "intro": "Dərsdə fəal iştiraka görə mentor bal verir. Adın üzərinə basanda balın nəyə görə verildiyini görürsən.",
     "all": "Hamısı",
     "rank": "Yer",
-    "name": "Ad",
     "field": "Sahə",
-    "points": "Bal",
     "empty": "Bu sahədə hələ üzv yoxdur.",
     "emptyAll": "Hələ heç bir bal verilməyib.",
-    "showAll": "Hamısını göstər",
     "showLess": "Yığ",
-    "details": "Ətraflı",
     "major": "İxtisas",
     "search": "Tələbə axtar…",
     "noResults": "Tələbə tapılmadı.",
-    "statMembers": "üzv",
-    "statPoints": "bal paylandı",
-    "statLessons": "dərs keçildi",
     "pointsUnit": "bal",
     "fields": {
       "aiml": "AI / ML",
@@ -382,45 +273,31 @@
       "frontend": "Frontend",
       "embedded": "Embedded"
     },
-    "dots": "{members} üzv, {points} bal. Hər nöqtə bir üzvdür, bal yığdıqca işığı yanır.",
     "waiting": "Hələ bal toplamayanlar",
     "showEveryone": "Bütün {count} üzvü göstər",
     "profile": "Profilə bax"
   },
   "mentors": {
-    "eyebrow": "Təcrübədən öyrən",
     "title": "Mentorlar və spikerlər",
-    "intro": "Vaxtını və təcrübəsini icma ilə bölüşən mütəxəssislər.",
     "cta": "Mentor və ya spiker olmaq istəyirsən?",
     "subject": "Mentorluq / çıxış",
     "empty": "Mentorlar və spikerlər tezliklə burada təqdim olunacaq."
   },
   "projects": {
-    "eyebrow": "Üzvlərin qurduqları",
-    "title": "İcmamızın <accent>layihələri</accent>",
-    "intro": "İdeyadan real həllərə. Üzvlərimizin yaratdığı texnoloji məhsullar və innovativ təşəbbüslər.",
-    "details": "Ətraflı bax",
-    "detailsFor": "Ətraflı bax: {title}",
+    "title": "Layihələr",
     "problemTitle": "Problem",
     "solutionTitle": "Həll",
-    "stageTitle": "İnkişaf mərhələsi",
     "techTitle": "Texnologiyalar",
     "repo": "Mənbə kodu",
     "live": "Canlı versiya",
-    "more": "+{count}",
     "empty": "Layihələr tezliklə burada olacaq."
   },
   "stories": {
-    "eyebrow": "Tədbirlər və hekayələr",
-    "title": "İcmada nələr baş verir",
-    "intro": "Seminarlar, hakatonlar, görüşlər — və onların arxasındakı üzvlərin hekayələri.",
-    "tabsLabel": "Hekayə növü",
-    "activities": "İcma fəaliyyətləri",
+    "title": "Tədbirlər",
     "members": "Üzv hekayələri",
     "filterLabel": "Fəaliyyətləri növə görə süz",
     "all": "Hamısı",
     "upcoming": "Qarşıdakı",
-    "past": "Keçmiş",
     "readMore": "Ətraflı bax",
     "showAll": "Hamısını göstər ({count})",
     "readStory": "Hekayəni oxu",
@@ -429,7 +306,6 @@
     "ask": "Bu tədbir haqqında soruş",
     "askSubject": "Sual: {title}",
     "emptyActivities": "Bu kateqoriyada hələ fəaliyyət yoxdur.",
-    "emptyMembers": "Hələ üzv hekayəsi yoxdur.",
     "nextNone": "Hazırda elan olunmuş tədbir yoxdur. Yenisini ilk olaraq WhatsApp kanalında paylaşırıq.",
     "nextAnnounced": "Tədbirlərlə bağlı hər yeniliyi ilk olaraq WhatsApp kanalında paylaşırıq.",
     "followChannel": "Kanalı izlə",
@@ -437,40 +313,26 @@
     "certificateCta": "Sertifikat al"
   },
   "partners": {
-    "eyebrow": "Birlikdə",
     "title": "Tərəfdaşlar",
-    "intro": "DevTech-ə və onun üzvlərinə dəstək olan təşkilatlar.",
     "tiers": {
       "STRATEGIC": "Sponsorlar",
       "PARTNER": "Əməkdaşlar",
       "SUPPORTER": "Dəstəkçilər"
     },
-    "visit": "{name} — veb sayt",
-    "pause": "Loqoların hərəkətini dayandır",
-    "play": "Loqoların hərəkətini oynat",
+    "visit": "{name}, veb sayt",
     "cta": "Tərəfdaş ol",
     "subject": "Tərəfdaşlıq",
     "empty": "DevTech ilə tərəfdaşlıq maraqlıdır?",
     "emptyCta": "Bizə yaz"
   },
   "faq": {
-    "eyebrow": "Suallar",
     "title": "Tez-tez verilən suallar",
     "cta": "Birbaşa bizdən soruş",
-    "ctaNote": "cavabını tapmadın?",
     "empty": "Suallar və cavablar tezliklə burada olacaq."
   },
   "contact": {
-    "eyebrow": "Əlaqə",
-    "title": "Gəl <accent>danışaq</accent>.",
-    "intro": "İstiqamətlə bağlı sual, çıxış ideyası və ya tərəfdaşlıq təklifi — bizə yaz. Cavabı e-poçtla göndəririk.",
-    "stepsTitle": "Sonra nə olur",
-    "steps": {
-      "send": "Bu forma ilə mesaj göndərirsən.",
-      "team": "Mesaj DevTech komandasına çatır.",
-      "reply": "Sənin e-poçt ünvanına cavab yazırıq."
-    },
-    "formTitle": "Əvvəlcə soruşmaq istəyirsən?",
+    "intro": "İstiqamətlə bağlı sual, çıxış ideyası və ya tərəfdaşlıq təklifi üçün. Cavabı e-poçtla göndəririk.",
+    "formTitle": "Bizə yaz",
     "requiredNote": "* ilə işarələnmiş xanalar mütləqdir.",
     "honeypot": "Bu xananı boş saxla",
     "submit": "Mesajı göndər",
@@ -480,10 +342,11 @@
     "sendAnother": "Yeni mesaj göndər",
     "rateLimited": "Çox sayda mesaj göndərildi. Bir az sonra yenidən cəhd et.",
     "failed": "Xəta baş verdi və mesajın göndərilmədi. Bir az sonra yenidən cəhd et.",
-    "subjectPrefilled": "Mövzunu sənin üçün doldurduq — istəsən dəyişə bilərsən.",
-    "joinTitle": "Növbəti işıq sənsən.",
-    "joinBody": "Universitet e-poçtunla qeydiyyatdan keç və öz profilini yarat.",
-    "yourPlace": "sənin yerin"
+    "subjectPrefilled": "Mövzunu özümüz yazdıq, istəsən dəyiş.",
+    "joinTitle": "DevTech-ə qoşul",
+    "joinBody": "Universitet e-poçtunla (@std.beu.edu.az) qeydiyyatdan keç. Ballarını, qatıldığın dərs və tədbirləri, sertifikatlarını öz profilində görəcəksən.",
+    "photoAlt": "Altı tələbə InfoDay zalında yan-yana dayanıb",
+    "photoCaption": "InfoDay, 17 noyabr 2026"
   },
   "auth": {
     "registerTitle": "Qeydiyyat",
@@ -491,6 +354,7 @@
     "loginTitle": "Daxil ol",
     "loginIntro": "Profilinə, iştirak tarixçənə və sertifikatlarına bax.",
     "fullName": "Ad və soyad",
+    "fullNameHint": "Reytinqdə varsansa, adını oradakı kimi yaz.",
     "email": "E-poçt",
     "emailHint": "Yalnız @std.beu.edu.az ünvanı qəbul olunur.",
     "field": "Sahə",
@@ -507,8 +371,6 @@
     "navProfile": "Profil",
     "openProfile": "Profilini aç",
     "navRegister": "Qeydiyyat",
-    "registerNote": "Hər dolu xana Lumini bir az da işıqlandırır.",
-    "loginNote": "Lumi işığını sənin üçün yanılı saxlayıb.",
     "passwordHint": "Ən azı 6 simvol.",
     "errors": {
       "name": "Ad və soyadını yaz.",
@@ -574,7 +436,7 @@
     "downloadPdf": "PDF yüklə",
     "downloadPng": "PNG yüklə",
     "verifyLine": "Həqiqiliyini yoxla:",
-    "claimTitle": "Kodun var? Sertifikatını al.",
+    "claimTitle": "Tədbir sertifikatı",
     "mine": "{count, plural, one {# sertifikatın var} other {# sertifikatın var}}",
     "preparing": "Hazırlanır…",
     "downloadFailed": "Yükləmə alınmadı. Yenidən cəhd et.",
@@ -587,12 +449,12 @@
   "mascot": {
     "speak": "Lumi ilə danış",
     "say": {
-      "home": "Salam! Mən Lumiyəm. Buradakı hər işıq bir tələbədir.",
-      "paths": "İstiqamətini hələ seçməmisən? Aşağıda yeddisi var.",
-      "stories": "Tədbirdə olmusansa, kodunla sertifikatını al.",
-      "leaderboard": "Dərslərə gəl: hər bal işığını bir az da parladır.",
-      "faq": "Cavabı tapmadın? Bizə yaz, komanda cavab verəcək.",
-      "notFound": "Bu səhifə qaranlıqda itib. Gəl, evə yolu işıqlandırım."
+      "home": "Salam, mən Lumiyəm, DevTech-in maskotu. Buradakı işıqların sayı üzvlərin sayı qədərdir.",
+      "paths": "İstiqamət seçməmisənsə, aşağıda hər birinin qısa izahı var.",
+      "stories": "Tədbirdə olmusansa, kodunu profilinə yaz və sertifikatını yüklə.",
+      "leaderboard": "Dərslərdə fəal ol, mentorlar buna görə bal verir.",
+      "faq": "Cavabı tapmadın? Bizə yaz, e-poçtla cavab veririk.",
+      "notFound": "Bu səhifə yoxdur. Ana səhifədən davam edək."
     }
   },
   "attendance": {
@@ -606,7 +468,7 @@
     "points": "+{points} bal",
     "certificate": "Sertifikata bax",
     "certificateFor": "Sertifikata bax: {title}",
-    "emptyOwn": "Hələ qeyd yoxdur. Qatıldığın ilk dərs və ya tədbir burada yanacaq.",
+    "emptyOwn": "Hələ qeyd yoxdur. Qatıldığın dərs və tədbirlər burada görünəcək.",
     "emptyPublic": "Hələ qeydə alınmış dərs və ya tədbir yoxdur.",
     "unavailable": "İştirak tarixçəsini yükləmək alınmadı. Səhifəni yenilə."
   }

@@ -55,7 +55,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<Pa
       <div className="surface-dark profile">
         <Container>
           <div className={cn("profile__top", !p.bio && !hasLinks && "profile__top--solo")}>
-            <MemberPass member={p} attended={attendance.ok ? attendance.data.length : 0} place={place} community={community} />
+            <MemberPass member={p} attended={attendance.ok ? attendance.data.length : 0} place={place} />
             {(p.bio || hasLinks) && (
               <div className="profile__about">
                 {p.bio && <p className="whitespace-pre-line text-lead">{p.bio}</p>}
@@ -82,14 +82,13 @@ export default async function PublicProfilePage({ params }: { params: Promise<Pa
       <div className="surface-light sec">
         <Container>
           <section aria-labelledby="attendance-heading" className="profile__line profile__line--wide">
-            <h2 id="attendance-heading" className="wide text-h1">
+            <h2 id="attendance-heading" className="wide text-h2">
               {ta("publicTitle")}
             </h2>
             <AttendanceLine items={attendance.ok ? attendance.data : []} empty={attendance.ok ? ta("emptyPublic") : ta("unavailable")} />
           </section>
           <Link href={`/${locale}#leaderboard`} className="link mt-10">
             {t("backToRanking")}
-            <Icon name="arrowRight" className="size-4" />
           </Link>
         </Container>
       </div>

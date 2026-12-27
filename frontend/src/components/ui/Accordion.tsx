@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Icon } from "./Icon";
 
 export interface AccordionItem {
   id: string;
@@ -13,7 +14,7 @@ export interface AccordionItem {
  * Disclosure list (FAQ). Each header is a real <button> inside a heading, with aria-expanded/aria-controls;
  * several items may be open at once. Collapsed panels stay in the DOM but `hidden`, so find-in-page still
  * works after expanding and nothing is read out while closed. `defaultOpenIds` opens some panels on first
- * render (e.g. the first FAQ). An open question shows a lit lamp.
+ * render (e.g. the first FAQ).
  */
 export function Accordion({ items, headingLevel = 3, className, defaultOpenIds }: {
   items: AccordionItem[];
@@ -51,7 +52,7 @@ export function Accordion({ items, headingLevel = 3, className, defaultOpenIds }
                 className="group flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left text-h4 font-semibold text-fg"
               >
                 <span>{item.title}</span>
-                <span className="lamp" data-on={expanded} aria-hidden="true" />
+                <Icon name="chevronDown" className={cn("size-5 shrink-0 text-fg-muted transition-transform duration-(--duration-fast)", expanded && "rotate-180")} />
               </button>
             </Heading>
             <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!expanded} className="pb-6 pr-12 text-fg-muted">

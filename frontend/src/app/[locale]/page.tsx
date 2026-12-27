@@ -34,9 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * The landing page. It moves from night through the blue hour into day and back to night, and the community's lights
- * (one per member, LightWorld) travel down it with the visitor. Each section receives its own `ApiResult`, so one
- * failed request never takes the others down.
+ * The landing page. The community's lights (one per member, LightWorld) write the words in the hero and stay there.
+ * Each section receives its own `ApiResult`, so one failed request never takes the others down.
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -65,7 +64,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />}
       <Hero lights={members > 0} />
       <AboutSection />
-      <PathsSection />
+      <PathsSection team={team} />
       <ProjectsSection result={projects} />
       <StoriesSection result={stories} />
       <TeamSection result={team} />

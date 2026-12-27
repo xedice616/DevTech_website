@@ -1,13 +1,7 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
-
-/** Renders `<accent>…</accent>` in a section title. */
-export function accentRich(chunks: ReactNode) {
-  return <em className="accent-word">{chunks}</em>;
-}
 
 /** A section whose request failed: neutral message, the rest of the page is unaffected. */
 export function SectionUnavailable() {
@@ -38,7 +32,6 @@ export function ContactLink({
   return (
     <a href="#contact" onClick={onClick} data-contact-subject={subject} className={cn("link", className)}>
       {children}
-      <Icon name="arrowRight" className="size-4" />
     </a>
   );
 }

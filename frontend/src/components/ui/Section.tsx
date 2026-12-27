@@ -4,7 +4,7 @@ import { Container } from "./Container";
 
 export type SectionSurface = "night" | "dusk" | "hour" | "ice" | "day";
 
-/** The page's light, from night to day. Each surface sets the colour roles for everything inside it. */
+/** From the darkest to the lightest. Each surface sets the colour roles for everything inside it. */
 const SURFACES: Record<SectionSurface, string> = {
   night: "surface-dark",
   dusk: "surface-dark bg-canvas-subtle",

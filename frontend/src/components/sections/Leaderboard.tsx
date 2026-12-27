@@ -26,6 +26,8 @@ export function Leaderboard({ entries, log, locale }: { entries: LeaderboardEntr
 
   const { places, waiting } = useMemo(() => rank(entries, log, board), [entries, log, board]);
   const earners = (field: MemberField) => new Set(log.filter((l) => l.field === field).map((l) => l.memberId)).size;
+  /** A field gets its own board once somebody has earned points in it. */
+  const boards = MEMBER_FIELDS.filter((field) => earners(field) > 0);
 
   const needle = query.trim().toLocaleLowerCase("az");
   const matches = (member: RankedMember) =>
@@ -48,7 +50,7 @@ export function Leaderboard({ entries, log, locale }: { entries: LeaderboardEntr
   return (
     <>
       <div role="group" aria-label={t("field")} className="chips">
-        {(["all", ...MEMBER_FIELDS] as const).map((key) => (
+        {(["all", ...boards] as const).map((key) => (
           <button
             key={key}
             type="button"
@@ -143,7 +145,6 @@ function Member({ member, history, open, panelId, locale, onToggle }: {
         )}
         <Link href={`/${locale}/uzv/${member.memberNo}`} className="link">
           {t("profile")}
-          <Icon name="arrowRight" className="size-4" />
         </Link>
       </div>
     </li>

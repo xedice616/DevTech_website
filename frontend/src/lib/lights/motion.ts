@@ -1,5 +1,5 @@
 /**
- * One switch for everything on the site that moves by itself (the lights, Lumi). Off when the visitor asks for reduced
+ * One switch for everything on the site that moves by itself (the lights in the hero, short transitions). Off when the visitor asks for reduced
  * motion or presses "Pause the lights" (WCAG 2.2.2); the choice is remembered on this device. CSS reads the
  * `data-still` attribute on <html>, scripts read `isStill()`.
  */

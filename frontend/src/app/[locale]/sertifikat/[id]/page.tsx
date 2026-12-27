@@ -6,7 +6,6 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageShell } from "@/components/layout/PageShell";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import { routing } from "@/i18n/routing";
 import { getCertificate } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -53,7 +52,6 @@ export default async function CertificatePage({ params }: { params: Promise<Para
           <CertificateView data={{ fullName: c.fullName, eventTitle: c.eventTitle, dateText, certNo: c.certNo, verifyUrl }} />
           <Link href={`/${locale}/uzv/${c.memberNo}`} className="link mt-8">
             {t("toProfile", { name: c.fullName })}
-            <Icon name="arrowRight" className="size-4" />
           </Link>
         </Container>
       </div>

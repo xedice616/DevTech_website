@@ -15,7 +15,6 @@ export function MentorsSection({ result }: { result: ApiResult<Person[]> }) {
           <h2 id="mentors-heading" className="wide text-h2">
             {t("title")}
           </h2>
-          <p className="lead mt-4">{t("intro")}</p>
           <ContactLink subject={t("subject")} className="mt-3">
             {t("cta")}
           </ContactLink>

@@ -7,7 +7,6 @@ import { AttendanceLine } from "@/components/members/AttendanceLine";
 import { MemberPass } from "@/components/members/MemberPass";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 import type { MemberField } from "@/lib/api/types";
 import { routing } from "@/i18n/routing";
 import { getAttendance, getLeaderboard } from "@/lib/content";
@@ -102,7 +101,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
               }}
               attended={joined.length}
               place={place}
-              community={community}
             />
             <section id="sertifikat" aria-labelledby="certificate-heading" className="claim">
               <h2 id="certificate-heading" className="wide text-h2">
@@ -118,7 +116,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
                       <li key={item.id}>
                         <Link href={`/${locale}/sertifikat/${item.certificateId}`}>
                           <span>{item.title}</span>
-                          <Icon name="arrowRight" className="size-4.5" />
                         </Link>
                       </li>
                     ))}
@@ -130,7 +127,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           <div className="profile__bar">
             <Link href={`/${locale}/uzv/${member.member_no}`} className="link">
               {t("viewPublic")}
-              <Icon name="arrowRight" className="size-4" />
             </Link>
             <form action={signOutStudent.bind(null, locale)}>
               <button type="submit" className="link">
@@ -144,7 +140,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       <div className="surface-light sec">
         <Container className="grid-12 profile__main">
           <section aria-labelledby="attendance-heading" className="profile__line">
-            <h2 id="attendance-heading" className="wide text-h1">
+            <h2 id="attendance-heading" className="wide text-h2">
               {ta("title")}
             </h2>
             <p className="lead mt-4">{ta("intro")}</p>

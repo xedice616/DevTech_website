@@ -1,6 +1,6 @@
 /*
- * What every page shares: type, buttons and links, the lights, header, menu, footer and Lumi.
- * The one shape is the logo's slant (--slant). It is always a skewed layer behind upright text.
+ * What every page shares: type, buttons and links, the hero's lights, header, menu, footer and Lumi.
+ * Buttons carry the logo's slant (--slant), as a skewed layer behind upright text. Everything else is square.
  */
 
 @layer components {
@@ -18,9 +18,6 @@
     font-weight: 600;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-  }
-  .accent-word {
-    font-style: normal;
   }
   .grid-12 {
     display: grid;
@@ -131,6 +128,15 @@
   .link:hover svg {
     transform: translateX(3px);
   }
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.25em;
+  }
+  .text-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
   .icon-link {
     display: grid;
     place-items: center;
@@ -141,23 +147,6 @@
   }
   .icon-link:hover {
     color: var(--accent);
-  }
-
-  /* A small live signal: something on, new or in progress. */
-  .lit {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 600;
-  }
-  .lit::before {
-    content: "";
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 12px 2px rgb(100 192 255 / 0.75);
   }
 
   .chips {
@@ -211,7 +200,7 @@
     color: var(--fg);
   }
 
-  /* ---------------------------------------------------------------- header: two slabs, cut on the logo's slant */
+  /* ---------------------------------------------------------------- header */
   /* Pages other than the landing page start below the header, on the same night, so its gap never shows bare paper. */
   .below-header {
     padding-top: var(--header-h);
@@ -223,37 +212,19 @@
     z-index: 50;
     display: flex;
     justify-content: space-between;
-    background: none;
-    pointer-events: none;
+    border-bottom: 1px solid var(--line);
   }
   .hd__logo,
   .hd__bar {
-    position: relative;
-    isolation: isolate;
     display: flex;
     align-items: center;
     height: var(--header-h);
-    pointer-events: auto;
-  }
-  .hd__logo::before,
-  .hd__bar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--canvas);
-    transform: skewX(var(--slant));
   }
   /* Never shrinks: a narrow screen takes space from the bar, not from the logo's proportions. */
   .hd__logo {
     flex: none;
     padding-left: var(--spacing-gutter);
     padding-right: 2.4rem;
-  }
-  .hd__logo::before {
-    left: -3rem;
-    transform-origin: 0 0;
-    border-bottom-right-radius: 6px;
   }
   .hd__logo img {
     flex: none;
@@ -268,11 +239,6 @@
     gap: clamp(0.6rem, 1.2vw, 1.4rem);
     padding-left: 2.2rem;
     padding-right: var(--spacing-gutter);
-  }
-  .hd__bar::before {
-    right: -3rem;
-    transform-origin: 100% 100%;
-    border-bottom-left-radius: 6px;
   }
   .hd__nav ul {
     display: flex;
@@ -294,17 +260,10 @@
   .hd__nav a[aria-current] {
     color: var(--fg);
   }
-  .hd__nav a[aria-current]::after {
-    content: "";
-    position: absolute;
-    bottom: 0.15rem;
-    left: 50%;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-left: -0.2rem;
-    border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 10px 2px rgb(100 192 255 / 0.8);
+  .hd__nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
   }
   .hd__account {
     display: flex;
@@ -369,29 +328,6 @@
     color: var(--fg);
   }
 
-  /* How far down the page you are: a hairline of light along the bar's lower edge. */
-  .hd__progress {
-    display: none;
-  }
-  @supports (animation-timeline: scroll()) {
-    .hd__progress {
-      position: absolute;
-      inset: auto 0 0;
-      display: block;
-      height: 2px;
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      background: var(--color-signal);
-      animation: page-progress linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-  @keyframes page-progress {
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   @media (max-width: 63.99rem) {
     .hd__nav {
       display: none;
@@ -424,13 +360,6 @@
       display: none;
     }
   }
-  /* Where the slabs nearly touch, one solid bar: a sliver of moving text between them would look like a glitch. */
-  @media (max-width: 39.99rem), (min-width: 64rem) and (max-width: 79.99rem) {
-    .hd {
-      background: var(--canvas);
-    }
-  }
-
   /* ---------------------------------------------------------------- full-screen menu */
   .menu {
     width: 100%;
@@ -444,14 +373,11 @@
     color: var(--fg);
   }
   .menu[open] {
-    animation: menu-in 320ms var(--ease-out-soft);
+    animation: menu-in 200ms ease-out;
   }
   @keyframes menu-in {
     from {
-      clip-path: polygon(100% 0, 100% 0, 100% 0, 130% 0);
-    }
-    to {
-      clip-path: polygon(-30% 0, 100% 0, 100% 130%, -30% 130%);
+      opacity: 0;
     }
   }
   .menu__in {
@@ -492,15 +418,12 @@
     font-size: clamp(1.5rem, 6.2vh, 3.75rem);
     line-height: 1.1;
     color: var(--fg-muted);
-    transition:
-      color var(--duration-fast),
-      font-stretch 350ms var(--ease-out-soft);
+    transition: color var(--duration-fast);
   }
   .menu__list a:hover,
   .menu__list a:focus-visible,
   .menu__list a[aria-current] {
     color: var(--fg);
-    font-stretch: 125%;
   }
   .menu__foot {
     display: flex;
@@ -602,7 +525,6 @@
     display: block;
     width: 100%;
     height: auto;
-    animation: lumi-float 5s ease-in-out infinite;
   }
   .lumi__button {
     display: block;
@@ -612,11 +534,6 @@
   }
   .lumi__button:hover {
     transform: translateY(-1.5%) rotate(1.5deg);
-  }
-  @keyframes lumi-float {
-    50% {
-      transform: translateY(-2.2%) rotate(-1.2deg);
-    }
   }
   .lumi__bubble {
     position: absolute;
@@ -657,9 +574,4 @@
     height: 1px;
     overflow: hidden;
   }
-}
-
-/* The visitor paused the lights (or asked for reduced motion): nothing moves by itself. */
-[data-still] .lumi__art {
-  animation: none;
 }

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { JoinLink } from "@/components/layout/JoinLink";
 import { LightsToggle } from "@/components/lights/LightsToggle";
@@ -7,17 +6,7 @@ import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
 import { HeroWords } from "./HeroWords";
 
-/** The three things the community does together; each word's verb in the lead lights up with it (landing.css). */
-const VERBS = ["learn", "build", "shine"] as const;
-
-const verb = (name: (typeof VERBS)[number]) =>
-  function Verb(chunks: ReactNode) {
-    return (
-      <span className="hero__verb" data-verb={VERBS.indexOf(name)}>
-        {chunks}
-      </span>
-    );
-  };
+const WORDS = ["learn", "build", "shine"] as const;
 
 /**
  * #home: the community's lights, one per member, write what it does together: learn, build, shine. The letters only
@@ -35,10 +24,10 @@ export function Hero({ lights }: { lights: boolean }) {
           <span className="hero__together wide" aria-hidden="true">
             {t("together")}
           </span>
-          <HeroWords words={VERBS.map((name) => t(`words.${name}`))} lights={lights} />
+          <HeroWords words={WORDS.map((name) => t(`words.${name}`))} lights={lights} />
         </h1>
         <div className="hero__row">
-          <p className="lead">{t.rich("lead", { learn: verb("learn"), build: verb("build"), shine: verb("shine") })}</p>
+          <p className="lead">{t("lead")}</p>
           <div className="hero__cta">
             <JoinLink />
             <a href="#paths" className={buttonClasses({ size: "lg", variant: "secondary" })}>

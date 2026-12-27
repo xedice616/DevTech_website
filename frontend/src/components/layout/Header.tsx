@@ -9,8 +9,7 @@ import { Logo } from "./Logo";
 import { SiteMenu } from "./SiteMenu";
 
 /**
- * Two dark slabs flush with the top edge, cut on the logo's slant; the page shows between them. Logo on the left; four
- * sections, language, account and the full menu on the right. `sectionLinks=false` (other pages) links back to the
+ * One dark bar. Logo on the left; four sections, language, account and the full menu on the right. `sectionLinks=false` (other pages) links back to the
  * landing page instead of to in-page anchors.
  */
 export function Header({ homeHref, sectionLinks = true }: { homeHref: string; sectionLinks?: boolean }) {
@@ -38,7 +37,6 @@ export function Header({ homeHref, sectionLinks = true }: { homeHref: string; se
         <LanguageSwitcher />
         <AccountLink />
         <SiteMenu homeHref={homeHref} sectionLinks={sectionLinks} />
-        {sectionLinks && <span className="hd__progress" aria-hidden="true" />}
       </div>
     </header>
   );

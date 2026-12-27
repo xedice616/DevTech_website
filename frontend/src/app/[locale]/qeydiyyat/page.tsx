@@ -23,7 +23,6 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
       locale={locale}
       title={t("registerTitle")}
       intro={t("registerIntro")}
-      note={t("registerNote")}
       footer={
         <>
           {t("haveAccount")}{" "}

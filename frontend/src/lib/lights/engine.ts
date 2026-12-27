@@ -1,18 +1,15 @@
 import { isStill, subscribeStill } from "./motion";
-import shapes from "./shapes.json";
 
 /**
- * The lights: one per registered member, the same ones all the way down the page.
+ * The lights that write the words in the hero: one per registered member.
  *
  * Every light is an oscillator that blinks at its own pace. `coupling` pulls them toward a common rhythm (Kuramoto's
- * model of how fireflies fall into step), so a scene can show them scattered or in unison. Elements marked
- * `data-lights="<scene>"` are the places they gather: as the visitor scrolls, the lights leave one and fly to the next.
+ * model of how fireflies fall into step). They gather in the element marked `data-lights`, inside the letters of the
+ * word its `data-word` points at.
  *
- * Positions are stored relative to the scene's element, so a resting light scrolls with the page instead of chasing it.
- * One canvas covers the viewport, lets every click through, and stops drawing when no scene is on screen.
+ * Positions are stored relative to that element, so a resting light scrolls with the page instead of chasing it. One
+ * canvas covers the viewport, lets every click through, and stops drawing when the words are off screen.
  */
-
-export type Scene = "words" | "rows" | "glyph" | "hall" | "dots" | "ring";
 
 type Point = [number, number];
 
@@ -36,22 +33,8 @@ interface Box {
   height: number;
 }
 
-interface Look {
-  size: number;
-  /** Day: ink-blue dots on a light surface. Night: added light. */
-  day?: boolean;
-  /** Share of the resting glow, so a scene can sit quietly behind its text. */
-  rest: number;
-}
-
-const LOOKS: Record<Scene, Look> = {
-  words: { size: 1, rest: 0.42 },
-  rows: { size: 0.5, rest: 0.4 },
-  glyph: { size: 0.85, rest: 0.42 },
-  hall: { size: 0.62, rest: 0.16 },
-  dots: { size: 0.34, rest: 0.5, day: true },
-  ring: { size: 0.9, rest: 0.42 },
-};
+/** Share of the glow that stays between two beats. */
+const REST = 0.42;
 
 /** Canvas fonts take the width by name, computed styles give it in percent. */
 const WIDTHS: Record<string, string> = {
@@ -63,15 +46,11 @@ const WIDTHS: Record<string, string> = {
 };
 
 const TAU = Math.PI * 2;
-const GAP = -Math.PI / 2; // the open place on the ring, at twelve o'clock
-const glyphs: Record<string, Point[]> = shapes.glyphs as unknown as Record<string, Point[]>;
-
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const smooth = (v: number) => {
   const t = clamp(v, 0, 1);
   return t * t * (3 - 2 * t);
 };
-const showing = (el: HTMLElement) => el.dataset.glyph ?? el.dataset.word ?? "";
 /** Repeatable scatter: the same light always lands in the same spot. */
 const noise = (n: number) => {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -95,10 +74,9 @@ function stamp(size: number, stops: [number, string][]): HTMLCanvasElement {
 export class LightEngine {
   private readonly c: CanvasRenderingContext2D | null;
   private readonly lights: Light[];
-  private scenes: HTMLElement[] = [];
-  private scene: HTMLElement | null = null;
-  private kind: Scene = "words";
-  /** What the scene shows right now: the chosen path's glyph, or which word is being written. */
+  private readonly scene: HTMLElement | null;
+  private entered = false;
+  /** Which word is being written. */
   private shows = "";
   private box: Box = { left: 0, top: 0, width: 0, height: 0 };
   private w = 0;
@@ -106,14 +84,10 @@ export class LightEngine {
   private dpr = 1;
   private raf = 0;
   private last = 0;
-  private looked = 0;
   private since = 0;
   private started = 0;
-  private fresh = true;
   private pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, seen: false, inside: false };
   private wave: { x: number; y: number; at: number } | null = null;
-  private joined = 0;
-  private hot = false;
 
   private readonly glow = stamp(96, [
     [0, "#fff"],
@@ -121,12 +95,6 @@ export class LightEngine {
     [0.17, "rgba(171,229,253,.85)"],
     [0.36, "rgba(64,160,245,.28)"],
     [1, "rgba(43,143,240,0)"],
-  ]);
-  private readonly dot = stamp(96, [
-    [0, "#0f52ba"],
-    [0.3, "#0f52ba"],
-    [0.36, "rgba(43,143,240,.5)"],
-    [1, "rgba(100,192,255,0)"],
   ]);
   private readonly lamp = stamp(128, [
     [0, "rgba(214,240,255,.95)"],
@@ -150,6 +118,7 @@ export class LightEngine {
     count: number,
   ) {
     this.c = canvas.getContext("2d");
+    this.scene = document.querySelector<HTMLElement>("[data-lights]");
     this.lights = Array.from({ length: count }, (_, i) => ({
       x: noise(i + 1),
       y: noise(i + 900),
@@ -162,7 +131,7 @@ export class LightEngine {
       delay: noise(i + 700) * 0.5,
       hit: false,
     }));
-    if (!this.c || count === 0) return;
+    if (!this.c || !this.scene || count === 0) return;
 
     const on = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
       window.addEventListener(type, fn, { passive: true });
@@ -177,32 +146,11 @@ export class LightEngine {
     this.cleanup.push(() => document.removeEventListener("visibilitychange", visible));
     this.cleanup.push(subscribeStill(() => this.wake()));
 
-    this.scenes = [...document.querySelectorAll<HTMLElement>("[data-lights]")];
     const seen = new IntersectionObserver(() => this.wake());
+    seen.observe(this.scene);
     const moved = new MutationObserver(() => this.wake());
-    for (const el of this.scenes) {
-      seen.observe(el);
-      moved.observe(el, { attributes: true, attributeFilter: ["data-glyph", "data-word"] });
-    }
-    // Content above a scene can grow (an opened answer, a loaded photo) without any scrolling.
-    const grown = new ResizeObserver(() => this.wake());
-    grown.observe(document.body);
-    this.cleanup.push(() => seen.disconnect(), () => moved.disconnect(), () => grown.disconnect());
-
-    // The call to action beside the ring fills the open place while it is pointed at or focused.
-    for (const el of document.querySelectorAll<HTMLElement>("[data-lights-join]")) {
-      const set = (hot: boolean) => () => {
-        this.hot = hot;
-        this.wake();
-      };
-      const [enter, leave] = [set(true), set(false)];
-      for (const type of ["pointerenter", "focus"]) el.addEventListener(type, enter);
-      for (const type of ["pointerleave", "blur"]) el.addEventListener(type, leave);
-      this.cleanup.push(() => {
-        for (const type of ["pointerenter", "focus"]) el.removeEventListener(type, enter);
-        for (const type of ["pointerleave", "blur"]) el.removeEventListener(type, leave);
-      });
-    }
+    moved.observe(this.scene, { attributes: true, attributeFilter: ["data-word"] });
+    this.cleanup.push(() => seen.disconnect(), () => moved.disconnect());
 
     this.started = performance.now();
     this.resize();
@@ -245,60 +193,33 @@ export class LightEngine {
     this.h = this.canvas.clientHeight;
     this.canvas.width = Math.round(this.w * this.dpr);
     this.canvas.height = Math.round(this.h * this.dpr);
-    this.box.width = 0; // forces the scene to be laid out again
+    this.box.width = 0; // forces the word to be laid out again
     this.wake();
   }
 
-  /** The scene that fills most of the screen; the current one keeps the lights unless another is clearly ahead. */
-  private choose(): HTMLElement | null {
-    let best: HTMLElement | null = null;
-    let score = 0;
-    for (const el of this.scenes) {
-      const r = el.getBoundingClientRect();
-      const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-      if (seen <= 0 || r.width === 0) continue;
-      const share = seen / Math.min(r.height, window.innerHeight) + (el === this.scene ? 0.25 : 0);
-      if (share > score) {
-        score = share;
-        best = el;
-      }
-    }
-    return best;
-  }
-
-  private enter(el: HTMLElement) {
-    const from = this.box;
-    const to = el.getBoundingClientRect();
-    const hadScene = this.scene !== null;
-    this.scene = el;
-    this.kind = el.dataset.lights as Scene;
+  /** The first time the words are on screen: the lights start scattered over the page and fly in. */
+  private enter(box: Box) {
+    this.entered = true;
     this.since = performance.now();
-    this.wave = null;
-    this.turned = 0;
-    for (const [i, q] of this.lights.entries()) {
-      const x = hadScene ? from.left + q.x : q.x * this.w;
-      const y = hadScene ? clamp(from.top + q.y, -60 - noise(i) * 160, this.h + 60 + noise(i) * 160) : q.y * this.h * 0.9;
-      q.x = x - to.left;
-      q.y = y - to.top;
-      if (hadScene) q.vx = q.vy = 0;
+    for (const q of this.lights) {
+      q.x = q.x * this.w - box.left;
+      q.y = q.y * this.h * 0.9 - box.top;
     }
-    this.place(to);
+    this.place(box);
   }
 
-  /** Where each light rests, measured from the scene's top left corner. */
+  /** Where each light rests, measured from the element's top left corner. */
   private place(box: Box) {
     const el = this.scene;
     if (!el) return;
     this.box = box;
-    this.shows = showing(el);
-    if (this.kind === "words") this.cut(el, box);
-    const spots = this.spots(el, box);
-    const n = this.lights.length;
+    this.shows = el.dataset.word ?? "";
+    this.cut(el, box);
+    const spots = this.written;
     // Words are written left to right by whichever light is nearest, so a change of word flows instead of scrambling.
-    const order = this.kind === "words" ? [...this.lights].sort((a, b) => a.x - b.x) : this.lights;
+    const order = [...this.lights].sort((a, b) => a.x - b.x);
     for (const [i, q] of order.entries()) {
-      const at = this.kind === "words" ? Math.floor((i * spots.length) / n) : i % Math.max(spots.length, 1);
-      const spot = spots[at] ?? [box.width / 2, box.height / 2];
+      const spot = spots[Math.floor((i * spots.length) / order.length)] ?? [box.width / 2, box.height / 2];
       q.tx = spot[0];
       q.ty = spot[1];
       if (isStill()) {
@@ -306,54 +227,6 @@ export class LightEngine {
         q.y = q.ty;
       }
     }
-    if (this.kind === "ring") {
-      const label = el.querySelector<HTMLElement>("[data-lights-gap]");
-      const [x, y] = this.onRing(box, GAP);
-      label?.style.setProperty("--x", `${x}px`);
-      label?.style.setProperty("--y", `${y}px`);
-    }
-    if (n === 0) this.c?.clearRect(0, 0, this.w, this.h);
-  }
-
-  private spots(el: HTMLElement, box: Box): Point[] {
-    const n = this.lights.length;
-    switch (this.kind) {
-      case "words":
-        return this.written;
-      case "rows": {
-        // Strung along the hairline above each row, like lamps on a wire.
-        const rows = [...el.children].map((row) => row.getBoundingClientRect());
-        return this.lights.map((_, i): Point => {
-          const row = rows[i % Math.max(rows.length, 1)];
-          const per = Math.ceil(n / Math.max(rows.length, 1));
-          const at = (Math.floor(i / Math.max(rows.length, 1)) + 0.5) / per;
-          return row ? [row.left - box.left + at * row.width, row.top - box.top] : [0, 0];
-        });
-      }
-      case "glyph": {
-        const s = Math.min(box.width, box.height) * 0.86;
-        const [ox, oy] = [(box.width - s) / 2, (box.height - s) / 2];
-        return (glyphs[this.shows] ?? []).map(([x, y]): Point => [ox + x * s, oy + y * s]);
-      }
-      case "hall":
-        // Phone lights over the audience: denser toward the front rows.
-        return this.lights.map((_, i): Point => [
-          noise(i + 11) * box.width,
-          box.height * (0.42 + 0.46 * Math.pow(noise(i + 77), 0.8)),
-        ]);
-      case "dots":
-        return [...el.children].map((dot): Point => {
-          const r = dot.getBoundingClientRect();
-          return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
-        });
-      case "ring":
-        return this.lights.map((_, i) => this.onRing(box, GAP + ((i + 1) / (n + 1)) * TAU));
-    }
-  }
-
-  private onRing(box: Box, angle: number): Point {
-    const r = Math.min(box.width, box.height) * 0.445;
-    return [box.width / 2 + Math.cos(angle) * r, box.height / 2 + Math.sin(angle) * r];
   }
 
   /** Cuts the current word out once, so each frame only has to pour light through it. */
@@ -432,27 +305,21 @@ export class LightEngine {
 
   private readonly frame = (now: number) => {
     this.raf = 0;
-    if (document.hidden || !this.c) return;
+    if (document.hidden || !this.c || !this.scene) return;
     const still = isStill();
     const dt = Math.min((now - this.last) / 1000, 0.04);
     this.last = now;
 
-    if (still || now - this.looked > 120 || !this.scene) {
-      this.looked = now;
-      const next = this.choose();
-      if (!next) {
-        this.c.setTransform(1, 0, 0, 1, 0, 0);
-        this.c.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        return; // nothing to light on this part of the page; scrolling wakes it again
-      }
-      if (next !== this.scene) this.enter(next);
-    }
-    if (!this.scene) return;
-
     const box = this.scene.getBoundingClientRect();
-    if (still) this.place(box); // standing still means standing in place, wherever they were on the way
+    if (box.bottom <= 0 || box.top >= window.innerHeight || box.width === 0) {
+      this.c.setTransform(1, 0, 0, 1, 0, 0);
+      this.c.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      return; // the words are off screen; scrolling wakes it again
+    }
+    if (!this.entered) this.enter(box);
+    else if (still) this.place(box); // standing still means standing in place, wherever they were on the way
     else if (Math.abs(box.width - this.box.width) > 0.5 || Math.abs(box.height - this.box.height) > 0.5) this.place(box);
-    else if (showing(this.scene) !== this.shows) {
+    else if ((this.scene.dataset.word ?? "") !== this.shows) {
       this.since = this.turned = now;
       this.place(box);
     } else this.box = box;
@@ -463,18 +330,9 @@ export class LightEngine {
   };
 
   private coupling(now: number): number {
-    const t = (now - this.since) / 1000;
     if (this.wave && now - this.wave.at < 5000) return 2.4;
-    switch (this.kind) {
-      case "words":
-        return 0.2 + 1.9 * smooth((t - 1.6) / 2.4); // strangers at first; with the word written they fall into step
-      case "ring":
-        return Math.min(3.2, t * 0.6);
-      case "hall":
-        return 0;
-      default:
-        return 1;
-    }
+    // Strangers at first; with the word written they fall into step.
+    return 0.2 + 1.9 * smooth(((now - this.since) / 1000 - 1.6) / 2.4);
   }
 
   private step(now: number, dt: number) {
@@ -491,8 +349,7 @@ export class LightEngine {
     const p = this.pointer;
     p.x += (p.tx - p.x) * Math.min(1, dt * 9);
     p.y += (p.ty - p.y) * Math.min(1, dt * 9);
-    p.on += ((p.inside && this.kind === "words" ? 1 : 0) - p.on) * Math.min(1, dt * 5);
-    this.joined += ((this.hot ? 1 : 0) - this.joined) * Math.min(1, dt * 7);
+    p.on += ((p.inside ? 1 : 0) - p.on) * Math.min(1, dt * 5);
 
     const px = p.x - this.box.left;
     const py = p.y - this.box.top;
@@ -534,46 +391,34 @@ export class LightEngine {
   }
 
   private brightness(q: Light, still: boolean) {
-    if (still) return this.kind === "words" ? 0.36 : 0.5;
-    const beat = (1 + Math.cos(q.phase)) / 2;
-    // A word stays readable between two beats; elsewhere the lights may go almost dark.
-    return this.kind === "words" ? 0.2 + 0.8 * Math.pow(beat, 3) : Math.pow(beat, 5);
+    if (still) return 0.36;
+    // The word stays readable between two beats.
+    return 0.2 + 0.8 * Math.pow((1 + Math.cos(q.phase)) / 2, 3);
   }
 
   private paint(now: number, still: boolean) {
     const c = this.c;
     if (!c) return;
-    const look = LOOKS[this.kind];
-    const size = look.size * (this.w < 768 ? (this.kind === "words" ? 0.5 : 0.64) : 1);
+    const size = this.w < 768 ? 0.5 : 1;
     const { left, top } = this.box;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     c.clearRect(0, 0, this.w, this.h);
-    if (this.kind === "words") this.pour(c, now, still);
+    this.pour(c, now, still);
 
-    c.globalCompositeOperation = look.day ? "source-over" : "lighter";
-    const art = look.day ? this.dot : this.glow;
-    const arrived = still ? 1 : smooth((now - this.since) / 1600);
+    c.globalCompositeOperation = "lighter";
     for (const [i, q] of this.lights.entries()) {
       const b = this.brightness(q, still);
       const sway = still ? 0 : Math.sin(now / 900 + i * 1.7) * 1.1;
       const s = (15 + 27 * b) * size;
-      let alpha = look.rest + (1 - look.rest) * b;
-      if (look.day) {
-        // Landing on the ranking: members with points stay lit, the others become plain dots.
-        const lit = (this.scene?.children[i] as HTMLElement | undefined)?.dataset.on === "true";
-        alpha = lit ? 1 : 1 - arrived;
-      }
-      if (alpha < 0.01) continue;
-      c.globalAlpha = alpha;
-      c.drawImage(art, left + q.x - s, top + q.y - s + sway, s * 2, s * 2);
+      c.globalAlpha = REST + (1 - REST) * b;
+      c.drawImage(this.glow, left + q.x - s, top + q.y - s + sway, s * 2, s * 2);
     }
 
-    if (this.kind === "words" && this.pointer.on > 0.02) {
+    if (this.pointer.on > 0.02) {
       const s = 46 * this.pointer.on;
       c.globalAlpha = 0.9 * this.pointer.on;
       c.drawImage(this.glow, this.pointer.x - s, this.pointer.y - s, s * 2, s * 2);
     }
-    if (this.kind === "ring") this.openPlace(c, now, still);
     c.globalAlpha = 1;
     c.globalCompositeOperation = "source-over";
   }
@@ -627,22 +472,5 @@ export class LightEngine {
       c.drawImage(this.lit, left, top, width, height);
     }
     c.globalAlpha = 1;
-  }
-
-  /** The one place on the ring that nobody has taken yet. */
-  private openPlace(c: CanvasRenderingContext2D, now: number, still: boolean) {
-    const [dx, dy] = this.onRing(this.box, GAP);
-    const [x, y] = [this.box.left + dx, this.box.top + dy];
-    c.globalAlpha = 0.95;
-    c.lineWidth = 2;
-    c.strokeStyle = "#abe5fd";
-    c.beginPath();
-    c.arc(x, y, still ? 9 : 9 + Math.sin(now / 420) * 1.6, 0, TAU);
-    c.stroke();
-    if (this.joined > 0.02) {
-      const s = 66 * this.joined;
-      c.globalAlpha = this.joined;
-      c.drawImage(this.glow, x - s, y - s, s * 2, s * 2);
-    }
   }
 }

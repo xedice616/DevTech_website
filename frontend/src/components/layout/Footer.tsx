@@ -1,12 +1,11 @@
 import { useTranslations } from "next-intl";
-import { LightsToggle } from "@/components/lights/LightsToggle";
 import { Container } from "@/components/ui/Container";
 import { FOOTER_SECTIONS } from "@/config/sections";
 import { SOCIAL_LINKS } from "@/config/social";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
-/** Footer on the night surface: brand and email, every section, the community's channels, language, pause control. */
+/** Footer on the dark surface: brand and email, every section, the community's channels, language. */
 export function Footer({ homeHref, sectionLinks = true }: { homeHref: string; sectionLinks?: boolean }) {
   const t = useTranslations();
   const base = sectionLinks ? "" : homeHref;
@@ -50,7 +49,6 @@ export function Footer({ homeHref, sectionLinks = true }: { homeHref: string; se
         </div>
         <div className="ft__bottom">
           <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
-          <LightsToggle />
           <LanguageSwitcher label={t("a11y.languageSwitcherFooter")} />
         </div>
       </Container>

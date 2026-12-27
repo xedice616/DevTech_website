@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { WHATSAPP_CHANNEL } from "@/config/social";
 import type { ApiResult, Story } from "@/lib/api/types";
 import { dateParts, formatDate, isUpcoming, todayIso } from "@/lib/format";
-import { accentRich, ExternalLink, SectionUnavailable } from "./shared";
+import { ExternalLink, SectionUnavailable } from "./shared";
 import { StoriesExplorer, type StoryView } from "./StoriesExplorer";
 
 /** The hall at the community day, November 2026: a real photo, printed in the section's blue. */
@@ -15,7 +15,7 @@ const HALL = "/images/stories/techtribe-2026.jpg";
 const isSample = (story: Story) => /^\[placeholder\]/i.test(story.subjectName ?? story.title);
 
 /**
- * #stories: the blue hour, when the lights come together in one hall. Each event is one short line, so the section stays
+ * #stories: a photo of the hall, then the events. Each event is one short line, so the section stays
  * small however many there are; the story and the photos open in a dialog. Then the two things a visitor can do: follow
  * the channel, or claim a certificate with the event's code. Dates and "upcoming" are computed on the server, so the
  * browser never disagrees with the HTML.
@@ -42,13 +42,13 @@ export function StoriesSection({ result }: { result: ApiResult<Story[]> }) {
       surface="hour"
       className="events"
       bleed={
-        <div className="hall" data-lights="hall" aria-hidden="true">
+        <div className="hall" aria-hidden="true">
           <Image src={HALL} alt="" fill sizes="100vw" />
         </div>
       }
     >
       <h2 id="stories-heading" className="events__title wide">
-        {t.rich("title", { accent: accentRich })}
+        {t("title")}
       </h2>
       {result.ok ? <StoriesExplorer stories={views} pageLocale={locale} /> : <SectionUnavailable />}
       <div className="events__next">
@@ -63,7 +63,6 @@ export function StoriesSection({ result }: { result: ApiResult<Story[]> }) {
           <p>{t("certificateNote")}</p>
           <a href={`/${locale}/profil#sertifikat`} className="link">
             {t("certificateCta")}
-            <Icon name="arrowRight" className="size-4" />
           </a>
         </div>
       </div>

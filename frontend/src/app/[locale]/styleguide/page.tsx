@@ -163,9 +163,9 @@ export default async function StyleGuidePage({ params }: { params: Promise<{ loc
               </div>
               <div>
                 <Label>62% → 92% → 125%</Label>
-                {[["learn", "62%"], ["hack", "92%"], ["projects", "125%"]].map(([word, width]) => (
-                  <p key={word} className="font-display text-h2 font-semibold tracking-tight" style={{ fontStretch: width }}>
-                    {t(`about.words.${word as "learn" | "hack" | "projects"}`)}
+                {(["62%", "92%", "125%"] as const).map((width) => (
+                  <p key={width} className="font-display text-h2 font-semibold tracking-tight" style={{ fontStretch: width }}>
+                    {t("styleguide.sampleTitle")}
                   </p>
                 ))}
               </div>

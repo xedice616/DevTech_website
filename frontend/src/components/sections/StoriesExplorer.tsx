@@ -100,11 +100,8 @@ export function StoriesExplorer({ stories, pageLocale }: { stories: StoryView[];
 function ReadMore({ title, label, onOpen }: { title: string; label: string; onOpen: () => void }) {
   return (
     <button type="button" className="link" onClick={onOpen}>
-      <span>
-        {label}
-        <span className="sr-only">: {title}</span>
-      </span>
-      <Icon name="arrowRight" className="size-4" />
+      {label}
+      <span className="sr-only">: {title}</span>
     </button>
   );
 }

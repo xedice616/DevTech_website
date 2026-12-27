@@ -23,7 +23,6 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
       locale={locale}
       title={t("loginTitle")}
       intro={t("loginIntro")}
-      note={t("loginNote")}
       footer={
         <>
           {t("noAccount")}{" "}

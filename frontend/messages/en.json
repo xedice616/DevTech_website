@@ -1,12 +1,12 @@
 {
   "metadata": {
     "siteName": "DevTech",
-    "title": "DevTech — Technology community",
-    "description": "A community that comes together to learn, build projects and grow alongside mentors."
+    "title": "DevTech | Student tech community",
+    "description": "The student tech community at Baku Engineering University: lessons with mentors, team projects, events and certificates."
   },
   "a11y": {
     "skipToContent": "Skip to content",
-    "homeLink": "DevTech — back to top",
+    "homeLink": "DevTech, back to top",
     "logoAlt": "DevTech logo",
     "mainNavigation": "Main navigation",
     "mobileNavigation": "Mobile navigation",
@@ -27,7 +27,7 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "paths": "Find Your Path",
+    "paths": "Tracks",
     "team": "Team",
     "mentors": "Mentors & Speakers",
     "leaderboard": "Leaderboard",
@@ -39,7 +39,7 @@
   },
   "navShort": {
     "about": "About",
-    "paths": "Paths",
+    "paths": "Tracks",
     "team": "Team",
     "mentors": "Mentors",
     "leaderboard": "Leaderboard",
@@ -139,12 +139,12 @@
       "build": "BUILD",
       "shine": "SHINE"
     },
-    "lead": "DevTech is a community of students who love tech. We <learn>learn together</learn>, <build>build real projects</build> and <shine>light the way</shine> for each other.",
-    "secondaryCta": "Find your path"
+    "lead": "The student tech community at Baku Engineering University. Come to lessons with mentors, build projects in a team and take part in events.",
+    "secondaryCta": "See the tracks"
   },
   "notFound": {
     "title": "Page not found",
-    "body": "No light is on at this address. Let’s go home.",
+    "body": "The address is wrong, or the page has been removed.",
     "back": "Back to home"
   },
   "styleguide": {
@@ -191,127 +191,35 @@
     }
   },
   "about": {
-    "eyebrow": "About DevTech",
-    "title": "We don't just learn. We <accent>create</accent> together.",
-    "intro": "DevTech is a student community that brings together people curious about technology — a place where ideas turn into projects and learning turns into real experience.",
-    "who": {
-      "kicker": "Who we are",
-      "title": "More than a community.",
-      "body": "DevTech creates an environment where students of different knowledge and experience levels learn from one another, test their own ideas and grow together.",
-      "body2": "The goal here isn't only to learn programming. We encourage teamwork, a creative approach to problems, turning ideas into reality and sharing knowledge.",
-      "body3": "We believe everyone has an experience worth sharing, a new skill worth learning and an idea worth developing.",
-      "principle": "We don't promise success — we provide an environment for growth."
-    },
-    "do": {
-      "kicker": "What we do",
-      "title": "We learn. We experiment. We build.",
-      "items": {
-        "learn": {
-          "title": "Technical learning",
-          "body": "Members explore different technology directions, exchange knowledge and learn through hands-on experience."
-        },
-        "hack": {
-          "title": "Hackathons & Ideathons",
-          "body": "Teams work on ideas, solve problems and turn concepts into prototypes and projects."
-        },
-        "workshops": {
-          "title": "Workshops",
-          "body": "Practical sessions exploring technologies, tools, development processes and real-world applications."
-        },
-        "mentorship": {
-          "title": "Mentorship & speaker sessions",
-          "body": "A chance to meet industry professionals, ask questions, get guidance and learn from real experience."
-        },
-        "projects": {
-          "title": "Collaborative projects",
-          "body": "Students from different technical backgrounds work together, share responsibility and develop their ideas."
-        },
-        "community": {
-          "title": "Community & networking",
-          "body": "A continuously connected environment where members share resources and opportunities and support one another."
-        }
-      }
-    },
-    "values": {
-      "kicker": "Our values",
-      "title": "The values that connect us.",
-      "items": {
-        "together": "Growing together",
-        "openKnowledge": "Open knowledge sharing",
-        "practical": "Practical learning",
-        "team": "Team spirit",
-        "initiative": "Creativity & initiative",
-        "learnFromMistakes": "Learning from mistakes"
-      }
-    },
-    "cards": {
-      "who": {
-        "title": "Who we are",
-        "body": "A community where students of different knowledge and experience levels learn from one another and grow together."
-      },
-      "mission": {
-        "title": "Our mission",
-        "body": "Not just writing code — teamwork, creative problem-solving, turning ideas into reality and sharing knowledge."
-      },
-      "do": {
-        "title": "What we do",
-        "body": "We learn, experiment and build, exploring technology directions through hands-on experience."
-      },
-      "learn": {
-        "title": "Learn together",
-        "body": "Workshops, mentorship and speaker sessions where we learn from industry professionals and get guidance."
-      },
-      "build": {
-        "title": "Build real projects",
-        "body": "In hackathons and collaborative projects, ideas turn into prototypes and real products."
-      },
-      "values": {
-        "title": "Our values",
-        "body": "Growing together, open knowledge, practical learning, team spirit, initiative and learning from mistakes."
-      },
-      "vision": {
-        "title": "Our vision",
-        "body": "We don't promise success — we provide an environment for growth. Everyone has experience worth sharing."
-      }
-    },
-    "carousel": {
-      "prev": "Previous card",
-      "next": "Next card",
-      "goTo": "Go to {title}",
-      "status": "{current} / {total}",
-      "roleDescription": "carousel",
-      "label": "About DevTech cards",
-      "hint": "Drag, click or use the arrow keys"
-    },
-    "words": {
-      "learn": "We learn.",
-      "hack": "We experiment.",
-      "projects": "We build."
-    }
+    "title": "What we do",
+    "lessons": "You pick a <paths>track</paths> and join its WhatsApp group. Mentors give points for taking an active part in lessons, and the points show up on the <ranking>leaderboard</ranking>.",
+    "events": "We run <stories>events</stories> such as InfoDay, TechTribe and Tech MeetUp. Enter the code you get there in your profile and download your certificate as a PDF or PNG.",
+    "projects": "Members build <projects>projects</projects> in teams. Right now they are working on apps that show how full a bus is, find a free parking space and turn course material into audio.",
+    "beginners": "You don’t need to know how to code to join.",
+    "photoAlt": "Students taking a selfie together around a table",
+    "photoCaption": "Tech MeetUp, 8 December 2026"
   },
   "paths": {
-    "eyebrow": "Find your path",
-    "title": "Which direction is <accent>yours</accent>?",
-    "intro": "Pick the direction you're interested in and join its WhatsApp group to connect with the community.",
+    "title": "Tracks",
+    "intro": "Pick one and join its WhatsApp group.",
     "join": "Join",
     "comingSoon": "Coming soon",
-    "openGroup": "{title} — join the WhatsApp group",
     "directions": {
       "backendPython": {
         "title": "Backend Python",
-        "description": "Server-side, APIs and databases with Python."
+        "description": "Servers, APIs and databases with Python."
       },
       "backendJava": {
         "title": "Backend Java",
-        "description": "Reliable backend systems with Java and Spring Boot."
+        "description": "Servers with Java and Spring Boot."
       },
       "frontend": {
         "title": "Frontend",
-        "description": "Build modern, responsive web interfaces."
+        "description": "Web interfaces that work on a phone and on a computer."
       },
       "embedded": {
         "title": "Embedded Systems",
-        "description": "Microcontrollers and hardware-software solutions."
+        "description": "Microcontrollers and the programs that run them."
       },
       "aiml": {
         "title": "AI / ML",
@@ -322,24 +230,17 @@
         "description": "Mobile apps for iOS and Android."
       },
       "uxui": {
-        "title": "UX / UI Designer",
+        "title": "UX / UI Design",
         "description": "User experience and interface design."
       }
     },
-    "levelLabel": "Level",
-    "show": "Show details",
-    "hide": "Hide details",
-    "skillsTitle": "Skills you'll build",
-    "techTitle": "Technologies",
-    "askCta": "Questions about this track?",
-    "askSubject": "Question about the track: {title}",
-    "empty": "Tracks will appear here soon."
+    "mentor": "Mentored by {names}"
   },
   "people": {
     "linkedin": "{name} on LinkedIn",
     "github": "{name} on GitHub",
     "instagram": "{name} on Instagram",
-    "website": "{name}'s website",
+    "website": "{name}’s website",
     "details": "Details",
     "detailsFor": "Details: {name}",
     "showMore": "Read more",
@@ -349,31 +250,21 @@
     "comingSoonName": "New member"
   },
   "team": {
-    "eyebrow": "The people",
-    "title": "The team behind DevTech",
-    "intro": "The people who organise the community and keep it moving.",
+    "title": "Team",
     "empty": "The team will be introduced here soon."
   },
   "leaderboard": {
-    "eyebrow": "Leaderboard",
     "title": "Member leaderboard",
-    "intro": "Our mentors award points for active participation in lessons — ranked overall and by field.",
+    "intro": "Mentors give points for taking an active part in lessons. Open a name to see what the points were for.",
     "all": "All",
     "rank": "Rank",
-    "name": "Name",
     "field": "Field",
-    "points": "Points",
     "empty": "No members in this field yet.",
     "emptyAll": "No points have been awarded yet.",
-    "showAll": "Show all",
     "showLess": "Show less",
-    "details": "Details",
     "major": "Major",
     "search": "Search a student…",
     "noResults": "No student found.",
-    "statMembers": "members",
-    "statPoints": "points awarded",
-    "statLessons": "lessons held",
     "pointsUnit": "pts",
     "fields": {
       "aiml": "AI / ML",
@@ -382,45 +273,31 @@
       "frontend": "Frontend",
       "embedded": "Embedded"
     },
-    "dots": "{members} members, {points} points. Each dot is a member, and it lights up as they earn points.",
     "waiting": "No points yet",
     "showEveryone": "Show all {count} members",
     "profile": "View profile"
   },
   "mentors": {
-    "eyebrow": "Learn from experience",
     "title": "Mentors & speakers",
-    "intro": "Professionals who share their time and experience with the community.",
     "cta": "Want to mentor or speak?",
     "subject": "Mentoring / speaking",
     "empty": "Mentors and speakers will be introduced here soon."
   },
   "projects": {
-    "eyebrow": "Built by members",
-    "title": "Projects from our <accent>community</accent>",
-    "intro": "From an idea to real solutions. Technology products and innovative initiatives built by our members.",
-    "details": "View details",
-    "detailsFor": "View details: {title}",
+    "title": "Projects",
     "problemTitle": "Problem",
     "solutionTitle": "Solution",
-    "stageTitle": "Development stage",
     "techTitle": "Tech stack",
     "repo": "Source code",
     "live": "Live version",
-    "more": "+{count}",
     "empty": "Projects will appear here soon."
   },
   "stories": {
-    "eyebrow": "Events & stories",
-    "title": "What happens in the <accent>community</accent>",
-    "intro": "Workshops, hackathons and meetups — and the stories of the members behind them.",
-    "tabsLabel": "Story type",
-    "activities": "Community activities",
+    "title": "Events",
     "members": "Member stories",
     "filterLabel": "Filter activities by type",
     "all": "All",
     "upcoming": "Upcoming",
-    "past": "Past",
     "readMore": "View details",
     "showAll": "Show all ({count})",
     "readStory": "Read the story",
@@ -429,7 +306,6 @@
     "ask": "Ask about this event",
     "askSubject": "Question about: {title}",
     "emptyActivities": "No activities in this category yet.",
-    "emptyMembers": "No member stories yet.",
     "nextNone": "No event is announced right now. The next one goes to our WhatsApp channel first.",
     "nextAnnounced": "Everything new about our events goes to our WhatsApp channel first.",
     "followChannel": "Follow the channel",
@@ -437,40 +313,26 @@
     "certificateCta": "Get certificate"
   },
   "partners": {
-    "eyebrow": "Together with",
     "title": "Partners",
-    "intro": "Organisations that support DevTech and its members.",
     "tiers": {
       "STRATEGIC": "Sponsors",
       "PARTNER": "Collaborators",
       "SUPPORTER": "Supporters"
     },
-    "visit": "{name} website",
-    "pause": "Pause the logo animation",
-    "play": "Play the logo animation",
+    "visit": "{name}’s website",
     "cta": "Become a partner",
     "subject": "Partnership",
     "empty": "Interested in partnering with DevTech?",
     "emptyCta": "Contact us"
   },
   "faq": {
-    "eyebrow": "Questions",
     "title": "Frequently asked questions",
     "cta": "Ask us directly",
-    "ctaNote": "didn't find your answer?",
     "empty": "Questions and answers will appear here soon."
   },
   "contact": {
-    "eyebrow": "Get in touch",
-    "title": "Let's <accent>talk</accent>.",
-    "intro": "A question about a track, an idea for a talk or a partnership — write to us. We reply by email.",
-    "stepsTitle": "What happens next",
-    "steps": {
-      "send": "You send a message with this form.",
-      "team": "It reaches the DevTech team.",
-      "reply": "We reply to your email address."
-    },
-    "formTitle": "Want to ask first?",
+    "intro": "For a question about a track, an idea for a talk or a partnership. We reply by email.",
+    "formTitle": "Write to us",
     "requiredNote": "Fields marked * are required.",
     "honeypot": "Leave this field empty",
     "submit": "Send message",
@@ -480,10 +342,11 @@
     "sendAnother": "Send another message",
     "rateLimited": "Too many messages. Please try again later.",
     "failed": "Something went wrong and your message wasn't sent. Please try again in a little while.",
-    "subjectPrefilled": "We've filled in the subject for you — feel free to change it.",
-    "joinTitle": "The next light is you.",
-    "joinBody": "Sign up with your university email and create your profile.",
-    "yourPlace": "your place"
+    "subjectPrefilled": "We filled in the subject. Change it if you like.",
+    "joinTitle": "Join DevTech",
+    "joinBody": "Sign up with your university email (@std.beu.edu.az). Your profile shows your points, the lessons and events you came to, and your certificates.",
+    "photoAlt": "Six students standing side by side in the InfoDay hall",
+    "photoCaption": "InfoDay, 17 November 2026"
   },
   "auth": {
     "registerTitle": "Sign up",
@@ -491,6 +354,7 @@
     "loginTitle": "Log in",
     "loginIntro": "See your profile, your attendance and your certificates.",
     "fullName": "Full name",
+    "fullNameHint": "If you are on the leaderboard, write your name as it appears there.",
     "email": "Email",
     "emailHint": "Only @std.beu.edu.az addresses are accepted.",
     "field": "Field",
@@ -507,8 +371,6 @@
     "navProfile": "Profile",
     "openProfile": "Open your profile",
     "navRegister": "Sign up",
-    "registerNote": "Each field you fill makes Lumi brighter.",
-    "loginNote": "Lumi kept a light on for you.",
     "passwordHint": "At least 6 characters.",
     "errors": {
       "name": "Enter your full name.",
@@ -574,7 +436,7 @@
     "downloadPdf": "Download PDF",
     "downloadPng": "Download PNG",
     "verifyLine": "Verify authenticity:",
-    "claimTitle": "Have a code? Get your certificate.",
+    "claimTitle": "Event certificate",
     "mine": "{count, plural, one {# certificate} other {# certificates}}",
     "preparing": "Preparing…",
     "downloadFailed": "The download didn’t work. Please try again.",
@@ -587,12 +449,12 @@
   "mascot": {
     "speak": "Talk to Lumi",
     "say": {
-      "home": "Hi! I’m Lumi. Every light here is a student.",
-      "paths": "Haven’t picked a direction yet? There are seven below.",
-      "stories": "If you were at an event, use its code to get your certificate.",
-      "leaderboard": "Come to the lessons: every point makes your light brighter.",
-      "faq": "Didn’t find the answer? Write to us and the team will reply.",
-      "notFound": "This page got lost in the dark. Let me light the way home."
+      "home": "Hi, I’m Lumi, the DevTech mascot. There are as many lights here as there are members.",
+      "paths": "Haven’t picked a track yet? Each one is explained briefly below.",
+      "stories": "If you were at an event, enter its code in your profile and download your certificate.",
+      "leaderboard": "Take an active part in lessons: mentors give points for it.",
+      "faq": "Didn’t find the answer? Write to us and we’ll reply by email.",
+      "notFound": "This page doesn’t exist. Let’s carry on from the home page."
     }
   },
   "attendance": {
@@ -606,7 +468,7 @@
     "points": "+{points} points",
     "certificate": "View certificate",
     "certificateFor": "View certificate: {title}",
-    "emptyOwn": "Nothing here yet. Your first lesson or event will light up here.",
+    "emptyOwn": "Nothing here yet. The lessons and events you come to will appear here.",
     "emptyPublic": "No lessons or events recorded yet.",
     "unavailable": "The attendance history didn’t load. Refresh the page."
   }

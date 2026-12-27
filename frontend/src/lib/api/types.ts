@@ -50,16 +50,14 @@ export interface Project {
   locale: ContentLocale;
   title: string;
   summary: string | null;
-  /** The problem the project addresses, shown as its own block in the detail dialog. */
+  /** The problem the project addresses, shown as its own block. */
   problem: string | null;
-  /** The proposed technical solution, shown as its own block in the detail dialog. */
+  /** The proposed technical solution, shown as its own block. */
   solution: string | null;
   description: string | null;
   status: ProjectStatus;
   techStack: string[];
   coverImageUrl: string | null;
-  /** Key for a built-in themed illustration drawn when there is no coverImageUrl (e.g. "bus", "parking", "route"). */
-  visualKey: string | null;
   repoUrl: string | null;
   liveUrl: string | null;
   year: number | null;

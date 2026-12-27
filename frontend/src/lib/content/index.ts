@@ -122,7 +122,6 @@ export async function getProjects(lang: string): Promise<ApiResult<Project[]>> {
       status: p.status as ProjectStatus,
       techStack: p.tech_stack ?? [],
       coverImageUrl: p.cover_image_url,
-      visualKey: p.visual_key,
       repoUrl: p.repo_url,
       liveUrl: p.live_url,
       year: p.year,

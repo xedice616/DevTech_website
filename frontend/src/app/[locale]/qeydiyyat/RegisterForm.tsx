@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, type FormEvent } from "react";
+import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { buttonClasses } from "@/components/ui/buttonStyles";
@@ -8,13 +8,6 @@ import { SelectField, TextField } from "@/components/ui/Field";
 import { STUDENT_EMAIL_DOMAIN } from "@/lib/auth/domain";
 import { MEMBER_FIELDS } from "@/lib/members/fields";
 import { registerStudent, type RegisterState } from "./actions";
-
-/** Lumi (AuthLayout) shines brighter with every field that is filled in correctly: `--lit` goes from 0 to 1. */
-function lightLumi(event: FormEvent<HTMLFormElement>) {
-  const fields = [...event.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")];
-  const valid = fields.filter((field) => field.value && field.validity.valid).length;
-  event.currentTarget.closest<HTMLElement>(".auth")?.style.setProperty("--lit", String(valid / fields.length));
-}
 
 export function RegisterForm() {
   const t = useTranslations();
@@ -24,9 +17,9 @@ export function RegisterForm() {
   const errorFor = (key: NonNullable<RegisterState["error"]>) => (error === key ? t(`auth.errors.${key}`) : undefined);
 
   return (
-    <form action={formAction} onInput={lightLumi} className="mt-8 flex flex-col gap-5">
+    <form action={formAction} className="mt-8 flex flex-col gap-5">
       {(error === "exists" || error === "generic") && <Alert tone="error">{t(`auth.errors.${error}`)}</Alert>}
-      <TextField name="full_name" label={t("auth.fullName")} required autoComplete="name" defaultValue={values?.fullName} error={errorFor("name")} />
+      <TextField name="full_name" label={t("auth.fullName")} hint={t("auth.fullNameHint")} required autoComplete="name" defaultValue={values?.fullName} error={errorFor("name")} />
       <TextField
         name="email"
         type="email"

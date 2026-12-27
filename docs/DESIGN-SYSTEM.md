@@ -180,49 +180,64 @@ Under `prefers-reduced-motion: reduce` every transition, animation and smooth sc
   and footer. Colour contrast is excluded in jsdom (no CSS engine) and covered by the token tests instead. A
   full in-browser audit (axe + Lighthouse) is Phase 6.
 
-## 8. "Sinxron" (redesign, December 2026)
+## 8. The site today (redesign, December 2026)
 
-**Idea.** Every member is one real light. Alone they blink at their own pace; together they fall into step, the way
-fireflies do. The page moves through one night: night (home, about, paths, projects) → the blue hour (`surface-hour`,
-events) → dawn (`surface-ice`, team and speakers) → day (`surface-light`, ranking, partners, FAQ) → night again (join,
-footer).
+**Idea.** The hero is the one place with an effect: the community's lights write what it does. Everything below it is
+plain and specific: real photos, real names, one line per item. The page goes from dark (home, about, paths, projects)
+through blue (`surface-hour`, events) to light (`surface-ice`, people; `surface-light`, ranking, partners, FAQ) and back
+to dark (join, footer).
 
 ### 8.1 The lights (`lib/lights/`, `components/lights/`)
 
-- One canvas (`LightWorld`) covers the viewport and ignores the pointer. `engine.ts` draws one light per member.
-- An element with `data-lights="<scene>"` is a place where the lights gather: `words` (the hero), shapes of the chosen
-  path, the dots of the ranking, the ring in the join section. `data-glyph` and `data-word` say what to show there.
-- In the hero the lights write what the community does, one word after another (`HeroWords`): ÖYRƏN, QUR, PARLA. The
-  words live in the message files (`hero.words`) and can be changed freely: the engine finds the places for the lights
-  inside the letters itself, and `stretchFor` picks a wide or narrow cut so every word fills the same width. The verb in
-  the lead that belongs to the word lights up with it.
+- One canvas (`LightWorld`) draws one light per member and ignores the pointer events of the page. The lights gather in
+  the element with `data-lights="words"`; `data-word` says which word they write. They exist only in the hero.
+- They write one word after another (`HeroWords`): ÖYRƏN, QUR, PARLA. The words live in the message files (`hero.words`)
+  and can be changed freely: the engine finds the places for the lights inside the letters itself, and `stretchFor` picks
+  a wide or narrow cut so every word fills the same width.
 - The number of lights is the real member count, but no text states it, so nothing has to be edited as DevTech grows.
   If the member list cannot be loaded, the letters are simply bright.
-- `LightsToggle` ("İşıqları dayandır") and `prefers-reduced-motion` both set `data-still` on `<html>`: lights stand in
-  place and nothing moves by itself. The engine loads after the page is usable, and everything it draws is decoration.
+- `LightsToggle` ("İşıqları dayandır") and `prefers-reduced-motion` both set `data-still` on `<html>`: the lights stand in
+  place. The engine loads after the page is usable, and everything it draws is decoration.
 
 ### 8.2 Lumi (`components/mascot/Lumi.tsx`)
 
 `public/mascot/lumi.png`, vector master in `docs/brand/`. Lumi only stands where a layout keeps room, never on content:
-hero, FAQ, sign-up, log-in, certificate, 404. With `lines` it is a button that says the next line. On the sign-up page
-Lumi gets brighter with each filled field.
+hero, FAQ, sign-up, log-in, 404. With `lines` it is a button that says the next line. Lumi does not move by itself.
 
 ### 8.3 Sections (`components/sections/`, `styles/landing.css`)
 
-Each section has its own structure: words that widen on scroll (about), an index whose choice reshapes the lights
-(paths), sticky folders (projects), one short line per event, five at most until "Show all", with the story and photos
-in a dialog (events), slanted slices (team), a directory (speakers), a ranking of places with search and filters, one
-accordion whose sign is a lamp (FAQ), a ring with one open place (join).
-The slant of buttons, header and slices comes from the logo's "D".
+- **About**: a photo and four short paragraphs that say what happens here and link to the section about it.
+- **Paths**: one row per direction with what it is, its technologies, its mentor and its WhatsApp group. Everything is
+  visible without hovering. Links and mentors: `config/directions.ts`; names come from the team list.
+- **Projects**: names on the left, the chosen project on the right (`Tabs`), so the section keeps its size.
+- **Events**: one short line per event, five at most until "Show all"; the story and photos open in a dialog.
+- **Team**: every face, name and role at once, the lead first and larger. **Speakers**: a directory.
+- **Ranking**: places with search; a field gets its own board once somebody has earned points in it.
+- **FAQ**: an accordion. **Contact**: how to join, a photo, and the form.
 
 ### 8.4 Account pages (`styles/account.css`)
 
-- `MemberPass`: the member's card, with one dot per member and theirs lit. Used on `/profil` and `/uzv/[no]`.
-- `AttendanceLine`: the lessons and events a member attended. Lessons are their positive point awards, grouped by day;
-  events are the certificates they claimed with an event code. Built by `lib/members/attendance.ts`.
+- `MemberPass`: the member's card. Used on `/profil` and `/uzv/[no]`.
+- `AttendanceLine`: the lessons and events a member attended, one row each. Lessons are their positive point awards,
+  grouped by day; events are the certificates they claimed with an event code. Built by `lib/members/attendance.ts`.
 - Certificate: `sertifikat/[id]/certificate.ts` builds one SVG string for the page, the PNG and the PDF.
+- Sign-up creates the `members` row in the database trigger `handle_new_user`. A student who is already on the
+  leaderboard keeps their row (number, points, field) when **both** the email and the name match it; letter case, word
+  order and Azerbaijani letters typed on an English keyboard do not matter (`name_words`). Anyone else gets a new row.
 
-### 8.5 Rules worth remembering
+### 8.5 What we do not do
+
+The owner calls these "AI slop", and they were removed on purpose. Do not bring them back:
+
+- glowing dots, particles outside the hero, blurred colour blobs, gradient sheen, cut 45° corners;
+- drawn illustrations of projects, giant slogan words, three-step explanations of the obvious;
+- things that float or pulse without a reason, content that appears only on hover;
+- slogans ("we don't just learn, we create"), value lists, em dashes in interface texts. Say what happens, with names,
+  dates and places.
+
+Only buttons carry the logo's slant. A list that can grow stays at one short line per item.
+
+### 8.6 Rules worth remembering
 
 - Format dates with `lib/format.ts` and sort names with `lib/az-sort.ts`. Some browsers have no Azerbaijani date or
   alphabet data, so `Intl` and `localeCompare(…, "az")` give different results on the server and in the browser.

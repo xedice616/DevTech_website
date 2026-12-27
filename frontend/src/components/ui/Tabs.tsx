@@ -11,15 +11,18 @@ export interface TabItem {
 
 /**
  * WAI-ARIA tabs with automatic activation and roving tabindex: ←/→ move between tabs, Home/End jump to the
- * first/last, Tab moves into the panel. Styled as a segmented control (full width on mobile).
+ * first/last, Tab moves into the panel. A segmented control (full width on mobile), unless `classes` give it its own look.
  */
-export function Tabs({ items, label, defaultTabId, onChange, className }: {
+export function Tabs({ items, label, defaultTabId, onChange, className, classes, vertical }: {
   items: TabItem[];
   /** Accessible name of the tab list. */
   label: string;
   defaultTabId?: string;
   onChange?: (id: string) => void;
   className?: string;
+  /** The tabs are a column (on wide screens): the up and down arrows move between them too. */
+  vertical?: boolean;
+  classes?: { root: string; list: string; tab: string; panel: string };
 }) {
   const baseId = useId();
   const [active, setActive] = useState(defaultTabId ?? items[0]?.id);
@@ -36,8 +39,8 @@ export function Tabs({ items, label, defaultTabId, onChange, className }: {
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = items.length - 1;
     const target =
-      event.key === "ArrowRight" ? (index === last ? 0 : index + 1)
-      : event.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      event.key === "ArrowRight" || (vertical && event.key === "ArrowDown") ? (index === last ? 0 : index + 1)
+      : event.key === "ArrowLeft" || (vertical && event.key === "ArrowUp") ? (index === 0 ? last : index - 1)
       : event.key === "Home" ? 0
       : event.key === "End" ? last
       : null;
@@ -47,11 +50,11 @@ export function Tabs({ items, label, defaultTabId, onChange, className }: {
   };
 
   return (
-    <div className={className}>
+    <div className={cn(classes?.root, className)}>
       <div
         role="tablist"
         aria-label={label}
-        className="inline-flex w-full rounded-full border border-line bg-surface-muted p-1 sm:w-auto"
+        className={classes?.list ?? "inline-flex w-full rounded-full border border-line bg-surface-muted p-1 sm:w-auto"}
       >
         {items.map((item, index) => {
           const selected = item.id === active;
@@ -69,7 +72,7 @@ export function Tabs({ items, label, defaultTabId, onChange, className }: {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(index)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className={cn(
+              className={classes?.tab ?? cn(
                 "min-h-11 flex-1 rounded-full px-5 text-[0.9375rem] font-semibold transition-colors duration-(--duration-fast) sm:flex-none",
                 selected ? "bg-surface text-fg shadow-sm" : "text-fg-muted hover:text-fg",
               )}
@@ -87,7 +90,7 @@ export function Tabs({ items, label, defaultTabId, onChange, className }: {
           aria-labelledby={`${baseId}-${item.id}-tab`}
           hidden={item.id !== active}
           tabIndex={0}
-          className="mt-8 rounded-lg"
+          className={classes?.panel ?? "mt-8 rounded-lg"}
         >
           {item.content}
         </div>

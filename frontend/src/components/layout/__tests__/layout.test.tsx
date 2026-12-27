@@ -64,14 +64,14 @@ describe("Header", () => {
     expect(links.map((a) => a.textContent)).toContain("Tədbirlər");
     expect(screen.getByRole("link", { name: "Qeydiyyat" })).toHaveAttribute("href", "/az/qeydiyyat");
     expect(screen.getByRole("link", { name: "Giriş" })).toHaveAttribute("href", "/az/giris");
-    expect(screen.getByRole("link", { name: "DevTech — səhifənin əvvəlinə" })).toHaveAttribute("href", "#home");
+    expect(screen.getByRole("link", { name: "DevTech, səhifənin əvvəlinə" })).toHaveAttribute("href", "#home");
     expect(screen.getByRole("button", { name: "Menyunu aç" })).toHaveAttribute("aria-expanded", "false");
   });
 
   it("other pages: links point back to the landing page", () => {
     renderIntl(<Header homeHref="/en" sectionLinks={false} />, { locale: "en" });
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/en#projects");
-    expect(screen.getByRole("link", { name: "DevTech — back to top" })).toHaveAttribute("href", "/en");
+    expect(screen.getByRole("link", { name: "DevTech, back to top" })).toHaveAttribute("href", "/en");
   });
 
   it("has no axe violations", async () => {

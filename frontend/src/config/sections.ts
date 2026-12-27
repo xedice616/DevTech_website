@@ -2,7 +2,7 @@
  * The single source of truth for the landing-page sections: order, anchor ids and navigation placement. Anchors are
  * language-independent. Labels live in messages under `nav.<id>`.
  *
- * The order tells one story, from night to day and back: who we are, what you can learn, what gets built, what happens,
+ * The order: who we are, what you can learn, what gets built, what happens,
  * who is here, who supports it, and the open place at the end.
  */
 export const SECTIONS = [

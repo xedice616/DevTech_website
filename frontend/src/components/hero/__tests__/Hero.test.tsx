@@ -16,8 +16,8 @@ const written = (root: HTMLElement) => root.querySelector("[data-on='true']")?.t
 
 describe("Hero", () => {
   it.each([
-    ["az", "Birlikdə öyrən, qur, parla.", "Qeydiyyatdan keç", "Yolunu tap"],
-    ["en", "Together we learn, build and shine.", "Sign up", "Find your path"],
+    ["az", "Birlikdə öyrən, qur, parla.", "Qeydiyyatdan keç", "İstiqamətlərə bax"],
+    ["en", "Together we learn, build and shine.", "Sign up", "See the tracks"],
   ] as const)("says what the community does in the %s headline and leads to sign-up", (locale, title, primary, secondary) => {
     const { container } = renderIntl(<Hero lights />, { locale });
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

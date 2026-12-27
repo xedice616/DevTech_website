@@ -124,7 +124,7 @@ export const ENTITIES: EntityConfig[] = [
       { name: "status", label: "Status", type: "select", options: PROJECT_STATUSES, required: true },
       { name: "year", label: "İl", type: "number" },
       { name: "tech_stack", label: "Texnologiyalar", type: "tags", help: "Enter və ya vergül ilə əlavə et." },
-      { name: "visual_key", label: "Vizual açar", type: "text", help: "Daxili illüstrasiya açarı (məs. 'bus', 'parking', 'route') — şəkil yoxdursa istifadə olunur." },
+      { name: "visual_key", label: "Vizual açar", type: "text", help: "Hazırda saytda göstərilmir. Layihənin şəkli üçün aşağıdakı örtük şəklini istifadə et." },
       { name: "cover_image_url", label: "Örtük şəkli", type: "image" },
       { name: "summary", label: "Qısa xülasə", type: "textarea", localized: true },
       { name: "problem", label: "Problem", type: "textarea", localized: true },

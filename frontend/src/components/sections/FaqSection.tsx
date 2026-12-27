@@ -14,7 +14,7 @@ export function FaqSection({ result }: { result: ApiResult<Faq[]> }) {
       <div className="grid-12">
         <div className="faq__side">
           <div>
-            <h2 id="faq-heading" className="wide text-h1">
+            <h2 id="faq-heading" className="wide text-h2">
               {t("title")}
             </h2>
             <Lumi className="faq__lumi" lines={["faq"]} sizes="14rem" />

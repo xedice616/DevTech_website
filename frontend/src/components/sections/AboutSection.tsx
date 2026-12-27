@@ -1,45 +1,42 @@
-import type { CSSProperties } from "react";
+import Image from "next/image";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Section } from "@/components/ui/Section";
-import { accentRich } from "./shared";
 
-/** What we do, as three words that widen from the narrowest cut of the typeface to the widest. */
-const WORDS = [
-  { key: "learn", width: "62%" },
-  { key: "hack", width: "92%" },
-  { key: "projects", width: "125%" },
-] as const;
+const to = (id: string) =>
+  function SectionLink(chunks: ReactNode) {
+    return (
+      <a href={`#${id}`} className="text-link">
+        {chunks}
+      </a>
+    );
+  };
 
-const VALUES = ["together", "openKnowledge", "practical", "team", "initiative", "learnFromMistakes"] as const;
-
-/** #about: three words that grow as you scroll, the promise we do not make, and what we hold on to. */
+/** #about: a photo of the people and, in plain sentences, what you can do here. Each sentence links to its section. */
 export function AboutSection() {
   const t = useTranslations("about");
   return (
     <Section id="about" surface="night" className="about">
       <div className="grid-12">
-        <h2 id="about-heading" className="about__title wide text-h2">
-          {t.rich("title", { accent: accentRich })}
-        </h2>
-        <p className="about__intro lead">{t("intro")}</p>
-      </div>
-      <ol className="words" data-lights="rows">
-        {WORDS.map(({ key, width }) => (
-          <li key={key} className="grid-12" style={{ "--w": width } as CSSProperties}>
-            <h3>{t(`words.${key}`)}</h3>
-            <p>{t(`do.items.${key}.body`)}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="grid-12">
-        <p className="about__vow wide text-h1">{t("who.principle")}</p>
-        <ul className="about__values">
-          {VALUES.map((key) => (
-            <li key={key} className="lit">
-              {t(`values.items.${key}`)}
-            </li>
-          ))}
-        </ul>
+        <figure className="about__photo">
+          <Image
+            src="/images/stories/tech-meetup-2026-g1.jpg"
+            alt={t("photoAlt")}
+            width={1400}
+            height={1050}
+            sizes="(min-width: 64rem) 55vw, 100vw"
+          />
+          <figcaption>{t("photoCaption")}</figcaption>
+        </figure>
+        <div className="about__text">
+          <h2 id="about-heading" className="wide text-h2">
+            {t("title")}
+          </h2>
+          <p>{t.rich("lessons", { paths: to("paths"), ranking: to("leaderboard") })}</p>
+          <p>{t.rich("events", { stories: to("stories") })}</p>
+          <p>{t.rich("projects", { projects: to("projects") })}</p>
+          <p>{t("beginners")}</p>
+        </div>
       </div>
     </Section>
   );

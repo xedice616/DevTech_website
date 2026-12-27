@@ -2,13 +2,11 @@ import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { Lumi } from "@/components/mascot/Lumi";
 
-/** Sign-up and login: Lumi in the dark on one side, the form on a slanted sheet of light on the other. */
-export function AuthLayout({ locale, title, intro, note, children, footer }: {
+/** Sign-up and login: Lumi on one side, the form on the other. On a phone the form comes alone, first thing. */
+export function AuthLayout({ locale, title, intro, children, footer }: {
   locale: string;
   title: string;
   intro: string;
-  /** What Lumi has to do with this form. */
-  note: string;
   children: ReactNode;
   footer: ReactNode;
 }) {
@@ -16,8 +14,7 @@ export function AuthLayout({ locale, title, intro, note, children, footer }: {
     <PageShell homeHref={`/${locale}`}>
       <div className="auth surface-dark">
         <div className="auth__side">
-          <Lumi sizes="(min-width: 64rem) 34rem, 40vw" priority />
-          <p>{note}</p>
+          <Lumi sizes="30rem" />
         </div>
         <div className="auth__sheet surface-light">
           <div className="auth__in">

@@ -3,9 +3,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Lumi } from "@/components/mascot/Lumi";
 import { buttonClasses } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
 
-/** Localized 404: the lights are out here, and Lumi stands in for the zero. */
+/** Localized 404: Lumi stands in for the zero. */
 export default function LocaleNotFound() {
   const t = useTranslations("notFound");
   const home = `/${useLocale()}`;
@@ -24,7 +23,6 @@ export default function LocaleNotFound() {
               <p className="lead">{t("body")}</p>
               <a href={home} className={buttonClasses({ size: "lg", className: "mt-6" })}>
                 {t("back")}
-                <Icon name="arrowRight" className="size-4.5" />
               </a>
             </div>
           </div>

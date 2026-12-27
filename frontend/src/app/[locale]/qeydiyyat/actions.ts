@@ -14,7 +14,9 @@ export type RegisterState = { error?: RegisterError; values?: { fullName: string
 /**
  * Register a student account. Enforces the university email domain and a valid field server-side
  * (the client form only hints). Email confirmation is off, so a successful sign-up yields a live
- * session immediately; the `members` row is created by the `handle_new_user` DB trigger.
+ * session immediately. The `handle_new_user` DB trigger gives the account its `members` row: the existing one when the
+ * email and the name both match a student already on the leaderboard (they keep their number, points and field), a new
+ * one otherwise.
  */
 export async function registerStudent(locale: string, _prev: RegisterState, formData: FormData): Promise<RegisterState> {
   const fullName = String(formData.get("full_name") ?? "").trim();

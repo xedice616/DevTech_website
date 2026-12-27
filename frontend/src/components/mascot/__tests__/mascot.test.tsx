@@ -21,7 +21,7 @@ describe("Lumi", () => {
     await user.click(lumi);
     expect(status).toHaveTextContent("I’m Lumi");
     await user.click(lumi);
-    expect(status).toHaveTextContent("seven below");
+    expect(status).toHaveTextContent("explained briefly below");
     await user.click(lumi);
     expect(status).toBeEmptyDOMElement();
   });
